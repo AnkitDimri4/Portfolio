@@ -352,7 +352,8 @@ button {
   white-space: nowrap;
   overflow: hidden;
   isolation: isolate;
-  transition: color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease),
+    box-shadow 0.3s var(--ease-out);
 }
 .btn::before {
   content: "";
@@ -395,6 +396,13 @@ button {
   --btn-fg: var(--glass-ink);
   border-color: var(--glass-line);
   box-shadow: var(--glass-glow);
+}
+/* On hover the main buttons lift a little, and the gradient's glow grows */
+.btn-primary:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.btn-primary:not(.btn-glass):not(:disabled):hover {
+  box-shadow: 0 18px 38px -14px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 
 .btn-sm {
@@ -494,6 +502,36 @@ button {
   transform: none;
 }
 
+/* ---------- Rising words (components/RiseWords.jsx) ---------- */
+/* A title whose words rise one after another: as it scrolls in (a Reveal with "rise": the words move, not
+   the whole block), or as the page opens ("rise-now", a page's own title at the top) */
+.rise-word {
+  display: inline-block;
+}
+.reveal.rise {
+  opacity: 1;
+  transform: none;
+}
+.reveal.rise .rise-word {
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.7s var(--ease-out), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms + var(--w) * 70ms);
+}
+.reveal.rise.in .rise-word {
+  opacity: 1;
+  transform: none;
+}
+.rise-now .rise-word {
+  animation: rise-word 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--rise-at, 0.08s) + var(--w) * 80ms) backwards;
+}
+@keyframes rise-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
 /* ---------- Scramble / decode text ---------- */
 .scramble {
   position: relative;
@@ -552,7 +590,8 @@ button {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .reveal {
+  .reveal,
+  .reveal.rise .rise-word {
     opacity: 1;
     transform: none;
   }

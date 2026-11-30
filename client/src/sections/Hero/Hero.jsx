@@ -4,6 +4,8 @@ import NeuralField from "../../components/NeuralField";
 import LocalTime from "../../components/LocalTime";
 import ScrambleText from "../../components/ScrambleText";
 import CodeCard from "../../components/CodeCard/CodeCard";
+import HeroChips from "./HeroChips";
+import RiseWords from "../../components/RiseWords";
 import HireMe, { FORM_ID, plainClick } from "../../components/HireMe/HireMe";
 import { PROFILE } from "../../data/profile";
 import "./Hero.css";
@@ -39,6 +41,11 @@ const Hero = () => {
   return (
     <section className="hero" id="home" aria-labelledby="hero-name">
       <NeuralField />
+      {/* Two soft colour glows that drift slowly behind the words and the card */}
+      <div className="hero-blobs" aria-hidden="true">
+        <span />
+        <span />
+      </div>
       <div className="hero-glow" aria-hidden="true" />
 
       <div className="wrap hero-inner">
@@ -67,8 +74,11 @@ const Hero = () => {
               Ankit Dimr<span className="accent">i</span>
             </ScrambleText>
 
-            <p className="hero-role">
-              Full-Stack Software <span className="serif">Engineer</span>
+            {/* Word by word, each rising a little after the last */}
+            <p className="hero-role rise-now">
+              <RiseWords>
+                Full-Stack Software <span className="serif">Engineer</span>
+              </RiseWords>
             </p>
 
             <p className="hero-lede">
@@ -99,6 +109,7 @@ const Hero = () => {
 
           <div className="hero-aside">
             <CodeCard />
+            <HeroChips />
           </div>
         </div>
 

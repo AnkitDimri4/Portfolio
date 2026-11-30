@@ -7,6 +7,7 @@ import { postJSON } from "../../lib/api";
 import { BOOKING, PROFILE } from "../../data/profile";
 import portrait from "../../assets/img/portrait.webp";
 import { bookingEnabled, bookingProps } from "../../lib/booking";
+import RiseWords from "../../components/RiseWords";
 import "./Contact.css";
 
 // `company` is the honeypot the API checks: people never see it, bots tend to fill it in.
@@ -63,8 +64,10 @@ const Contact = () => {
         <Reveal as="p" className="label sec-index">
           (06) — Contact
         </Reveal>
-        <Reveal as="h2" className="contact-title" id="contact-title" delay={1}>
-          Let's build something <span className="serif">remarkable.</span>
+        <Reveal as="h2" className="contact-title rise" id="contact-title" delay={1}>
+          <RiseWords>
+            Let's build something <span className="serif">remarkable.</span>
+          </RiseWords>
         </Reveal>
 
         <div className="grid-12 contact-grid">

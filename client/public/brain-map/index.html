@@ -249,7 +249,13 @@
     padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; background: var(--btn-fill) border-box; color: var(--on-accent);
     box-shadow: var(--btn-glow);
   }
-  #tour:hover { filter: brightness(1.08); }
+  #tour { transition: translate .2s var(--ease, ease), filter .2s; }
+  #tour:hover { filter: brightness(1.08); translate: 0 -2px; }
+  /* The title's words rise one after another as the page opens, as the site's titles do (global.css) */
+  .rise-word { display: inline-block; }
+  .rise-now .rise-word { animation: rise-word .7s cubic-bezier(.2, .8, .2, 1) calc(.08s + var(--w) * 80ms) backwards; }
+  @keyframes rise-word { from { opacity: 0; transform: translateY(.45em); } }
+  @media (prefers-reduced-motion: reduce) { .rise-now .rise-word { animation: none; } }
   .howto-x { border: 0; background: none; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 6px; }
   .howto-x:hover { color: var(--title); }
   #howto-show { font: inherit; font-size: 14px; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -544,7 +550,7 @@
 
   <section class="intro">
     <p class="kicker">// Ankit Dimri · Software Engineer</p>
-    <h1>Brain <em>map</em>.</h1>
+    <h1 class="rise-now"><span class="rise-word" style="--w:0">Brain</span> <span class="rise-word" style="--w:1"><em>map</em>.</span></h1>
     <p>What I've built, mapped.<span class="hint"> Hover a card to trace its line back to the core.</span></p>
   </section>
 
