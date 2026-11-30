@@ -362,23 +362,36 @@
 }
 .hero-blobs span {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
   animation: blob-drift 22s ease-in-out infinite alternate;
 }
+/* A gradient that fades like a blurred circle, drawn once: a live blur was redone on every frame */
+.hero-blobs span::before {
+  content: "";
+  position: absolute;
+  inset: -14rem;
+  background: radial-gradient(
+    closest-side,
+    var(--c),
+    color-mix(in srgb, var(--c) 82%, transparent) 30%,
+    color-mix(in srgb, var(--c) 48%, transparent) 50%,
+    color-mix(in srgb, var(--c) 16%, transparent) 70%,
+    color-mix(in srgb, var(--c) 3%, transparent) 88%,
+    transparent
+  );
+}
 .hero-blobs span:first-child {
+  --c: var(--blob-a);
   width: 34rem;
   height: 34rem;
   right: 2%;
   top: 4%;
-  background: var(--blob-a);
 }
 .hero-blobs span:last-child {
+  --c: var(--blob-b);
   width: 30rem;
   height: 30rem;
   left: -8%;
   bottom: 2%;
-  background: var(--blob-b);
   animation-duration: 27s;
   animation-direction: alternate-reverse;
 }

@@ -29,21 +29,35 @@
 }
 .ambient span {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
   animation: amb-drift 26s ease-in-out infinite alternate;
 }
+/* Each glow is a gradient that fades like a blurred circle, drawn once. A live blur (filter) was redone
+   on every frame as the glow drifts, which made slower computers stutter */
+.ambient span::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--amb-reach, 15rem) * -1);
+  background: radial-gradient(
+    closest-side,
+    var(--c),
+    color-mix(in srgb, var(--c) 82%, transparent) 30%,
+    color-mix(in srgb, var(--c) 48%, transparent) 50%,
+    color-mix(in srgb, var(--c) 16%, transparent) 70%,
+    color-mix(in srgb, var(--c) 3%, transparent) 88%,
+    transparent
+  );
+}
 .ambient span:first-child {
+  --c: var(--amb-a);
   width: 34rem;
   height: 34rem;
   top: 6%;
-  background: var(--amb-a);
 }
 .ambient span:last-child {
+  --c: var(--amb-b);
   width: 24rem;
   height: 24rem;
   bottom: 4%;
-  background: var(--amb-b);
   animation-duration: 32s;
   animation-direction: alternate-reverse;
 }
@@ -104,9 +118,11 @@
 
 /* Phones: one smaller glow that keeps still */
 @media (max-width: 640px) {
+  .ambient {
+    --amb-reach: 11rem;
+  }
   .ambient span {
     animation: none;
-    filter: blur(70px);
   }
   .ambient span:first-child {
     width: 18rem;

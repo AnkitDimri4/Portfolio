@@ -16,9 +16,9 @@
   font-weight: 500;
   white-space: nowrap;
   color: var(--text);
-  background: var(--lg-sheen), var(--lg-tint);
-  -webkit-backdrop-filter: var(--lg-blur);
-  backdrop-filter: var(--lg-blur);
+  /* The glass's sheen and edge, over the thicker tint the sheet uses, without a live blur behind: the
+     chips float all the time, so the blur was redone on every frame */
+  background: var(--lg-sheen), var(--lg-sheet);
   box-shadow: var(--lg-edge), var(--lg-drop);
   /* follows the pointer by its depth (FloatChips sets --px, --py) */
   translate: calc(var(--px, 0) * var(--d) * 40px) calc(var(--py, 0) * var(--d) * 40px);
