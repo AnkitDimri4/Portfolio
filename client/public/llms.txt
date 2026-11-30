@@ -8,6 +8,7 @@
 - [Brain map](https://portfolio-nine-orcin-33.vercel.app/brain-map/): what he has built, mapped by area
 - [Resume](https://portfolio-nine-orcin-33.vercel.app/resume): the one-page resume as a PDF
 - [Resume builder](https://portfolio-nine-orcin-33.vercel.app/resume-builder/): a free-to-try one-page resume builder with five templates, an ATS check and the PDF by email from ₹1
+- [Resume builders compared](https://portfolio-nine-orcin-33.vercel.app/resume-builder/compare/): Word or Google Docs, Overleaf, Canva, Reactive Resume, subscription builders and this one, side by side
 
 ## Elsewhere
 
