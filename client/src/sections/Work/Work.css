@@ -201,7 +201,7 @@ button.chip:hover {
   padding: 1.5rem;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: var(--bg-2);
+  background: color-mix(in srgb, var(--bg-2) 82%, transparent); /* see-through: the section's glow shows in it */
   height: 100%;
   transition: border-color 0.4s var(--ease), transform 0.6s var(--ease-out);
 }

@@ -388,82 +388,17 @@
   }
 }
 
-/* ---------- Floating skill chips (HeroChips.jsx) ---------- */
-.hero-chips {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.hero-chip {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.32rem 0.85rem 0.32rem 0.32rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--text);
-  background: var(--lg-sheen), var(--lg-tint);
-  -webkit-backdrop-filter: var(--lg-blur);
-  backdrop-filter: var(--lg-blur);
-  box-shadow: var(--lg-edge), var(--lg-drop);
-  /* follows the pointer by its depth (HeroChips sets --px, --py) */
-  translate: calc(var(--px, 0) * var(--d) * 40px) calc(var(--py, 0) * var(--d) * 40px);
-  transition: translate 0.7s var(--ease-out);
-  animation:
-    chip-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.6s + var(--i) * 120ms) backwards,
-    chip-float calc(6s + var(--i) * 0.55s) ease-in-out calc(var(--i) * -0.9s) infinite;
-}
-.hero-chip.is-far {
-  z-index: 0;
-  scale: 0.88;
-  opacity: 0.7;
-  filter: blur(1.2px);
-}
-.hero-chip-icon {
-  display: grid;
-  place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 50%;
-  font-size: 0.95rem;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-}
-@keyframes chip-pop {
-  from {
-    opacity: 0;
-    scale: 0.8;
-  }
-}
-@keyframes chip-float {
-  50% {
-    transform: translateY(-8px);
-  }
-}
+/* ---------- Floating skill chips (HeroChips.jsx, components/FloatChips) ---------- */
 /* Where the chips show, they take over from the small logo strip under the card */
 @media (min-width: 1101px) {
   .hero-aside .code-chip--stack {
     display: none;
   }
 }
-/* Laptops only: below that the card stacks under the words, or (phones) leaves the hero */
-@media (max-width: 1100px) {
-  .hero-chips {
-    display: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-blobs span,
-  .hero-chip {
+  .hero-blobs span {
     animation: none;
-  }
-  .hero-chip {
-    transition: none;
   }
 }
 

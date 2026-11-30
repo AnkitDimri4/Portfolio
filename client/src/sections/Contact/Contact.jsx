@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiArrowUpRight, FiCalendar, FiCheck, FiCopy, FiMail, FiSend } from "react-icons/fi";
+import { FiArrowUpRight, FiBriefcase, FiCalendar, FiCheck, FiClock, FiCopy, FiGlobe, FiMail, FiSend, FiVideo } from "react-icons/fi";
 import { SiGmail, SiWhatsapp } from "../../components/brandIcons";
 import { FORM_ID } from "../../components/HireMe/HireMe";
 import { Reveal } from "../../lib/reveal";
@@ -8,7 +8,17 @@ import { BOOKING, PROFILE } from "../../data/profile";
 import portrait from "../../assets/img/portrait.webp";
 import { bookingEnabled, bookingProps } from "../../lib/booking";
 import RiseWords from "../../components/RiseWords";
+import FloatChips from "../../components/FloatChips/FloatChips";
 import "./Contact.css";
+
+// Facts that float beside the title (components/FloatChips): each is on the page in words too, the call's
+// only while calls can be booked
+const CONTACT_CHIPS = [
+  { label: "Open to full-time & freelance", Icon: FiBriefcase, at: { top: "54%", right: "22%" }, depth: 0.8 },
+  { label: "Remote · worldwide", Icon: FiGlobe, at: { top: "26%", right: "1%" }, depth: 0.4, far: true },
+  ...(bookingEnabled ? [{ label: `${BOOKING.minutes} min · Google Meet`, Icon: FiVideo, at: { bottom: "2%", right: "3%" }, depth: 1 }] : []),
+  { label: "India · IST (UTC+5:30)", Icon: FiClock, at: { bottom: "-8%", right: "30%" }, depth: 0.6 },
+];
 
 // `company` is the honeypot the API checks: people never see it, bots tend to fill it in.
 const EMPTY = { name: "", email: "", msg: "", company: "" };
@@ -64,11 +74,15 @@ const Contact = () => {
         <Reveal as="p" className="label sec-index">
           (06) — Contact
         </Reveal>
-        <Reveal as="h2" className="contact-title rise" id="contact-title" delay={1}>
-          <RiseWords>
-            Let's build something <span className="serif">remarkable.</span>
-          </RiseWords>
-        </Reveal>
+        {/* The title, with a few facts floating beside its second line (laptops) */}
+        <div className="contact-head">
+          <Reveal as="h2" className="contact-title rise" id="contact-title" delay={1}>
+            <RiseWords>
+              Let's build something <span className="serif">remarkable.</span>
+            </RiseWords>
+          </Reveal>
+          <FloatChips chips={CONTACT_CHIPS} />
+        </div>
 
         <div className="grid-12 contact-grid">
           <Reveal className="contact-direct" delay={1}>

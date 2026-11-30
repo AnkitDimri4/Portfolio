@@ -8,6 +8,7 @@ import { Reveal } from "../../lib/reveal";
 import { useApi } from "../../lib/api";
 import { EXPERIENCE_YEARS, PROFILE, WORK_CONTRIBUTIONS, allContributions } from "../../data/profile";
 import portrait from "../../assets/img/portrait.webp";
+import Ambient from "../../components/Ambient/Ambient";
 import "./About.css";
 
 const Stat = ({ value, loading, label, icon: Icon, children, ...fmt }) => (
@@ -92,6 +93,7 @@ const About = () => {
 
   return (
     <section className="section about" id="about" aria-labelledby="about-title">
+      <Ambient side="left" tone="cool" />
       <div className="wrap">
         <SectionHead
           index={1}

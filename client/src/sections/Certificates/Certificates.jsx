@@ -5,6 +5,7 @@ import { Reveal } from "../../lib/reveal";
 import { CERTIFICATES } from "../../data/profile";
 import useRail from "../../lib/useRail";
 import RailFoot from "../../components/RailFoot/RailFoot";
+import Ambient from "../../components/Ambient/Ambient";
 import "./Certificates.css";
 
 const Lightbox = ({ index, onClose, onStep }) => {
@@ -71,6 +72,7 @@ const Certificates = () => {
 
   return (
     <section className="section certs" id="certificates" aria-labelledby="certs-title">
+      <Ambient side="left" tone="warm" />
       <div className="wrap">
         <div className="certs-head">
           <SectionHead

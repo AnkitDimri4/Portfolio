@@ -2,6 +2,7 @@ import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 import SectionHead from "../../components/SectionHead";
 import { Reveal } from "../../lib/reveal";
 import { JOURNEY } from "../../data/profile";
+import Ambient from "../../components/Ambient/Ambient";
 import "./Journey.css";
 
 // One part of a role: its heading, then its own points.
@@ -43,6 +44,7 @@ const Highlights = ({ groups }) => (
 
 const Journey = () => (
   <section className="section journey" id="journey" aria-labelledby="journey-title">
+    <Ambient side="left" tone="warm" />
     <div className="wrap grid-12">
       <div className="journey-head">
         <SectionHead

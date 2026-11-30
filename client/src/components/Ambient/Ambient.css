@@ -1,0 +1,123 @@
+/* Soft colour glows behind a section or a page's header (Ambient.jsx): quieter than the hero's */
+:root,
+[data-theme="dark"] {
+  --amb-warm: rgba(255, 107, 53, 0.1);
+  --amb-cool: rgba(62, 230, 198, 0.06);
+}
+[data-theme="light"] {
+  --amb-warm: rgba(255, 190, 150, 0.4);
+  --amb-cool: rgba(200, 208, 255, 0.5);
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* cut at its sides, so nothing widens the page (a section spans the window, so the cut is at the
+     window's edges, unseen); free above and below, so a glow fades out softly. Clip, not hidden: no scroll
+     box, so the scroll-linked drift below follows the page */
+  overflow-x: clip;
+  pointer-events: none;
+}
+.ambient--warm {
+  --amb-a: var(--amb-warm);
+  --amb-b: var(--amb-cool);
+}
+.ambient--cool {
+  --amb-a: var(--amb-cool);
+  --amb-b: var(--amb-warm);
+}
+.ambient span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: amb-drift 26s ease-in-out infinite alternate;
+}
+.ambient span:first-child {
+  width: 34rem;
+  height: 34rem;
+  top: 6%;
+  background: var(--amb-a);
+}
+.ambient span:last-child {
+  width: 24rem;
+  height: 24rem;
+  bottom: 4%;
+  background: var(--amb-b);
+  animation-duration: 32s;
+  animation-direction: alternate-reverse;
+}
+.ambient--right span:first-child {
+  right: -8rem;
+}
+.ambient--right span:last-child {
+  right: 32%;
+}
+.ambient--left span:first-child {
+  left: -8rem;
+}
+.ambient--left span:last-child {
+  left: 32%;
+}
+@keyframes amb-drift {
+  to {
+    transform: translate(-2.5rem, 2rem) scale(1.06);
+  }
+}
+
+/* Where the browser can (scroll-driven animations), the glows also slide a little against the scroll, so
+   the page has some depth */
+@supports (animation-timeline: view()) {
+  .ambient span {
+    animation-name: amb-drift, amb-scroll;
+    animation-duration: 26s, auto;
+    animation-timing-function: ease-in-out, linear;
+    animation-iteration-count: infinite, 1;
+    animation-direction: alternate, normal;
+    animation-fill-mode: none, both;
+    animation-timeline: auto, view();
+  }
+  .ambient span:last-child {
+    animation-duration: 32s, auto;
+    animation-direction: alternate-reverse, normal;
+  }
+}
+/* Behind the whole window, staying put (`page`): it doesn't scroll, so it only drifts */
+.ambient--page {
+  position: fixed;
+}
+.ambient--page span {
+  animation: amb-drift 26s ease-in-out infinite alternate;
+}
+.ambient--page span:last-child {
+  animation-duration: 32s;
+  animation-direction: alternate-reverse;
+}
+@keyframes amb-scroll {
+  from {
+    translate: 0 5rem;
+  }
+  to {
+    translate: 0 -5rem;
+  }
+}
+
+/* Phones: one smaller glow that keeps still */
+@media (max-width: 640px) {
+  .ambient span {
+    animation: none;
+    filter: blur(70px);
+  }
+  .ambient span:first-child {
+    width: 18rem;
+    height: 18rem;
+  }
+  .ambient span:last-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient span {
+    animation: none !important;
+  }
+}

@@ -256,6 +256,7 @@ button {
 
 .section {
   position: relative;
+  isolation: isolate; /* its soft glows (components/Ambient) stay behind its words and cards */
   padding-block: clamp(5rem, 11vw, 10rem);
 }
 /* Phones: less air between sections (about 40 px less on each side), so the page is shorter to scroll */

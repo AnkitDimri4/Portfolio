@@ -12,6 +12,7 @@ import RailFoot from "../../components/RailFoot/RailFoot";
 import { useApi } from "../../lib/api";
 import { webUrl } from "../../lib/webUrl";
 import { PINNED_REPOS, PROFILE, PROJECTS, REPO_CARDS } from "../../data/profile";
+import Ambient from "../../components/Ambient/Ambient";
 import "./Work.css";
 
 // In India's time wherever it runs, so the pre-rendered page and the browser show the same month
@@ -444,6 +445,7 @@ const Work = () => {
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
+      <Ambient side="right" tone="warm" />
       <div className="wrap">
         <SectionHead
           index={2}

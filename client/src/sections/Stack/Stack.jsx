@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import SectionHead from "../../components/SectionHead";
 import { useInView } from "../../lib/reveal";
 import StackGrid from "./StackGrid";
+import Ambient from "../../components/Ambient/Ambient";
 import "./Stack.css";
 
 // The grid is in the page from the start, at its full size; only its logos (one file, ~37 kB compressed)
@@ -20,6 +21,7 @@ const Stack = () => {
 
   return (
     <section className="section stack" id="stack" aria-labelledby="stack-title">
+      <Ambient side="right" tone="cool" />
       <div className="wrap">
         <SectionHead
           index={4}

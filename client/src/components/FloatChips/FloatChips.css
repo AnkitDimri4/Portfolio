@@ -1,0 +1,73 @@
+/* Glass chips floating round something (FloatChips.jsx) */
+.fchips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fchip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.85rem 0.32rem 0.32rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--lg-sheen), var(--lg-tint);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-edge), var(--lg-drop);
+  /* follows the pointer by its depth (FloatChips sets --px, --py) */
+  translate: calc(var(--px, 0) * var(--d) * 40px) calc(var(--py, 0) * var(--d) * 40px);
+  transition: translate 0.7s var(--ease-out);
+  animation:
+    fchip-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--fchips-from, 0.6s) + var(--i) * 120ms) backwards,
+    fchip-float calc(6s + var(--i) * 0.55s) ease-in-out calc(var(--i) * -0.9s) infinite;
+}
+/* Waiting, unseen, until they come into view (FloatChips adds "in"): then they pop in and drift */
+.fchips:not(.in) .fchip {
+  animation-play-state: paused;
+}
+/* Further away: smaller, fainter, softly blurred, and behind what the chips float round */
+.fchip.is-far {
+  z-index: 0;
+  scale: 0.88;
+  opacity: 0.7;
+  filter: blur(1.2px);
+}
+.fchip-icon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+@keyframes fchip-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes fchip-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+/* Laptops only: on narrower screens the words need the room */
+@media (max-width: 1100px) {
+  .fchips {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fchip {
+    animation: none;
+    transition: none;
+  }
+}
