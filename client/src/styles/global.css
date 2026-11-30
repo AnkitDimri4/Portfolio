@@ -61,6 +61,16 @@
   --glass-line: rgba(255, 107, 53, 0.5);
   --glass-ink: var(--accent-ink);
   --glass-glow: 0 0 #0000;
+  /* The Apple look, on what floats over the page (the bar's capsules, the phone's bar and menu): see-through,
+     blurred, with a lit top edge and a soft shadow */
+  --lg-tint: rgba(24, 24, 30, 0.42);
+  --lg-sheet: rgba(14, 14, 18, 0.6);
+  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02) 55%);
+  --lg-edge: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --lg-drop: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  --lg-blur: blur(22px) saturate(180%);
+  --lg-blur-sheet: blur(28px) saturate(170%);
   --field-ink: 242, 239, 232;
   --field-hot: 255, 107, 53;
   --grain-opacity: 0.06;
@@ -91,10 +101,42 @@
   --glass-line: transparent;
   --glass-ink: var(--on-accent);
   --glass-glow: var(--btn-glow);
+  --lg-tint: rgba(255, 255, 255, 0.52);
+  --lg-sheet: rgba(250, 248, 242, 0.62);
+  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.2) 55%);
+  --lg-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(20, 18, 14, 0.07);
+  --lg-drop: 0 14px 30px -16px rgba(60, 40, 10, 0.3);
   --field-ink: 20, 19, 16;
   --field-hot: 207, 74, 18;
   --grain-opacity: 0.05;
   --shadow: 0 40px 70px -40px rgba(60, 40, 10, 0.3);
+}
+
+/* Where glass can't be drawn, or the visitor asked for more contrast or less see-through (an iPhone's
+   Increase Contrast; Reduce Transparency, where the browser passes it on), the glass turns solid: the same
+   shapes, in the page's own colours with a clear edge */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  :root[data-theme] {
+    --lg-tint: var(--bg-2);
+    --lg-sheet: var(--bg);
+    --lg-sheen: none;
+    --lg-edge: inset 0 0 0 1px var(--line-strong);
+    --lg-drop: 0 0 #0000;
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme] {
+    --lg-tint: var(--bg-2);
+    --lg-sheet: var(--bg);
+    --lg-sheen: none;
+    --lg-edge: inset 0 0 0 1px var(--line-strong);
+    --lg-drop: 0 0 #0000;
+    --lg-blur: none;
+    --lg-blur-sheet: none;
+  }
 }
 
 /* ---------- Reset / base ---------- */

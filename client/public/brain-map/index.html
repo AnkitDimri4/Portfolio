@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0c">
 <title>Brain map · Ankit Dimri</title>
 <meta name="description" content="What Ankit Dimri has built, mapped: 1,299 GitHub contributions at FileSure, mobile apps, company search for 3.8M companies, AWS to GCP, web and APIs, and mentoring 25,000+ learners.">
 <link rel="canonical" href="https://portfolio-nine-orcin-33.vercel.app/brain-map/">
@@ -40,6 +41,12 @@
     /* The map's lines and glows: a lighter orange, partly see-through where it lights up, so the map glows
        softly; words, icons and buttons keep the accent */
     --soft: #e0662f;
+    /* The Apple look, as the site's (global.css): glass on what sits over the map (the links, the round
+       buttons, the tour bar): see-through, blurred, with a lit top edge and a soft shadow */
+    --lg-tint: rgba(255, 255, 255, .52); --lg-sheet: rgba(250, 248, 242, .62);
+    --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .2) 55%);
+    --lg-edge: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .6), 0 0 0 1px rgba(20, 18, 14, .07);
+    --lg-drop: 0 14px 30px -16px rgba(60, 40, 10, .3); --lg-blur: blur(22px) saturate(180%); --lg-blur-sheet: blur(26px) saturate(170%);
     /* The buttons as the site's (global.css): the main one an orange gradient with a soft glow; by day the
        quieter ones (Schedule a call, in the header) the same, in dark the glass look (a solid dark tint) */
     --btn-fill: linear-gradient(135deg, #cf4a12 0%, #b8400e 55%, #a3360a 100%); --btn-glow: 0 10px 24px -12px rgba(207, 74, 18, .55), inset 0 1px 0 rgba(255, 255, 255, .2);
@@ -51,6 +58,10 @@
     --title: #f2efe8; --text: #a3a097; --strong: #f2efe8; --faint: #84817a;
     --accent: #ff6b35; --on-accent: #0a0a0c; --accent-2: #3ee6c6; color-scheme: dark;
     --soft: #ff8a5c;
+    --lg-tint: rgba(24, 24, 30, .42); --lg-sheet: rgba(14, 14, 18, .6);
+    --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02) 55%);
+    --lg-edge: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -1px 0 rgba(255, 255, 255, .05), inset 0 0 0 1px rgba(255, 255, 255, .1);
+    --lg-drop: 0 14px 34px -14px rgba(0, 0, 0, .7);
     --btn-fill: linear-gradient(135deg, #ff9152 0%, #ff6b35 50%, #f2541b 100%); --btn-glow: 0 10px 28px -12px rgba(255, 107, 53, .7), inset 0 1px 0 rgba(255, 255, 255, .3);
     --glass-fill: color-mix(in srgb, var(--accent) 14%, var(--bg)); --glass-line: rgba(255, 107, 53, .5); --glass-ink: #ff8a5c; --glass-glow: 0 0 #0000;
   }
@@ -461,6 +472,27 @@
   @keyframes bm-breathe { 50% { opacity: .6; } }
   #book { box-shadow: var(--glass-glow); transition: translate .2s var(--ease), box-shadow .2s; }
   #book:hover { translate: 0 -1px; box-shadow: 0 10px 24px -8px var(--halo); }
+  /* The glass: the links pill and the round buttons (a hover still fills them with ink), and the tour bar */
+  .links, .theme-switch button, #account {
+    border-color: transparent; background: var(--lg-sheen), var(--lg-tint);
+    -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur); box-shadow: var(--lg-edge), var(--lg-drop);
+  }
+  .theme-switch button:hover, #account:hover { background: var(--title); }
+  #tourbar {
+    border-color: transparent; background: var(--lg-sheen), var(--lg-sheet);
+    -webkit-backdrop-filter: var(--lg-blur-sheet); backdrop-filter: var(--lg-blur-sheet);
+    box-shadow: var(--lg-edge), 0 20px 50px -20px rgba(0, 0, 0, .6);
+  }
+  /* Where glass can't be drawn, or the visitor asked for more contrast or less see-through, it turns solid */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root, :root[data-theme] { --lg-tint: var(--card); --lg-sheet: var(--card); --lg-sheen: none; --lg-edge: inset 0 0 0 1px var(--line-strong); --lg-drop: 0 0 #0000; }
+  }
+  @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+    :root, :root[data-theme] {
+      --lg-tint: var(--card); --lg-sheet: var(--card); --lg-sheen: none; --lg-edge: inset 0 0 0 1px var(--line-strong);
+      --lg-drop: 0 0 #0000; --lg-blur: none; --lg-blur-sheet: none;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .map > .card, .core::after, .map::before { animation: none; }
     .map > .card:hover, .map > .card.on, #book:hover { translate: none; }
@@ -470,9 +502,12 @@
   // Pick the theme before first paint: saved choice, else the device setting.
   // ?capture=light|dark is the view the GitHub profile's picture is taken from: just the map.
   (function () {
+    // The browser's bar in the page's colour (older iPhones, Android)
+    function bar(t) { document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#f3f0e8" : "#0a0a0c"); }
     var capture = /[?&]capture=(light|dark)\b/.exec(location.search);
     if (capture) {
       document.documentElement.setAttribute("data-theme", capture[1]);
+      bar(capture[1]);
       document.documentElement.setAttribute("data-capture", "");
       return;
     }
@@ -481,6 +516,7 @@
     try { saved = localStorage.getItem("theme") || localStorage.getItem("brain-map-theme"); } catch (e) {}
     var dark = saved !== "light";
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    bar(dark ? "dark" : "light");
     try { if (localStorage.getItem("brain-map-tips") === "hidden") document.documentElement.setAttribute("data-tips", "hidden"); } catch (e) {}
   })();
 </script>
@@ -722,6 +758,7 @@
       var next = b.getAttribute("data-theme-set");
       if (root.getAttribute("data-theme") === next) return;
       root.setAttribute("data-theme", next);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "light" ? "#f3f0e8" : "#0a0a0c");
       try { localStorage.setItem("theme", next); } catch (e) {} // the site's own setting, so every page agrees
       label();
       paintLogo();

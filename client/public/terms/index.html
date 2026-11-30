@@ -73,7 +73,10 @@
     // The same saved theme as the rest of the site
     try {
       var t = localStorage.getItem("theme");
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#f3f0e8" : "#0a0a0c");
+      }
     } catch (e) {}
   </script>
 </head>

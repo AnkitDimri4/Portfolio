@@ -6,13 +6,30 @@
   transition: background 0.5s var(--ease), border-color 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
   border-bottom: 1px solid transparent;
 }
-.nav.is-scrolled {
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border-bottom-color: var(--line);
+/* Scrolled, the bar turns to glass (the Apple look). On a laptop or tablet it has no bar of its own: the
+   brand, the links and the round buttons float as glass capsules over the page. A phone is too narrow for
+   capsules, so there the whole bar is the glass. Open (the phone's menu), it's one glass sheet with the menu */
+@media (min-width: 641px) {
+  .nav.is-scrolled .brand {
+    background: var(--lg-sheen), var(--lg-tint);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    box-shadow: var(--lg-edge), var(--lg-drop);
+  }
+}
+@media (max-width: 640px) {
+  .nav.is-scrolled {
+    background: var(--lg-sheen), var(--lg-sheet);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    box-shadow: inset 0 -1px 0 var(--line), var(--lg-drop);
+  }
 }
 .nav.is-open {
-  background: var(--bg);
+  background: var(--lg-sheet);
+  -webkit-backdrop-filter: var(--lg-blur-sheet);
+  backdrop-filter: var(--lg-blur-sheet);
+  box-shadow: none;
 }
 
 .nav-inner {
@@ -28,6 +45,15 @@
   align-items: center;
   gap: 0.75rem;
   font-weight: 600;
+}
+/* Room for its glass capsule once scrolled, with the mark kept where it was */
+@media (min-width: 641px) {
+  .brand {
+    margin-left: -0.3rem;
+    padding: 0.3rem 1rem 0.3rem 0.3rem;
+    border-radius: 999px;
+    transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
 }
 .brand-mark {
   display: grid;
@@ -59,8 +85,11 @@
   gap: 0.25rem;
   padding: 0.3rem;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  border: 1px solid transparent;
+  background: var(--lg-sheen), var(--lg-tint);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-edge), var(--lg-drop);
 }
 .nav-links a {
   position: relative;
@@ -90,6 +119,18 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+/* The round buttons as glass too; a hover still fills them with ink */
+.nav-actions .icon-btn,
+.menu-btn {
+  border-color: transparent;
+  background: var(--lg-sheen), var(--lg-tint);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-edge), var(--lg-drop);
+}
+.nav-actions .icon-btn:hover {
+  background: var(--text);
 }
 
 .nav-progress {
@@ -124,7 +165,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   place-items: center;
 }
 .menu-lines,
@@ -158,7 +199,9 @@
   display: flex;
   flex-direction: column;
   padding: 1.25rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
-  background: var(--bg);
+  background: var(--lg-sheet);
+  -webkit-backdrop-filter: var(--lg-blur-sheet);
+  backdrop-filter: var(--lg-blur-sheet);
   overflow-y: auto;
 }
 .mobile-menu[hidden] {
@@ -195,8 +238,9 @@
   width: 2.3rem;
   height: 2.3rem;
   border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
+  border: 1px solid transparent;
+  background: var(--lg-sheen), var(--lg-tint);
+  box-shadow: var(--lg-edge);
   font-size: 1.05rem;
   color: var(--muted);
   transition: all 0.3s var(--ease);
@@ -278,6 +322,10 @@
 @media (min-width: 961px) and (max-width: 1100px) {
   .brand-name {
     display: none;
+  }
+  /* the capsule round the mark alone */
+  .brand {
+    padding-right: 0.3rem;
   }
 }
 
