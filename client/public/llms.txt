@@ -1,0 +1,20 @@
+# Ankit Dimri
+
+> Software engineer in India who works remotely with teams in the US and worldwide, building web and mobile products end to end: React Native, Next.js, Node.js and the cloud they run on.
+
+## Pages
+
+- [Portfolio](https://portfolio-nine-orcin-33.vercel.app/): work at FileSure, projects, stack, certificates, and a way to schedule a call
+- [Brain map](https://portfolio-nine-orcin-33.vercel.app/brain-map/): what he has built, mapped by area
+- [Resume](https://portfolio-nine-orcin-33.vercel.app/resume): the one-page resume as a PDF
+- [Resume builder](https://portfolio-nine-orcin-33.vercel.app/resume-builder/): a free-to-try one-page resume builder with five templates, an ATS check and the PDF by email from ₹1
+
+## Elsewhere
+
+- [GitHub](https://github.com/AnkitDimri4)
+- [LinkedIn](https://www.linkedin.com/in/ankit-dimri-a6ab98263)
+
+## Policies
+
+- [Privacy](https://portfolio-nine-orcin-33.vercel.app/privacy/)
+- [Terms](https://portfolio-nine-orcin-33.vercel.app/terms/)
