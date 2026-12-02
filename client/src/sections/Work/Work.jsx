@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiGitCommit, FiGitPullRequest, FiGithub, FiPlay, FiStar } from "react-icons/fi";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiColumns, FiGitCommit, FiGitPullRequest, FiGithub, FiPlay, FiStar } from "react-icons/fi";
 import SectionHead from "../../components/SectionHead";
 import LiveSignal from "../../components/LiveSignal";
 import ContributionGraph from "../../components/ContributionGraph/ContributionGraph";
@@ -13,6 +13,8 @@ import { useApi } from "../../lib/api";
 import { webUrl } from "../../lib/webUrl";
 import { PINNED_REPOS, PROFILE, PROJECTS, REPO_CARDS } from "../../data/profile";
 import Ambient from "../../components/Ambient/Ambient";
+import PartFailed from "../../components/PartFailed/PartFailed";
+import { orReload } from "../../lib/reload";
 import "./Work.css";
 
 // In India's time wherever it runs, so the pre-rendered page and the browser show the same month
@@ -59,6 +61,10 @@ const ProjectMedia = ({ project, player, shown = true }) => {
   );
 };
 
+// This site before and after its redesign: its own file, fetched only when "Before & after" is pressed, so
+// its pictures cost the page nothing until then. A tab opened before a deploy loads the page again at #work.
+const Redesign = lazy(orReload(() => import("./Redesign"), "#work"));
+
 // Rows alternate their media left and right, unless told not to (`flip`).
 const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true }) => {
   const player = useRef(null);
@@ -70,6 +76,7 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
   };
   // The first seven chips show; "+N" opens the rest, and "Show less" folds them back.
   const [allTech, setAllTech] = useState(false);
+  const [redesign, setRedesign] = useState(false); // "Before & after" open
   const extra = project.tech.length - 7;
   const tech = allTech ? project.tech : project.tech.slice(0, 7);
   return (
@@ -124,6 +131,10 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
               <button key={l.label} type="button" className="btn btn-sm" onClick={playDemo}>
                 <FiPlay size={15} aria-hidden="true" /> {l.label}
               </button>
+            ) : l.redesign ? (
+              <button key={l.label} type="button" className="btn btn-sm" aria-haspopup="dialog" onClick={() => setRedesign(true)}>
+                <FiColumns size={15} aria-hidden="true" /> {l.label}
+              </button>
             ) : (
               <a key={l.href} className="btn btn-sm" href={l.href} target="_blank" rel="noreferrer">
                 {l.label} <FiArrowUpRight size={15} />
@@ -168,6 +179,13 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
           )}
         </div>
       </Reveal>
+      {redesign && (
+        <PartFailed what="The before and after didn't open." hash="#work" floating onClose={() => setRedesign(false)}>
+          <Suspense fallback={null}>
+            <Redesign onClose={() => setRedesign(false)} />
+          </Suspense>
+        </PartFailed>
+      )}
     </article>
   );
 };

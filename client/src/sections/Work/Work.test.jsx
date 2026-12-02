@@ -20,6 +20,39 @@ describe("the Work section", () => {
     expect(rowOf("FileSure")).toHaveTextContent("GitHub activity at FileSure");
   });
 
+  it("opens this site's Before & after: the two designs at the same size, a divider to move, and the redesign's numbers", async () => {
+    render(<Work />);
+    const site = rowOf("This Portfolio");
+    fireEvent.click(within(site).getByRole("button", { name: "Before & after" }));
+    const dialog = await screen.findByRole("dialog", { name: "Before and after" });
+    const [before, after] = within(dialog).getAllByRole("img");
+    expect(before).toHaveAccessibleName(/^The previous design/);
+    expect(after).toHaveAccessibleName(/^The new design/);
+    for (const img of [before, after]) expect([img.getAttribute("width"), img.getAttribute("height")]).toEqual(["1600", "843"]); // no shift as they load
+
+    // The divider starts in the middle; moving it shows less or more of the new design
+    const divider = within(dialog).getByRole("slider", { name: /Compare the designs/ });
+    expect(divider).toHaveValue("50");
+    expect(divider).toHaveAttribute("aria-valuetext", "50% of the new design showing");
+    fireEvent.change(divider, { target: { value: "20" } });
+    expect(divider).toHaveAttribute("aria-valuetext", "80% of the new design showing");
+    expect(dialog.querySelector(".redesign-compare").style.getPropertyValue("--split")).toBe("20%");
+
+    // The numbers, as the README's Performance table has them
+    const numbers = within(dialog).getByRole("list", { name: "The numbers, before and after" });
+    expect(within(numbers).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "Performance on a phone66→to~90",
+      "Accessibility76→to100",
+      "Largest paint on a phone6.4 s→to~2.9 s",
+      "Page weight1,918 kB→to~250 kB",
+      "Requests50→to15",
+    ]);
+
+    // Close puts it away
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog", { name: "Before and after" })).not.toBeInTheDocument();
+  });
+
   it("keeps this site out of my own projects, which are numbered after it", () => {
     render(<Work />);
     const tabs = within(screen.getByRole("tablist", { name: "My own projects" })).getAllByRole("tab");

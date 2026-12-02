@@ -79,8 +79,9 @@ export const PROJECTS = [
     summary:
       "The site you're on. Pre-rendered React with a hand-built design system, on a Node/Express API with Neon PostgreSQL. It has a one-page resume builder (five templates, an ATS check, the PDF by email, and Google sign-in with drafts on any device), cached live GitHub & LeetCode stats, and Google Meet calls booked straight into Google Calendar.",
     tech: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Google Calendar API", "Gmail API", "Puppeteer", "Resend", "Canvas"],
-    // The resume builder, by its words above: the hero keeps one button, so it's tried from here
-    links: RESUME_BUILDER.enabled ? [{ label: "Resume builder", href: RESUME_BUILDER.href }] : [],
+    // The resume builder, by its words above: the hero keeps one button, so it's tried from here. And the
+    // site before and after its redesign (`redesign`: Work's Redesign.jsx, a slider and the numbers)
+    links: [...(RESUME_BUILDER.enabled ? [{ label: "Resume builder", href: RESUME_BUILDER.href }] : []), { label: "Before & after", redesign: true }],
     github: "https://github.com/AnkitDimri4/Portfolio",
   },
   {
