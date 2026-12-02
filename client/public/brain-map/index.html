@@ -19,6 +19,12 @@
 <meta property="og:image:alt" content="Ankit Dimri — Software Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The fonts, asked for at once, as on the home page: without this they came after the first paint on a
+     fast desktop, and the text reflowed when they swapped in (Site health: a layout shift of 0.37) -->
+<link rel="preload" href="/fonts/bricolage-grotesque-opsz96.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   /* The site's own fonts (index.html) and shapes (styles/global.css) */
   @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque-opsz96.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
