@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
-import { renderToString } from "react-dom/server";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import App from "./App";
 import { structuredDataScript } from "./builder/faq";
 import { Shell as BuilderShell } from "./builder/Intro";
+import Questions from "./builder/Questions";
 import { setSnapshot, snapshotScript } from "./lib/api";
 
 /**
@@ -22,6 +23,13 @@ export { snapshotScript };
 
 /** The resume builder's top bar and heading, written into resume-builder/index.html the same way. */
 export const renderBuilder = () => renderToString(<BuilderShell />);
+
+/**
+ * The resume builder's questions as plain HTML, for its <noscript>: the builder draws them with
+ * JavaScript, which AI crawlers (GPTBot, ClaudeBot and the like) mostly don't run, so without this
+ * they saw its top bar and heading alone. Browsers with JavaScript ignore it.
+ */
+export const builderQuestions = () => renderToStaticMarkup(<Questions />);
 
 /** The resume builder's structured data (its FAQ, and what it is), for its <head>. */
 export const builderStructuredData = structuredDataScript;

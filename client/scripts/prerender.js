@@ -19,7 +19,7 @@ const builderFile = path.join(root, "build", "resume-builder", "index.html");
 const serverDir = path.join(root, "build-ssr");
 const MARKER = "<!--app-html-->";
 
-const { render, renderBuilder, builderStructuredData, snapshotScript } = await import(pathToFileURL(path.join(serverDir, "entry-server.js")).href);
+const { render, renderBuilder, builderQuestions, builderStructuredData, snapshotScript } = await import(pathToFileURL(path.join(serverDir, "entry-server.js")).href);
 const DATA_MARKER = /<!--structured-data:[^>]*-->/;
 const API = (process.env.REACT_APP_BACKEND_URL || "").replace(/\/$/, "");
 const SNAPSHOT_PATHS = ["/api/v1/portfolio/github", "/api/v1/portfolio/leetcode"];
@@ -59,6 +59,10 @@ if (Object.keys(snapshot).length) {
   await writeFile(htmlFile, page.replace("</body>", () => `${snapshotScript(snapshot)}\n</body>`));
   console.log(`Wrote the API's answers into ${path.relative(root, htmlFile)}: ${Object.keys(snapshot).join(", ")}`);
 }
+// Its questions, for readers without JavaScript (AI crawlers mostly): after #root, which React leaves alone
+const shell = await readFile(builderFile, "utf8");
+if (!shell.includes(`${MARKER}</div>`)) throw new Error(`#root's ${MARKER} isn't in resume-builder/index.html`);
+await writeFile(builderFile, shell.replace(`${MARKER}</div>`, () => `${MARKER}</div>\n  <noscript>${builderQuestions()}</noscript>`));
 await fill(builderFile, renderBuilder());
 const builder = await readFile(builderFile, "utf8");
 if (!DATA_MARKER.test(builder)) throw new Error("The structured data's marker isn't in resume-builder/index.html");
