@@ -103,6 +103,20 @@ export const PROJECTS = [
     counts: COACH_COUNTS,
   },
   {
+    // In progress, its code private: no Source or Live yet. Its picture is three screens of its design
+    // (assets/img/projects/interview-prep.webp, marked "Design"), until the app runs live and a real
+    // recording replaces it. `repo` is only its key here: there's no public repository to count.
+    repo: "interview-prep",
+    title: "Interview Prep",
+    short: "Interview Prep",
+    kind: "AI · Voice · In progress",
+    summary:
+      "Mock placement interviews, out loud. A voice interviewer reads the student's resume, asks and follows up, then a report scores five areas with the student's own words as evidence and gives three fixes. A Next.js app, a LiveKit voice agent (Deepgram hears, Claude writes the next line, ElevenLabs speaks) and a scoring job share one Postgres. The first slice is built and tested; its first live run is next.",
+    tech: ["Next.js", "React", "LiveKit Agents", "Python", "Deepgram", "Claude", "ElevenLabs", "PostgreSQL", "Neon", "Render"],
+    image: poster("interview-prep"),
+    imageAlt: "Design of Interview Prep on a phone: setting up an interview, the interviewer asking about the student's project, and the report with a score of 66 and five rubric scores",
+  },
+  {
     // The resume's AI agent, in its own words there (resume-data.js). No demo video or screenshot of it
     // here yet: its picture is a diagram of how it works (assets/img/projects/hcp-crm.webp, drawn in the
     // site's look and marked "Diagram"), until a real one replaces it.

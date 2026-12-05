@@ -56,9 +56,9 @@ describe("the Work section", () => {
   it("keeps this site out of my own projects, which are numbered after it", () => {
     render(<Work />);
     const tabs = within(screen.getByRole("tablist", { name: "My own projects" })).getAllByRole("tab");
-    expect(tabs.map((t) => t.querySelector(".ptab-name").textContent)).toEqual(["English Coach", "HCP CRM", "RN-Wallet", "Todo", "QuickCart"]);
-    expect(tabs.map((t) => t.querySelector(".ptab-num").textContent)).toEqual(["03", "04", "05", "06", "07"]);
-    expect(screen.getByText("5 projects · pick one")).toBeInTheDocument();
+    expect(tabs.map((t) => t.querySelector(".ptab-name").textContent)).toEqual(["English Coach", "Interview Prep", "HCP CRM", "RN-Wallet", "Todo", "QuickCart"]);
+    expect(tabs.map((t) => t.querySelector(".ptab-num").textContent)).toEqual(["03", "04", "05", "06", "07", "08"]);
+    expect(screen.getByText("6 projects · pick one")).toBeInTheDocument();
   });
 
   it("shows the AI CRM agent with its diagram (said to be one), its live demo once, and its source", () => {
