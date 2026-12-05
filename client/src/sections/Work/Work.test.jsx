@@ -73,7 +73,7 @@ describe("the Work section", () => {
   it("shows only the picked repos under More on GitHub, in their order, the neural network in the resume's words", async () => {
     // As GitHub lists them, newest push first: the README, an assignment, practice and notes among them
     const repo = (name, description = `${name}.`) => ({ name, description, url: `https://github.com/AnkitDimri4/${name}`, homepage: null, language: "Python", stars: 1, forks: 0, pushedAt: "2026-11-01T00:00:00Z", commits: 3 });
-    const names = ["AnkitDimri4", "mini-laundry-order-management-qdc", "elementum-figma-to-react", "binance-futures-testnet-bot", "LeetCode2024-25DCC", "Machine_Learning_Notes_and_Projects", "DataScience_Project"];
+    const names = ["jollyrx-masked-rfq-catalog", "AnkitDimri4", "mini-laundry-order-management-qdc", "elementum-figma-to-react", "binance-futures-testnet-bot", "LeetCode2024-25DCC", "Machine_Learning_Notes_and_Projects", "DataScience_Project"];
     vi.resetModules();
     const api = await import("../../lib/api");
     api.setSnapshot({ "/api/v1/portfolio/github": { status: "success", repos: names.map((n) => repo(n)) } });
@@ -82,7 +82,7 @@ describe("the Work section", () => {
       const { default: Fresh } = await import("./Work");
       render(<Fresh />);
       const more = document.querySelector(".more");
-      expect([...more.querySelectorAll(".repo-name")].map((h) => h.textContent)).toEqual(["Neural network from scratch", "binance futures testnet bot", "elementum figma to react"]);
+      expect([...more.querySelectorAll(".repo-name")].map((h) => h.textContent)).toEqual(["JollyRx: masked RFQ catalog", "Neural network from scratch", "binance futures testnet bot", "elementum figma to react"]);
       expect(more).toHaveTextContent("30–5–3 NumPy network trained with backpropagation");
       expect(more).not.toHaveTextContent(/LeetCode|Notes|laundry|AnkitDimri4/);
     } finally {

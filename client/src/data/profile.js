@@ -175,22 +175,30 @@ export const PROJECTS = [
 // LeetCode practice or the profile's README (those are a click away, under All repositories). The newest
 // pushes used to fill the rest, which put take-home assignments and the README there.
 export const PINNED_REPOS = [
+  "jollyrx-masked-rfq-catalog",
   "DataScience_Project",
   "binance-futures-testnet-bot",
   "xml-journal-article-converter",
-  "fullstack-task-manager",
   "zorvyn-finance-dashboard",
   "elementum-figma-to-react",
 ];
 
 // A pinned repo's card in the resume's words, where its own name undersells it: DataScience_Project is the
-// resume's "Neural network from scratch" (its GitHub link says so).
-export const REPO_CARDS = Object.fromEntries(
-  RESUME_PROJECTS.flatMap((p) => {
-    const name = p.links?.find((l) => l.label === "GitHub")?.href.split("/").pop();
-    return name && PINNED_REPOS.includes(name) ? [[name, { title: p.title, description: p.summary }]] : [];
-  })
-);
+// resume's "Neural network from scratch" (its GitHub link says so). JollyRx isn't on the resume: its words
+// are here, from its README.
+export const REPO_CARDS = {
+  ...Object.fromEntries(
+    RESUME_PROJECTS.flatMap((p) => {
+      const name = p.links?.find((l) => l.label === "GitHub")?.href.split("/").pop();
+      return name && PINNED_REPOS.includes(name) ? [[name, { title: p.title, description: p.summary }]] : [];
+    })
+  ),
+  "jollyrx-masked-rfq-catalog": {
+    title: "JollyRx: masked RFQ catalog",
+    description:
+      "A B2B pharma catalog on Zoho where buyers request quotes without learning which plant makes the product. Plant data stays in a private Creator vault; Deluge gives each plant a Node ID and syncs only four masked facts to the Commerce storefront.",
+  },
+};
 
 // Work entries come from resume.js, so the timeline and the resume PDF never disagree.
 // GitHub work the live count can't see: contributions on employers' accounts, in private repos.
