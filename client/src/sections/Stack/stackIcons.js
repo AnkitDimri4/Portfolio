@@ -8,28 +8,31 @@ import {
   SiPostman, SiPycharm, SiRender, SiVercel, SiRedux, SiPlotly, SiJenkins, SiKubernetes,
   SiCloudflare, SiAmazonwebservices, SiGooglecloud, SiGooglecloudstorage, SiXcode, SiIos, SiAndroid,
   SiAppstore, SiGoogleplay, SiClickhouse, SiDocker, SiSentry, SiMixpanel, SiClaude,
+  SiFigma, SiLinear, SiSlack, SiVitest, SiPuppeteer, SiLangchain,
 } from "react-icons/si";
-import { TbBrandVscode, TbApi, TbChartDots, TbPointerFilled, TbShieldLock } from "react-icons/tb";
+import { TbBrandVscode, TbApi, TbChartDots, TbPointerFilled, TbShieldLock, TbSeo, TbDevices, TbSpider } from "react-icons/tb";
 
 export const ICONS = {
   // Frontend
   React: SiReact, "Next.js": SiNextdotjs, TypeScript: SiTypescript, JavaScript: SiJavascript, Redux: SiRedux,
   "Tailwind CSS": SiTailwindcss, "Material UI": SiMui, Bootstrap: SiBootstrap, HTML5: SiHtml5, "CSS / SCSS": SiCss3,
+  "Responsive UI": TbDevices, SEO: TbSeo, Figma: SiFigma,
   // Mobile
   "React Native": SiReact, "Expo & Expo Router": SiExpo, "iOS apps": SiIos, "Android apps": SiAndroid,
   "App Store releases": SiAppstore, "Google Play releases": SiGoogleplay, "OTA updates (EAS)": SiExpo, Xcode: SiXcode,
   "Android Studio": SiAndroidstudio, Firebase: SiFirebase, "RN Chart Kit & SVG": TbChartDots,
   // Backend
   "Node.js": SiNodedotjs, Express: SiExpress, FastAPI: SiFastapi, Django: SiDjango, Flask: SiFlask, "REST APIs": TbApi,
-  "Clerk Auth": SiClerk,
+  "Clerk Auth": SiClerk, "Web scraping": TbSpider,
   // Databases
   MongoDB: SiMongodb, "PostgreSQL · Neon": SiPostgresql, ClickHouse: SiClickhouse, MySQL: SiMysql, "Redis · Upstash": SiRedis,
   // AI / ML & Data
   Python: SiPython, "scikit-learn": SiScikitlearn, "TensorFlow · Keras": SiTensorflow, NumPy: SiNumpy, Pandas: SiPandas,
-  "Matplotlib · Seaborn": SiPlotly, Jupyter: SiJupyter,
+  "Matplotlib · Seaborn": SiPlotly, Jupyter: SiJupyter, LangGraph: SiLangchain,
   // Languages & Tools
   "C++": SiCplusplus, Git: SiGit, GitHub: SiGithub, Postman: SiPostman, "VS Code": TbBrandVscode, Cursor: TbPointerFilled,
-  "Claude Code": SiClaude, PyCharm: SiPycharm,
+  "Claude Code": SiClaude, PyCharm: SiPycharm, Linear: SiLinear, Slack: SiSlack, Vitest: SiVitest,
+  Puppeteer: SiPuppeteer,
   // Cloud, DevOps & Monitoring
   "Google Cloud (GCP)": SiGooglecloud, AWS: SiAmazonwebservices, "Cloud Storage (GCS)": SiGooglecloudstorage,
   Cloudflare: SiCloudflare, Docker: SiDocker, "Kubernetes (K8s)": SiKubernetes, "Jenkins CI/CD": SiJenkins,

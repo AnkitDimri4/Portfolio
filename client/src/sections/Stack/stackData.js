@@ -3,7 +3,10 @@
 export const STACK = [
   {
     group: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "Material UI", "Bootstrap", "HTML5", "CSS / SCSS"],
+    items: [
+      "React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "Material UI", "Bootstrap", "HTML5", "CSS / SCSS",
+      "Responsive UI", "SEO", "Figma",
+    ],
   },
   {
     group: "Mobile",
@@ -14,7 +17,7 @@ export const STACK = [
   },
   {
     group: "Backend",
-    items: ["Node.js", "Express", "FastAPI", "Django", "Flask", "REST APIs", "Clerk Auth"],
+    items: ["Node.js", "Express", "FastAPI", "Django", "Flask", "REST APIs", "Clerk Auth", "Web scraping"],
   },
   {
     group: "Databases",
@@ -22,11 +25,14 @@ export const STACK = [
   },
   {
     group: "AI / ML & Data",
-    items: ["Python", "scikit-learn", "TensorFlow · Keras", "NumPy", "Pandas", "Matplotlib · Seaborn", "Jupyter"],
+    items: ["Python", "scikit-learn", "TensorFlow · Keras", "NumPy", "Pandas", "Matplotlib · Seaborn", "Jupyter", "LangGraph"],
   },
   {
     group: "Languages & Tools",
-    items: ["C++", "Git", "GitHub", "Postman", "VS Code", "Cursor", "Claude Code", "PyCharm"],
+    items: [
+      "C++", "Git", "GitHub", "Postman", "VS Code", "Cursor", "Claude Code", "PyCharm",
+      "Linear", "Slack", "Vitest", "Puppeteer",
+    ],
   },
   {
     group: "Cloud, DevOps & Monitoring",

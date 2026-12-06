@@ -39,7 +39,7 @@ export default {
     "enabled": true,
     "minutes": 30
   },
-  "SUMMARY": "Software Engineer who builds and runs production systems end to end: iOS and Android apps (React Native), web (Next.js, React), APIs (Node.js, MongoDB), LLM apps (LangGraph, Groq, llama.cpp), CI/CD (Jenkins) and cloud (GCP, AWS, Cloudflare). 3+ years across the MERN stack, React Native, Python and ML; mentor to 25,000+ learners.",
+  "SUMMARY": "Software Engineer who builds and runs production systems end to end: iOS and Android apps (React Native), responsive web (Next.js, React), APIs (Node.js, MongoDB), LLM apps (LangGraph, Groq, llama.cpp), CI/CD (Jenkins) and cloud (GCP, AWS, Cloudflare). 3+ years across the MERN stack, React Native, Python and ML; mentor to 25,000+ learners.",
   "EXPERIENCE": [
     {
       "org": "FileSure India Pvt. Ltd.",
@@ -99,7 +99,7 @@ export default {
             [
               "Company screening (3.8M companies)",
               [
-                "Took filters from 60-second timeouts to seconds: counting moved from 26 searches per request to one ClickHouse scan, rebuilt hourly.",
+                "Optimized query performance from 60-second timeouts to seconds: counting moved from 26 searches per request to one ClickHouse scan, rebuilt hourly.",
                 "Sped up a lookup step 7× (0.7 s → 0.1 s); a test on 3,000 random companies checks that the filter counts match the results.",
                 "Built 42 sectors and 146 sub-sectors across both NIC code editions, with precision checked on 20 companies each.",
                 "Classified 274K companies by their real business, read from their MGT-7 annual returns.",
@@ -114,6 +114,12 @@ export default {
               ]
             ],
             [
+              "Website (filesure.in)",
+              [
+                "Worked on filesure.in's responsive Next.js website, with the cart, checkout and support chat shared with the iOS and Android apps."
+              ]
+            ],
+            [
               "Company-data API",
               [
                 "Added director appointment and cessation history and ready-to-show capital figures to api.filesure.in, and fixed its public docs portal."
@@ -123,16 +129,18 @@ export default {
               "Releases & infrastructure",
               [
                 "Ran 7 tagged production releases in one week through gated Jenkins CI/CD pipelines, and handled incidents.",
-                "Managed GCP (VMs, Cloud Storage), AWS and Cloudflare, with zero-trust server access over NetBird and 21 runbooks."
+                "Managed GCP (VMs, Cloud Storage), AWS and Cloudflare, with zero-trust server access over NetBird and 21 runbooks.",
+                "Collaborated Agile with the founder in Linear and Slack: bug tracking, debugging production issues with Sentry, and code review on GitHub pull requests."
               ]
             ]
           ],
           "points": [
-            "Rebuilt company screening for 3.8M companies on ClickHouse in 6 days: one scan instead of 26 searches took filters from 60 s timeouts to seconds.",
+            "Optimized screening performance for 3.8M companies on ClickHouse in 6 days: one scan instead of 26 searches took filters from 60 s timeouts to seconds.",
             "Built 42 sectors and 146 sub-sectors, classified 274K companies from MGT-7 returns, and grew turnover data from 8 to 27,873 public companies.",
             "Launched the iOS app on the App Store (3 Aug 2026) and shipped both apps to 1.0.13, with ~50 over-the-air updates from Aug to Oct.",
-            "Added director history and ready-to-show capital to the API, and fixed its docs.",
-            "Ran the tech with the founder: 7 releases in a week via gated Jenkins CI/CD, incidents, 21 runbooks; GCP, AWS, Cloudflare and NetBird zero-trust access."
+            "Worked on filesure.in's responsive Next.js website (cart, checkout, support chat shared with the apps); added director history to the API.",
+            "Ran the tech with the founder: 7 releases in a week via gated Jenkins CI/CD, incidents, 21 runbooks; GCP, AWS, Cloudflare and NetBird zero-trust access.",
+            "Collaborated Agile in Linear and Slack: bug tracking, debugging, code review."
           ]
         },
         {
@@ -163,14 +171,14 @@ export default {
               "APIs, support & docs",
               [
                 "Built the name → CIN/DIN lookup API, which returns each match with the fields to pick the right one, with OpenAPI docs, a developer guide and sandbox tests.",
-                "Resolved support tickets end to end, tracing what users saw to backend root causes, and wrote 15 docs and runbooks."
+                "Debugged support tickets end to end with users, tracing what they saw to backend root causes, and wrote 15 docs and runbooks."
               ]
             ]
           ],
           "points": [
             "Built FileSure's iOS and Android apps from scratch in React Native (Expo), writing 92 of the first 100 commits: sign-in, payments, push; on Google Play from 13 Jul 2026.",
             "Led the backend's move from AWS to GCP (Kubernetes) behind a gated Jenkins pipeline, and indexed 3.67M companies and 8.7M directors with 0 failures.",
-            "Built the name → CIN/DIN lookup API with OpenAPI docs and sandbox tests; resolved support tickets end to end and wrote 15 docs and runbooks.",
+            "Built the name → CIN/DIN lookup API with OpenAPI docs and sandbox tests; debugged support tickets with users to root causes; wrote 15 docs and runbooks.",
             "Promoted to full-time Software Engineer after 3 months of a 6-month internship."
           ]
         }
@@ -187,7 +195,7 @@ export default {
           "end": "Present",
           "points": [
             "Mentored 25,000+ students in MERN, DSA (C++/Python), ML and React Native.",
-            "Led real-world ML projects end to end: employee retention, food delivery time prediction and global pollution analysis."
+            "Led real-world ML projects end to end: employee retention, delivery time prediction and pollution analysis."
           ]
         }
       ]
@@ -210,12 +218,12 @@ export default {
           "href": "https://portfolio-nine-orcin-33.vercel.app/brain-map/"
         }
       ],
-      "summary": "Pre-rendered React site and Node.js API, which also host the AI English coach.",
+      "summary": "Responsive, SEO-optimized React site and Node.js API; hosts the AI English coach.",
       "points": [
         "Built a [resume builder](https://portfolio-nine-orcin-33.vercel.app/resume-builder/): 5 templates, ATS check, PDF by email and Google sign-in.",
-        "Built a scheduler booking Google Meet calls into Google Calendar; 1,200+ CI tests."
+        "Built a scheduler booking Google Meet calls into Google Calendar; Lighthouse 100 on desktop; 1,200+ unit tests and browser tests in CI."
       ],
-      "tech": "React, Vite, Node.js, Express, PostgreSQL (Neon), Google Calendar & Gmail APIs, GitHub Actions"
+      "tech": "React, Vite, Node.js, Express, PostgreSQL (Neon), Google APIs, Vitest, Puppeteer, GitHub Actions"
     },
     {
       "title": "AI English coach — llama.cpp + Groq",
@@ -282,17 +290,6 @@ export default {
         "Admin dashboard for products, orders, users and reviews, with sales charts."
       ],
       "tech": "React, Redux, Material UI, Node.js, Express, MongoDB, Stripe, Cloudinary, Chart.js"
-    },
-    {
-      "title": "Neural network from scratch",
-      "links": [
-        {
-          "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/DataScience_Project"
-        }
-      ],
-      "summary": "30–5–3 NumPy network trained with backpropagation: 95.67% accuracy on A–C.",
-      "tech": "Python, NumPy"
     }
   ],
   "GITHUB": {
@@ -314,15 +311,15 @@ export default {
     ],
     [
       "Frontend",
-      "React, Next.js, Redux, HTML, CSS, Tailwind CSS"
+      "React, Next.js, Redux, HTML, CSS, Tailwind, responsive design, SEO, Figma"
     ],
     [
       "Backend",
-      "Node.js, Express, FastAPI, Django, Flask, REST APIs, JWT"
+      "Node.js, Express, FastAPI, Django, Flask, REST APIs, JWT, web scraping"
     ],
     [
       "Databases",
-      "MongoDB, PostgreSQL, ClickHouse, Redis"
+      "MongoDB, PostgreSQL, MySQL, ClickHouse, Redis"
     ],
     [
       "Cloud & DevOps",
@@ -334,7 +331,7 @@ export default {
     ],
     [
       "AI & LLMs",
-      "LangGraph, tool calling, JSON output, Groq, llama.cpp, Whisper, evals"
+      "LLM orchestration (LangGraph), AI agents, Groq, llama.cpp, Whisper"
     ],
     [
       "Machine Learning",
@@ -342,7 +339,7 @@ export default {
     ],
     [
       "Tools",
-      "Git, GitHub, Postman, VS Code, Cursor, Claude Code"
+      "Git, GitHub, Linear, Slack, Cursor, Claude Code"
     ]
   ],
   "LANGUAGES": "English, Hindi",

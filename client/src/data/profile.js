@@ -183,9 +183,8 @@ export const PINNED_REPOS = [
   "elementum-figma-to-react",
 ];
 
-// A pinned repo's card in the resume's words, where its own name undersells it: DataScience_Project is the
-// resume's "Neural network from scratch" (its GitHub link says so). JollyRx isn't on the resume: its words
-// are here, from its README.
+// A pinned repo's card in the resume's words, where its own name undersells it. The neural network
+// (DataScience_Project) and JollyRx aren't on the resume, which keeps to one page: their words are here.
 export const REPO_CARDS = {
   ...Object.fromEntries(
     RESUME_PROJECTS.flatMap((p) => {
@@ -193,6 +192,10 @@ export const REPO_CARDS = {
       return name && PINNED_REPOS.includes(name) ? [[name, { title: p.title, description: p.summary }]] : [];
     })
   ),
+  DataScience_Project: {
+    title: "Neural network from scratch",
+    description: "30–5–3 NumPy network trained with backpropagation: 95.67% accuracy on A–C.",
+  },
   "jollyrx-masked-rfq-catalog": {
     title: "JollyRx: masked RFQ catalog",
     description:
