@@ -134,4 +134,4 @@ export const sendJSON = async (path, { method = "GET", body, headers } = {}) => 
   return data ?? {};
 };
 
-export const postJSON = (path, body) => sendJSON(path, { method: "POST", body });
+export const postJSON = (path, body, headers) => sendJSON(path, { method: "POST", body, headers });

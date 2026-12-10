@@ -1,0 +1,160 @@
+/* The human check's chip and Cloudflare's checkbox (HumanCheck.jsx). Motion is transform and opacity
+   only, on one small chip, with no blur (docs/runbooks/smooth-effects.md); none with reduced motion. */
+.human {
+  --human-glide: cubic-bezier(0.22, 0.8, 0.25, 1);
+  --human-good: var(--accent-2-ink, #3ee6c6);
+  --human-bad: var(--accent-ink, #ff8a5c);
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.human-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
+  overflow: hidden;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.09));
+  border-radius: 999px;
+  color: var(--muted, #a3a097);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  transition:
+    color 0.35s var(--human-glide),
+    border-color 0.35s var(--human-glide),
+    background-color 0.35s var(--human-glide);
+}
+
+.human-icon {
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+
+/* Checking: a soft light passes across the chip, and the shield breathes */
+.human-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--human-good) 22%, transparent) 50%, transparent 70%);
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.human.is-checking .human-chip,
+.human.is-needed .human-chip {
+  color: var(--text, #f2efe8);
+  border-color: var(--line-strong, rgba(255, 255, 255, 0.2));
+}
+.human.is-checking .human-chip::after {
+  opacity: 1;
+  animation: human-sweep 1.3s var(--human-glide) infinite;
+}
+.human.is-checking .human-icon {
+  animation: human-breathe 1.3s ease-in-out infinite;
+}
+
+/* Verified: the chip turns the good colour, and the tick pops in */
+.human.is-verified .human-chip {
+  color: var(--human-good);
+  border-color: color-mix(in srgb, var(--human-good) 45%, transparent);
+  background: color-mix(in srgb, var(--human-good) 9%, transparent);
+}
+.human.is-verified .human-icon {
+  animation: human-pop 0.45s var(--human-glide) both;
+}
+
+/* Didn't pass: the warning colour and one small nudge */
+.human.is-failed .human-chip {
+  color: var(--human-bad);
+  border-color: color-mix(in srgb, var(--human-bad) 45%, transparent);
+  animation: human-nudge 0.4s var(--human-glide);
+}
+
+/* Cloudflare's checkbox: folded away unless it's needed, then it slides open */
+.human-widget {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.35s var(--human-glide),
+    opacity 0.25s var(--human-glide);
+}
+.human.is-needed .human-widget {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.human-widget > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Cloudflare draws its checkbox in the site's theme (HumanCheck.jsx); the frame gives it the site's
+   corners and line, and a small rise as it opens */
+.human-box {
+  width: min(100%, 26rem);
+  border-radius: var(--radius-sm, 12px);
+  box-shadow: 0 0 0 1px var(--line-strong, rgba(255, 255, 255, 0.2));
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition: transform 0.35s var(--human-glide);
+}
+.human-box:empty {
+  box-shadow: none;
+}
+.human.is-needed .human-box {
+  transform: none;
+}
+/* Cloudflare's frame sits inside, square-cornered; no gap under it */
+.human-box iframe {
+  display: block;
+}
+
+@keyframes human-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes human-breathe {
+  50% {
+    transform: scale(0.86);
+    opacity: 0.7;
+  }
+}
+@keyframes human-pop {
+  from {
+    transform: scale(0.4) rotate(-12deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.18);
+  }
+}
+@keyframes human-nudge {
+  30% {
+    transform: translateX(-3px);
+  }
+  65% {
+    transform: translateX(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .human-chip,
+  .human-widget,
+  .human-box {
+    transition: none;
+  }
+  .human-box {
+    transform: none;
+  }
+  .human-chip::after,
+  .human.is-checking .human-chip::after,
+  .human.is-checking .human-icon,
+  .human.is-verified .human-icon,
+  .human.is-failed .human-chip {
+    animation: none;
+  }
+}

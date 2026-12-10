@@ -9,6 +9,7 @@ import portrait from "../../assets/img/portrait.webp";
 import { bookingEnabled, bookingProps } from "../../lib/booking";
 import RiseWords from "../../components/RiseWords";
 import FloatChips from "../../components/FloatChips/FloatChips";
+import HumanCheck, { useHuman } from "../../components/HumanCheck/HumanCheck";
 import "./Contact.css";
 
 // Facts that float beside the title (components/FloatChips): each is on the page in words too, the call's
@@ -28,6 +29,7 @@ const Contact = () => {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState({ state: "idle", message: "" });
   const [copied, setCopied] = useState(false);
+  const human = useHuman();
   // The form is pre-rendered; it can only be sent once React is running (see `ready` below).
   const [ready, setReady] = useState(false);
 
@@ -46,10 +48,12 @@ const Contact = () => {
       SLOW_MS
     );
     try {
-      await postJSON("/api/v1/portfolio/sendEmail", form);
+      await postJSON("/api/v1/portfolio/sendEmail", form, await human.headers());
+      human.done();
       setForm(EMPTY);
       setStatus({ state: "sent", message: "Thanks — your message is on its way. I'll reply soon." });
     } catch (err) {
+      human.done(err);
       setStatus({ state: "error", message: err.message });
     } finally {
       clearTimeout(slow);
@@ -175,6 +179,7 @@ const Contact = () => {
                 {status.message}
               </p>
             </div>
+            <HumanCheck human={human} />
           </Reveal>
         </div>
       </div>
