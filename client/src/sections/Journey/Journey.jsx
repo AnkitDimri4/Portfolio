@@ -66,7 +66,7 @@ const Journey = () => (
 
       <ol className="journey-list">
         {JOURNEY.map((item, i) => (
-          <Reveal as="li" className="jitem" key={item.title} delay={i % 2}>
+          <Reveal as="li" className="jitem" key={`${item.title} ${item.org}`} delay={i % 2}>
             <div className="jitem-side">
               <p className="label">{item.period}</p>
               <span className="jitem-tag">{item.tag}</span>

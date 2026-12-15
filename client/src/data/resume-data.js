@@ -42,6 +42,20 @@ export default {
   "SUMMARY": "Software Engineer who builds and runs production systems end to end: iOS and Android apps (React Native), responsive web (Next.js, React), APIs (Node.js, MongoDB), LLM apps (LangGraph, Groq, llama.cpp), CI/CD (Jenkins) and cloud (GCP, AWS, Cloudflare). 3+ years across the MERN stack, React Native, Python and ML; mentor to 25,000+ learners.",
   "EXPERIENCE": [
     {
+      "org": "ZipNom Technologies Pvt. Ltd.",
+      "short": "ZipNom",
+      "location": "Remote",
+      "roles": [
+        {
+          "title": "Software Engineer",
+          "type": "Full-time",
+          "start": "Nov 2026",
+          "end": "Nov 2026",
+          "points": []
+        }
+      ]
+    },
+    {
       "org": "FileSure India Pvt. Ltd.",
       "short": "FileSure",
       "location": "Remote",
@@ -192,10 +206,10 @@ export default {
           "title": "Technical Mentor – Full Stack, React Native & AI/ML",
           "type": "Part-time",
           "start": "Feb 2023",
-          "end": "Present",
+          "end": "Dec 2026",
           "points": [
             "Mentored 25,000+ students in MERN, DSA (C++/Python), ML and React Native.",
-            "Led real-world ML projects end to end: employee retention, delivery time prediction and pollution analysis."
+            "Led ML projects end to end: employee retention, delivery time, pollution analysis."
           ]
         }
       ]
@@ -221,7 +235,7 @@ export default {
       "summary": "Responsive, SEO-optimized React site and Node.js API; hosts the AI English coach.",
       "points": [
         "Built a [resume builder](https://portfolio-nine-orcin-33.vercel.app/resume-builder/): 5 templates, ATS check, PDF by email and Google sign-in.",
-        "Built a scheduler booking Google Meet calls into Google Calendar; Lighthouse 100 on desktop; 1,200+ unit tests and browser tests in CI."
+        "Built a Google Meet scheduler; Lighthouse 100 on desktop; 1,200+ tests in CI."
       ],
       "tech": "React, Vite, Node.js, Express, PostgreSQL (Neon), Google APIs, Vitest, Puppeteer, GitHub Actions"
     },
