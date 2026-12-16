@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiArrowUp, FiArrowUpRight, FiCalendar, FiClock, FiEdit3, FiFileText, FiMail, FiMapPin, FiMaximize2 } from "react-icons/fi";
+import { FiArrowUp, FiArrowUpRight, FiBriefcase, FiCalendar, FiClock, FiEdit3, FiFileText, FiMail, FiMapPin, FiMaximize2 } from "react-icons/fi";
 import LocalTime from "../LocalTime";
 import { NAV, PROFILE, RESUME_BUILDER } from "../../data/profile";
 import { useTheme } from "../../lib/theme";
@@ -49,6 +49,11 @@ const Footer = () => {
             <li>
               <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="footer-link">
                 <FiFileText aria-hidden="true" /> Resume (PDF)
+              </a>
+            </li>
+            <li>
+              <a href="/freelance/" className="footer-link">
+                <FiBriefcase aria-hidden="true" /> Hire me: freelance
               </a>
             </li>
             {RESUME_BUILDER.enabled && (
