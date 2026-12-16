@@ -98,6 +98,26 @@
   background: var(--accent);
   color: var(--on-accent);
 }
+/* "Hire me as a freelancer": a link to /freelance/, the same card with an icon in place of the photo */
+.contact-freelance {
+  text-decoration: none;
+  margin-top: -1rem; /* close under the call card, as a pair */
+}
+.contact-freelance-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent-2);
+  color: var(--accent-2);
+}
+.contact-freelance-icon svg {
+  position: static;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
 .contact-book-text {
   display: grid;
   gap: 0.2rem;

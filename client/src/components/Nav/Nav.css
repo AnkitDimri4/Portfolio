@@ -310,7 +310,8 @@
   gap: 0.5rem;
 }
 
-@media (max-width: 1180px) {
+/* Up to 1320 px (from 1180 before Freelance joined the bar): the numbers go, so the name keeps one row */
+@media (max-width: 1320px) {
   .nav-links a {
     padding: 0.45rem 0.65rem;
   }
@@ -329,8 +330,20 @@
   }
 }
 
+/* Freelance: the quiet button beside "Let's talk", to the page for clients (/freelance/) */
+.nav-hire {
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.nav-hire svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
 @media (max-width: 960px) {
   .nav-links,
+  .nav-hire,
   .nav-cta {
     display: none;
   }

@@ -91,7 +91,7 @@ const Contact = () => {
         <div className="grid-12 contact-grid">
           <Reveal className="contact-direct" delay={1}>
             <p className="lede">
-              Hiring, collaborating, or need a mentor for your team? Drop a message — I'd love to hear about it.
+              Hiring, building a product, or need a mentor for your team? Drop a message — I'd love to hear about it.
             </p>
 
             {bookingEnabled && (
@@ -107,6 +107,18 @@ const Contact = () => {
                 <FiArrowUpRight className="channel-arrow" aria-hidden="true" />
               </button>
             )}
+
+            {/* For clients: the freelance page, with the services and the work behind them */}
+            <a className="contact-book contact-freelance" href="/freelance/">
+              <span className="contact-book-avatar contact-freelance-icon" aria-hidden="true">
+                <FiBriefcase />
+              </span>
+              <span className="contact-book-text">
+                <strong>Hire me as a freelancer</strong>
+                <span className="label">Websites · iOS & Android apps · AI agents</span>
+              </span>
+              <FiArrowUpRight className="channel-arrow" aria-hidden="true" />
+            </a>
 
             <div className="contact-email">
               <FiMail className="contact-email-icon" aria-hidden="true" />

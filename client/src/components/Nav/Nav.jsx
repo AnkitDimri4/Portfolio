@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { FiArrowUpRight, FiEdit3, FiLogIn, FiMoon, FiSun, FiUserCheck } from "react-icons/fi";
+import { FiArrowUpRight, FiBriefcase, FiEdit3, FiLogIn, FiMoon, FiSun, FiUserCheck } from "react-icons/fi";
 import { LuBrainCircuit } from "react-icons/lu";
 import { NAV, PROFILE, RESUME_BUILDER } from "../../data/profile";
 import { useTheme } from "../../lib/theme";
@@ -109,6 +109,9 @@ const Nav = () => {
               <LuBrainCircuit size={18} />
             </a>
             <ThemeToggle />
+            <a className="btn btn-sm nav-hire" href="/freelance/" title="Hire me: websites, iOS and Android apps, AI agents">
+              <FiBriefcase size={15} aria-hidden="true" /> Freelance
+            </a>
             <a className="btn btn-primary btn-glass btn-sm nav-cta" href="#contact">
               Let's talk <FiArrowUpRight size={16} />
             </a>
@@ -143,7 +146,14 @@ const Nav = () => {
               <FiArrowUpRight className="mm-arrow" aria-hidden="true" />
             </a>
           ))}
-          <a href="/brain-map/" style={{ "--i": NAV.length }}>
+          <a href="/freelance/" style={{ "--i": NAV.length }}>
+            <span className="mm-icon" aria-hidden="true">
+              <FiBriefcase />
+            </span>
+            <span className="mm-label">Freelance: hire me</span>
+            <FiArrowUpRight className="mm-arrow" aria-hidden="true" />
+          </a>
+          <a href="/brain-map/" style={{ "--i": NAV.length + 1 }}>
             <span className="mm-icon" aria-hidden="true">
               <LuBrainCircuit />
             </span>
@@ -152,7 +162,7 @@ const Nav = () => {
           </a>
           {/* The resume builder: no longer a button in the hero, so it's here on phones */}
           {RESUME_BUILDER.enabled && (
-            <a href={RESUME_BUILDER.href} style={{ "--i": NAV.length + 1 }}>
+            <a href={RESUME_BUILDER.href} style={{ "--i": NAV.length + 2 }}>
               <span className="mm-icon" aria-hidden="true">
                 <FiEdit3 />
               </span>
@@ -160,7 +170,7 @@ const Nav = () => {
               <FiArrowUpRight className="mm-arrow" aria-hidden="true" />
             </a>
           )}
-          <a href={account.href} style={{ "--i": NAV.length + 2 }}>
+          <a href={account.href} style={{ "--i": NAV.length + 3 }}>
             <span className="mm-icon" aria-hidden="true">
               <account.Icon />
             </span>
