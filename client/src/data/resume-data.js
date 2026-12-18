@@ -383,5 +383,8 @@ export default {
     "Tutedude: MERN, Data Science, ML, React Native, DSA, Python, C++ · [view all](https://portfolio-nine-orcin-33.vercel.app/#certificates)",
     "freeCodeCamp: [Responsive Web Design](https://www.freecodecamp.org/certification/ankitdimri/responsive-web-design) (300 hrs)",
     "HackerRank: [Python (Basic)](https://www.hackerrank.com/certificates/298d6262809d)"
-  ]
+  ],
+  "STYLE": {
+    "icons": "ink"
+  }
 };
