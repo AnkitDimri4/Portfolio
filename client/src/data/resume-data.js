@@ -45,13 +45,35 @@ export default {
       "org": "ZipNom Technologies Pvt. Ltd.",
       "short": "ZipNom",
       "location": "Remote",
+      "skills": [
+        "Python",
+        "Web scraping",
+        "Data pipelines",
+        "Data engineering",
+        "ClickHouse",
+        "AWS (S3, EC2, IAM, CloudWatch, Lambda)",
+        "Front-end development",
+        "Back-end development"
+      ],
       "roles": [
         {
           "title": "Software Engineer",
           "type": "Full-time",
           "start": "Nov 2026",
           "end": "Nov 2026",
-          "points": []
+          "summary": "Data engineering and full-stack work, from collecting the data to deploying the product.",
+          "highlights": [
+            [
+              "What I did",
+              [
+                "Built and maintained Python scrapers and data pipelines for company data, with data-quality checks.",
+                "Ran ClickHouse, VMs and AWS (S3, EC2, Lambda), and built the full stack and its deployment."
+              ]
+            ]
+          ],
+          "points": [
+            "Built Python scrapers and data pipelines, ClickHouse, AWS and the full stack."
+          ]
         }
       ]
     },
@@ -151,7 +173,7 @@ export default {
           "points": [
             "Optimized screening performance for 3.8M companies on ClickHouse in 6 days: one scan instead of 26 searches took filters from 60 s timeouts to seconds.",
             "Built 42 sectors and 146 sub-sectors, classified 274K companies from MGT-7 returns, and grew turnover data from 8 to 27,873 public companies.",
-            "Launched the iOS app on the App Store (3 Aug 2026) and shipped both apps to 1.0.13, with ~50 over-the-air updates from Aug to Oct.",
+            "Shipped the iOS app (3 Aug 2026) and both apps to 1.0.13, with ~50 OTA updates.",
             "Worked on filesure.in's responsive Next.js website (cart, checkout, support chat shared with the apps); added director history to the API.",
             "Ran the tech with the founder: 7 releases in a week via gated Jenkins CI/CD, incidents, 21 runbooks; GCP, AWS, Cloudflare and NetBird zero-trust access.",
             "Collaborated Agile in Linear and Slack: bug tracking, debugging, code review."
