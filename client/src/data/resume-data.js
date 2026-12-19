@@ -385,6 +385,7 @@ export default {
     "HackerRank: [Python (Basic)](https://www.hackerrank.com/certificates/298d6262809d)"
   ],
   "STYLE": {
-    "icons": "ink"
+    "icons": "ink",
+    "links": "ink"
   }
 };
