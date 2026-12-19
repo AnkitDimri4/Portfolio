@@ -77,7 +77,7 @@ const Journey = () => (
               {item.roles?.length > 0 && (
                 <ol className="jitem-roles">
                   {item.roles.map((r) => (
-                    <li key={r.title}>
+                    <li key={`${r.title} ${r.period}`}>{/* one title can come twice: a change from full-time to part-time */}
                       <p className="jitem-role">
                         <span>{r.title}</span>
                         <span className="label">{r.period}</span>

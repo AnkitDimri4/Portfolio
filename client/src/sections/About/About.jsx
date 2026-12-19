@@ -180,7 +180,7 @@ const About = () => {
               <Stat icon={FiSmartphone} label="App updates shipped" value={80} suffix="+">
                 <p className="stat-note label">FileSure&apos;s iOS &amp; Android apps, built from scratch</p>
               </Stat>
-              {/* Building and teaching, not "experience": the mentoring was part-time, and it says so */}
+              {/* Building and teaching: an employer that was only part-time says so */}
               <Stat icon={FiCode} label="Years building & teaching" value={EXPERIENCE_YEARS.years} decimals={EXPERIENCE_YEARS.years % 1 ? 1 : 0} suffix="+">
                 <Split
                   label="By employer"

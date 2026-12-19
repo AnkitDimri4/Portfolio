@@ -72,7 +72,8 @@ export default {
             ]
           ],
           "points": [
-            "Built Python scrapers and data pipelines, ClickHouse, AWS and the full stack."
+            "Built Python scrapers and data pipelines, with checks on the data's quality.",
+            "Ran ClickHouse, VMs and AWS (S3, EC2, Lambda), and built the full stack."
           ]
         }
       ]
@@ -174,7 +175,7 @@ export default {
             "Optimized screening performance for 3.8M companies on ClickHouse in 6 days: one scan instead of 26 searches took filters from 60 s timeouts to seconds.",
             "Built 42 sectors and 146 sub-sectors, classified 274K companies from MGT-7 returns, and grew turnover data from 8 to 27,873 public companies.",
             "Shipped the iOS app (3 Aug 2026) and both apps to 1.0.13, with ~50 OTA updates.",
-            "Worked on filesure.in's responsive Next.js website (cart, checkout, support chat shared with the apps); added director history to the API.",
+            "Worked on filesure.in's Next.js website: cart, checkout and support chat.",
             "Ran the tech with the founder: 7 releases in a week via gated Jenkins CI/CD, incidents, 21 runbooks; GCP, AWS, Cloudflare and NetBird zero-trust access.",
             "Collaborated Agile in Linear and Slack: bug tracking, debugging, code review."
           ]
@@ -214,7 +215,7 @@ export default {
           "points": [
             "Built FileSure's iOS and Android apps from scratch in React Native (Expo), writing 92 of the first 100 commits: sign-in, payments, push; on Google Play from 13 Jul 2026.",
             "Led the backend's move from AWS to GCP (Kubernetes) behind a gated Jenkins pipeline, and indexed 3.67M companies and 8.7M directors with 0 failures.",
-            "Built the name → CIN/DIN lookup API with OpenAPI docs and sandbox tests; debugged support tickets with users to root causes; wrote 15 docs and runbooks.",
+            "Built the name → CIN/DIN lookup API, with OpenAPI docs and sandbox tests.",
             "Promoted to full-time Software Engineer after 3 months of a 6-month internship."
           ]
         }
@@ -227,11 +228,17 @@ export default {
         {
           "title": "Technical Mentor – Full Stack, React Native & AI/ML",
           "type": "Part-time",
-          "start": "Feb 2023",
+          "start": "Apr 2026",
           "end": "Dec 2026",
+          "points": []
+        },
+        {
+          "title": "Technical Mentor – Full Stack, React Native & AI/ML",
+          "type": "Full-time",
+          "start": "Feb 2023",
+          "end": "Mar 2026",
           "points": [
-            "Mentored 25,000+ students in MERN, DSA (C++/Python), ML and React Native.",
-            "Led ML projects end to end: employee retention, delivery time, pollution analysis."
+            "Mentored 25,000+ learners in MERN, DSA, ML, React Native; led 3 ML projects."
           ]
         }
       ]

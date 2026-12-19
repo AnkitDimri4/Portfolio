@@ -215,8 +215,8 @@ export const allContributions = (publicCommits) =>
   publicCommits == null ? null : WORK_CONTRIBUTIONS.reduce((sum, w) => sum + w.count, publicCommits);
 
 // Years building and teaching: every month at an employer counted once, rounded down to a half year
-// (44 months → 3.5), with each employer's share, oldest first, marked part-time where it was (the
-// mentoring), so the number reads as what it is.
+// (44 months → 3.5), with each employer's share, oldest first, marked part-time where every role there
+// was, so the number reads as what it is.
 const MONTHS_WORKED = new Set(EXPERIENCE.flatMap(monthsAt)).size;
 export const EXPERIENCE_YEARS = {
   years: Math.floor((MONTHS_WORKED / 12) * 2) / 2,

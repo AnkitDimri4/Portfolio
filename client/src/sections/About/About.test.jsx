@@ -41,9 +41,11 @@ describe("the About section's live stats", () => {
     expect(stats).toHaveTextContent("80+App updates shipped");
     expect(stats).not.toHaveTextContent("92.7%");
     expect(stats).not.toHaveTextContent("#102,432");
-    // The years are building and teaching, and the mentoring says it was part-time
+    // The years are building and teaching. Tutedude was full-time until March 2026, so it isn't marked
+    // part-time; an employer only part-time would be
     expect(stats).toHaveTextContent("Years building & teaching");
-    expect(stats).toHaveTextContent("Tutedude (part-time)");
+    expect(stats).toHaveTextContent("Tutedude");
+    expect(stats).not.toHaveTextContent("Tutedude (part-time)");
     expect(stats).not.toHaveTextContent("Years of experience");
   });
 
