@@ -77,7 +77,7 @@ const Journey = () => (
               {item.roles?.length > 0 && (
                 <ol className="jitem-roles">
                   {item.roles.map((r) => (
-                    <li key={`${r.title} ${r.period}`}>{/* one title can come twice: a change from full-time to part-time */}
+                    <li key={`${r.title} ${r.period}`}>{/* one title can come twice: a change of employment type */}
                       <p className="jitem-role">
                         <span>{r.title}</span>
                         <span className="label">{r.period}</span>
@@ -96,12 +96,17 @@ const Journey = () => (
                   ))}
                 </ol>
               )}
-              {item.points.length > 0 && (
-                <ul className="jitem-points">
-                  {item.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+              {item.summary && <p className="jitem-role-summary">{item.summary}</p>}
+              {item.highlights ? (
+                <Highlights groups={item.highlights} />
+              ) : (
+                item.points.length > 0 && (
+                  <ul className="jitem-points">
+                    {item.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                )
               )}
               {item.skills?.length > 0 && (
                 <div className="jitem-skills">

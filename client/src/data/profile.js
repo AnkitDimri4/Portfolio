@@ -233,13 +233,16 @@ const WORK = EXPERIENCE.map((job) => ({
   tag: "Work",
   title: job.roles[0].title,
   org: [job.org, job.location, ...(showType(job.roles[0]) ? [job.roles[0].type] : [])].join(" · "),
-  // A promotion shows each role with its own points, newest first; one role just lists its points.
+  // A promotion shows each role with its own points, newest first. One role shows its summary and
+  // highlights where it has them (fuller than the resume's points), else its points.
   roles:
     job.roles.length > 1
       ? job.roles.map((r) => ({ title: r.title, period: period(r), summary: r.summary, highlights: r.highlights, points: r.points }))
       : [],
   links: job.links ?? [],
   skills: job.skills ?? [],
+  summary: job.roles.length > 1 ? undefined : job.roles[0].summary,
+  highlights: job.roles.length > 1 ? undefined : job.roles[0].highlights,
   points: job.roles.length > 1 ? [] : job.roles[0].points,
 }));
 

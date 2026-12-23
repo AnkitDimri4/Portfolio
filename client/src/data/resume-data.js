@@ -64,10 +64,23 @@ export default {
           "summary": "Data engineering and full-stack work, from collecting the data to deploying the product.",
           "highlights": [
             [
-              "What I did",
+              "Data pipelines",
               [
-                "Built and maintained Python scrapers and data pipelines for company data, with data-quality checks.",
-                "Ran ClickHouse, VMs and AWS (S3, EC2, Lambda), and built the full stack and its deployment."
+                "Built and maintained Python scrapers that collect company data, and the pipelines that process it.",
+                "Added checks on the data's quality, and improved how it is processed."
+              ]
+            ],
+            [
+              "Infrastructure",
+              [
+                "Managed the ClickHouse database and the virtual machines it runs on.",
+                "Ran the product on AWS: S3, EC2, IAM, CloudWatch and Lambda, with Systems Manager Parameter Store for its settings and secrets."
+              ]
+            ],
+            [
+              "Full stack",
+              [
+                "Built the complete front end, back end and deployment."
               ]
             ]
           ],
@@ -227,16 +240,32 @@ export default {
       "roles": [
         {
           "title": "Technical Mentor – Full Stack, React Native & AI/ML",
-          "type": "Part-time",
-          "start": "Apr 2026",
-          "end": "Dec 2026",
-          "points": []
-        },
-        {
-          "title": "Technical Mentor – Full Stack, React Native & AI/ML",
-          "type": "Full-time",
+          "type": "",
           "start": "Feb 2023",
-          "end": "Mar 2026",
+          "end": "Dec 2026",
+          "summary": "Mentored learners remotely in full stack, React Native, DSA and AI/ML, from their first concepts to finished projects.",
+          "highlights": [
+            [
+              "Mentoring",
+              [
+                "Mentored 25,000+ learners in MERN full stack, React Native, DSA (C++/Python) and ML.",
+                "Answered learners' questions, and reviewed their assignments and projects with clear, constructive feedback.",
+                "Helped learners get ready for coding interviews with data structures and algorithms."
+              ]
+            ],
+            [
+              "Projects",
+              [
+                "Led ML projects end to end: employee retention, delivery time and pollution analysis."
+              ]
+            ],
+            [
+              "Recognition",
+              [
+                "Left with an experience certificate and a letter of recommendation from Tutedude's co-founders."
+              ]
+            ]
+          ],
           "points": [
             "Mentored 25,000+ learners in MERN, DSA, ML, React Native; led 3 ML projects."
           ]

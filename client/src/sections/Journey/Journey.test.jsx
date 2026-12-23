@@ -1,40 +1,45 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { JOURNEY } from "../../data/profile";
 import Journey from "./Journey";
 
-// Every role that has parts: [the role, its parts' headings]
-const roles = JOURNEY.flatMap((item) => item.roles ?? []).filter((r) => r.highlights?.length);
+// Every set of parts, in page order: a one-role job's own, or each role's in a promotion.
+// A part is [its heading, its points].
+const parts = JOURNEY.flatMap((item) =>
+  item.highlights?.length ? [item.highlights] : (item.roles ?? []).filter((r) => r.highlights?.length).map((r) => r.highlights),
+);
+const folded = parts.filter((groups) => groups.length > 1);
+const names = (areas) => (areas.length > 1 ? `${areas.slice(0, -1).join(", ")} and ${areas.at(-1)}` : areas[0]);
 
 describe("the Journey section", () => {
-  it("shows each role's first part and folds the rest under a line that names them", () => {
+  it("shows each first part and folds the rest under a line that names them", () => {
     const { container } = render(<Journey />);
-    expect(roles.length).toBeGreaterThan(0);
-    for (const role of roles) {
-      const [first, ...rest] = role.highlights.map(([area]) => area);
-      expect(screen.getByText(first)).toBeVisible();
-      if (!rest.length) continue;
-      const fold = screen.getByText(`Show ${rest.length} more`).closest("details");
+    expect(parts.length).toBeGreaterThan(0);
+    const folds = [...container.querySelectorAll("details.jitem-more")];
+    expect(folds).toHaveLength(folded.length);
+    folded.forEach((groups, i) => {
+      const [first, ...rest] = groups.map(([area]) => area);
+      const fold = folds[i];
+      expect(within(fold.previousElementSibling).getByText(first, { selector: "strong" })).toBeVisible();
       expect(fold).not.toHaveAttribute("open");
-      expect(fold.querySelector("summary")).toHaveTextContent(rest.length > 1 ? `${rest.slice(0, -1).join(", ")} and ${rest.at(-1)}` : rest[0]);
+      expect(fold.querySelector("summary")).toHaveTextContent(`Show ${rest.length} more: ${names(rest)}`);
       // Folded, but still in the page: every line is kept
-      for (const area of rest) expect(screen.getByText(area, { selector: "strong" })).not.toBeVisible();
-    }
-    expect(container.querySelectorAll("details.jitem-more")).toHaveLength(roles.filter((r) => r.highlights.length > 1).length);
+      for (const area of rest) expect(within(fold).getByText(area, { selector: "strong" })).not.toBeVisible();
+    });
   });
 
-  it("keeps every point of every role in the page", () => {
+  it("keeps every point in the page", () => {
     render(<Journey />);
-    for (const role of roles) for (const [, points] of role.highlights) for (const p of points) expect(screen.getByText(p)).toBeInTheDocument();
+    for (const groups of parts) for (const [, points] of groups) for (const p of points) expect(screen.getAllByText(p).length).toBeGreaterThan(0);
   });
 
   it("opens the rest when the line is clicked, and says Show less", () => {
-    render(<Journey />);
-    const role = roles.find((r) => r.highlights.length > 1);
-    const [, second] = role.highlights[1];
-    const summary = screen.getByText(`Show ${role.highlights.length - 1} more`).closest("summary");
-    fireEvent.click(summary);
-    expect(summary.closest("details")).toHaveAttribute("open");
-    expect(screen.getByText(second[0])).toBeVisible();
+    const { container } = render(<Journey />);
+    const fold = container.querySelector("details.jitem-more");
+    const [, [, [point]]] = folded[0];
+    fireEvent.click(fold.querySelector("summary"));
+    expect(fold).toHaveAttribute("open");
+    expect(within(fold).getByText(point)).toBeVisible();
+    expect(within(fold).getByText("Show less")).toBeInTheDocument();
   });
 });
