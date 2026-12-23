@@ -50,10 +50,10 @@ export default {
         "Web scraping",
         "Data pipelines",
         "Data engineering",
-        "ClickHouse",
         "AWS (S3, EC2, IAM, CloudWatch, Lambda)",
         "Front-end development",
-        "Back-end development"
+        "Back-end development",
+        "Linear (project management)"
       ],
       "roles": [
         {
@@ -73,7 +73,7 @@ export default {
             [
               "Infrastructure",
               [
-                "Managed the ClickHouse database and the virtual machines it runs on.",
+                "Managed the virtual machines the product runs on.",
                 "Ran the product on AWS: S3, EC2, IAM, CloudWatch and Lambda, with Systems Manager Parameter Store for its settings and secrets."
               ]
             ],
@@ -82,11 +82,17 @@ export default {
               [
                 "Built the complete front end, back end and deployment."
               ]
+            ],
+            [
+              "Planning",
+              [
+                "Planned and tracked the work in Linear, from tasks to releases."
+              ]
             ]
           ],
           "points": [
             "Built Python scrapers and data pipelines, with checks on the data's quality.",
-            "Ran ClickHouse, VMs and AWS (S3, EC2, Lambda), and built the full stack."
+            "Ran VMs and AWS (S3, EC2, Lambda), built the full stack, and tracked work in Linear."
           ]
         }
       ]
