@@ -245,7 +245,7 @@ export default {
       "location": "Remote",
       "roles": [
         {
-          "title": "Technical Mentor – Full Stack, React Native & AI/ML",
+          "title": "Technical Mentor – Full Stack, React Native, DSA & AI/ML",
           "type": "",
           "start": "Feb 2023",
           "end": "Dec 2026",
