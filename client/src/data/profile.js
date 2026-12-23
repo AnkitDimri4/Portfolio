@@ -275,6 +275,15 @@ export const JOURNEY = [
   },
 ];
 
+// The letter's own words, shown under the gallery.
+export const RECOMMENDATION = {
+  quote:
+    "Ankit combines strong technical depth across a wide range of technologies with patience and a genuine commitment to his learners’ growth. Over nearly four years, he has been a reliable and valued member of our mentor team.",
+  name: "Abhishek Gangwar",
+  role: "Co-founder, Tutedude",
+  slug: "tutedude-recommendation",
+};
+
 // Every certificate image, as { "../assets/img/certs/<file>.webp": url }
 const CERT_IMAGES = import.meta.glob("../assets/img/certs/*.webp", { eager: true, import: "default" });
 
@@ -284,16 +293,25 @@ const certImage = (file) => {
   return url;
 };
 
-const cert = (slug, title, issuer, date) => ({
+// extra: { pdf } links the signed original; { letter: true } marks a letter, not a course certificate.
+const cert = (slug, title, issuer, date, extra = {}) => ({
   slug,
   title,
   issuer,
   date,
   thumb: certImage(`${slug}-thumb`),
   full: certImage(slug),
+  ...extra,
 });
 
 export const CERTIFICATES = [
+  cert("tutedude-experience", "Experience · Technical Mentor", "Tutedude", "Dec 2026", {
+    pdf: "/certificates/tutedude-experience-certificate.pdf",
+  }),
+  cert("tutedude-recommendation", "Letter of Recommendation", "Tutedude", "Dec 2026", {
+    pdf: "/certificates/tutedude-letter-of-recommendation.pdf",
+    letter: true,
+  }),
   cert("mern", "MERN Stack Development", "Tutedude", "Mar 2025"),
   cert("data-science", "Data Science", "Tutedude", "Oct 2024"),
   cert("machine-learning", "Machine Learning", "Tutedude", "Aug 2024"),

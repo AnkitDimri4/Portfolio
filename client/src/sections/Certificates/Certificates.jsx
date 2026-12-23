@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { FiArrowLeft, FiArrowRight, FiMaximize2, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiFileText, FiMaximize2, FiX } from "react-icons/fi";
 import SectionHead from "../../components/SectionHead";
 import { Reveal } from "../../lib/reveal";
-import { CERTIFICATES } from "../../data/profile";
+import { CERTIFICATES, RECOMMENDATION } from "../../data/profile";
 import useRail from "../../lib/useRail";
 import RailFoot from "../../components/RailFoot/RailFoot";
 import Ambient from "../../components/Ambient/Ambient";
@@ -41,6 +41,11 @@ const Lightbox = ({ index, onClose, onStep }) => {
               <strong>{cert.title}</strong> <span className="label">· {cert.issuer} · {cert.date}</span>
             </p>
             <div className="lightbox-actions">
+              {cert.pdf && (
+                <a className="icon-btn" href={cert.pdf} target="_blank" rel="noopener" aria-label="Open the signed PDF">
+                  <FiFileText />
+                </a>
+              )}
               <button className="icon-btn" onClick={() => onStep(-1)} aria-label="Previous certificate">
                 <FiArrowLeft />
               </button>
@@ -58,6 +63,10 @@ const Lightbox = ({ index, onClose, onStep }) => {
   );
 };
 
+
+// Course certificates only: the letter is counted apart.
+const COURSES = CERTIFICATES.filter((c) => !c.letter).length;
+const LETTER = CERTIFICATES.findIndex((c) => c.slug === RECOMMENDATION.slug);
 
 const Certificates = () => {
   const rail = useRef(null);
@@ -85,8 +94,8 @@ const Certificates = () => {
               </>
             }
           >
-            {CERTIFICATES.length} certifications across MERN, React Native, ML, data science and DSA — plus 300+ hours on
-            freeCodeCamp.
+            {COURSES} certificates across MERN, React Native, ML, data science and DSA, plus 300+ hours on freeCodeCamp and a
+            letter of recommendation from Tutedude.
           </SectionHead>
           <div className="certs-nav">
             <button className="icon-btn" onClick={() => scroll(-1)} aria-label="Scroll certificates left">
@@ -121,6 +130,19 @@ const Certificates = () => {
       </div>
 
       <RailFoot className="wrap" thumb={thumb} current={current} total={CERTIFICATES.length} hint="Drag or swipe" />
+
+      <div className="wrap">
+        <Reveal as="figure" className="cert-quote">
+          <blockquote>“{RECOMMENDATION.quote}”</blockquote>
+          <figcaption>
+            <span className="cert-quote-name">{RECOMMENDATION.name}</span>
+            <span className="label">{RECOMMENDATION.role}</span>
+            <button className="cert-quote-link" onClick={() => setOpen(LETTER)}>
+              Read the full letter
+            </button>
+          </figcaption>
+        </Reveal>
+      </div>
 
       <Lightbox index={open} onClose={() => setOpen(null)} onStep={step} />
     </section>
