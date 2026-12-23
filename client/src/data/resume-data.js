@@ -73,8 +73,7 @@ export default {
             [
               "Infrastructure",
               [
-                "Managed the virtual machines the product runs on.",
-                "Ran the product on AWS: S3, EC2, IAM, CloudWatch and Lambda, with Systems Manager Parameter Store for its settings and secrets."
+                "Managed the virtual machines and ran the product on AWS: S3, EC2, IAM, CloudWatch and Lambda."
               ]
             ],
             [
@@ -246,9 +245,31 @@ export default {
       "roles": [
         {
           "title": "Technical Mentor – Full Stack, React Native, DSA & AI/ML",
-          "type": "",
-          "start": "Feb 2023",
+          "type": "Part-time",
+          "start": "Apr 2026",
           "end": "Dec 2026",
+          "summary": "Continued mentoring learners in full stack, React Native, DSA and AI/ML, part-time and remote.",
+          "highlights": [
+            [
+              "Mentoring",
+              [
+                "Answered learners' questions, and reviewed their assignments and projects with clear, constructive feedback."
+              ]
+            ],
+            [
+              "Recognition",
+              [
+                "Left with an experience certificate and a letter of recommendation from Tutedude's co-founders."
+              ]
+            ]
+          ],
+          "points": []
+        },
+        {
+          "title": "Technical Mentor – Full Stack, React Native, DSA & AI/ML",
+          "type": "Full-time",
+          "start": "Feb 2023",
+          "end": "Mar 2026",
           "summary": "Mentored learners remotely in full stack, React Native, DSA and AI/ML, from their first concepts to finished projects.",
           "highlights": [
             [
@@ -263,12 +284,6 @@ export default {
               "Projects",
               [
                 "Led ML projects end to end: employee retention, delivery time and pollution analysis."
-              ]
-            ],
-            [
-              "Recognition",
-              [
-                "Left with an experience certificate and a letter of recommendation from Tutedude's co-founders."
               ]
             ]
           ],

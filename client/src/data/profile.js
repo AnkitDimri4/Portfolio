@@ -228,23 +228,37 @@ export const EXPERIENCE_YEARS = {
   })).reverse(),
 };
 
-const WORK = EXPERIENCE.map((job) => ({
-  period: tenure(job).replace(" – ", " — "),
-  tag: "Work",
-  title: job.roles[0].title,
-  org: [job.org, job.location, ...(showType(job.roles[0]) ? [job.roles[0].type] : [])].join(" · "),
-  // A promotion shows each role with its own points, newest first. One role shows its summary and
-  // highlights where it has them (fuller than the resume's points), else its points.
-  roles:
-    job.roles.length > 1
-      ? job.roles.map((r) => ({ title: r.title, period: period(r), summary: r.summary, highlights: r.highlights, points: r.points }))
-      : [],
-  links: job.links ?? [],
-  skills: job.skills ?? [],
-  summary: job.roles.length > 1 ? undefined : job.roles[0].summary,
-  highlights: job.roles.length > 1 ? undefined : job.roles[0].highlights,
-  points: job.roles.length > 1 ? [] : job.roles[0].points,
-}));
+// The employment type, as the resume shows it (resume/parts.js sharedType): on the company's line when
+// every role there shares it, otherwise after each role's own dates ("Apr 2026 – Dec 2026 · Part-time").
+// Full-time isn't shown: it's the default (showType).
+const typeOfAll = (job) => (job.roles.every((r) => showType(r) && r.type === job.roles[0].type) ? job.roles[0].type : null);
+
+const WORK = EXPERIENCE.map((job) => {
+  const shared = typeOfAll(job);
+  return {
+    period: tenure(job).replace(" – ", " — "),
+    tag: "Work",
+    title: job.roles[0].title,
+    org: [job.org, job.location, ...(shared ? [shared] : [])].join(" · "),
+    // A promotion, or a change of type, shows each role with its own points, newest first. One role
+    // shows its summary and highlights where it has them (fuller than the resume's points), else its points.
+    roles:
+      job.roles.length > 1
+        ? job.roles.map((r) => ({
+            title: r.title,
+            period: shared || !showType(r) ? period(r) : `${period(r)} · ${r.type}`,
+            summary: r.summary,
+            highlights: r.highlights,
+            points: r.points,
+          }))
+        : [],
+    links: job.links ?? [],
+    skills: job.skills ?? [],
+    summary: job.roles.length > 1 ? undefined : job.roles[0].summary,
+    highlights: job.roles.length > 1 ? undefined : job.roles[0].highlights,
+    points: job.roles.length > 1 ? [] : job.roles[0].points,
+  };
+});
 
 export const JOURNEY = [
   ...WORK,
