@@ -129,7 +129,9 @@ export const PROJECTS = [
     tech: ["LangGraph", "FastAPI", "Groq", "PostgreSQL", "SQLAlchemy", "React", "Redux Toolkit"],
     image: poster("hcp-crm"),
     imageAlt: "Diagram of the AI-first HCP CRM: a rep's one-line note goes to a LangGraph agent with five tools, which fills eight fields of the CRM record",
-    links: [{ label: "Live demo", href: "https://ai-first-hcp-interaction-crm.vercel.app/" }],
+    // Its server is down (24 December 2026), so no live link, not even the one GitHub gives. When it
+    // answers again, remove this line.
+    demoDown: true,
     github: "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm",
   },
   {
@@ -167,6 +169,7 @@ export const PROJECTS = [
       "A full MERN storefront: product catalogue, cart and checkout with Stripe payments, JWT authentication, Redux state management and Cloudinary-hosted media.",
     tech: ["React", "Redux", "Node.js", "Express", "MongoDB", "JWT", "Stripe", "Cloudinary"],
     image: `${GH}2eefd77e-6808-472b-85be-f4e43edf3b20`,
+    demoDown: true, // as the CRM's above: its server doesn't answer
     github: "https://github.com/AnkitDimri4/quickcart-mern",
   },
 ];

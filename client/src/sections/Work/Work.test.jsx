@@ -61,13 +61,30 @@ describe("the Work section", () => {
     expect(screen.getByText("6 projects · pick one")).toBeInTheDocument();
   });
 
-  it("shows the AI CRM agent with its diagram (said to be one), its live demo once, and its source", () => {
+  it("shows the AI CRM agent with its diagram (said to be one) and its source", () => {
     render(<Work />);
-    const crm = screen.getAllByRole("heading", { level: 3, name: "AI-first HCP CRM" })[0].closest("article");
+    const crm = rowOf("AI-first HCP CRM");
     expect(within(crm).getByRole("img", { name: /^Diagram of the AI-first HCP CRM/ })).toBeInTheDocument();
-    expect(within(crm).getAllByRole("link", { name: /Live demo/ })).toHaveLength(1);
-    expect(within(crm).getByRole("link", { name: /Live demo/ })).toHaveAttribute("href", "https://ai-first-hcp-interaction-crm.vercel.app/");
     expect(within(crm).getByRole("link", { name: /Source/ })).toHaveAttribute("href", "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm");
+  });
+
+  it("links no live demo for a project whose demo is down, though GitHub still gives its address", async () => {
+    const repo = (name) => ({ name, description: `${name}.`, url: `https://github.com/AnkitDimri4/${name}`, homepage: `https://${name.toLowerCase()}.example/`, language: "Python", stars: 1, forks: 0, pushedAt: "2026-11-01T00:00:00Z", commits: 3 });
+    vi.resetModules();
+    const api = await import("../../lib/api");
+    api.setSnapshot({ "/api/v1/portfolio/github": { status: "success", repos: ["ai-first-hcp-interaction-crm", "quickcart-mern", "RN-WALLET"].map(repo) } });
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {}))); // no live answer: the snapshot stays
+    try {
+      const { default: FreshWork } = await import("./Work");
+      render(<FreshWork />);
+      for (const title of ["AI-first HCP CRM", "QuickCart"]) {
+        expect(within(rowOf(title)).getByText(/3 commits/)).toBeInTheDocument(); // GitHub's data is in
+        expect(within(rowOf(title)).queryByRole("link", { name: /Live/ })).not.toBeInTheDocument();
+      }
+      expect(within(rowOf("RN-Wallet")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://rn-wallet.example/");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("shows only the picked repos under More on GitHub, in their order, the neural network in the resume's words", async () => {

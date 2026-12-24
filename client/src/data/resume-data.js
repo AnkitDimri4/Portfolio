@@ -338,10 +338,6 @@ export default {
         {
           "label": "GitHub",
           "href": "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm"
-        },
-        {
-          "label": "Live",
-          "href": "https://ai-first-hcp-interaction-crm.vercel.app/"
         }
       ],
       "summary": "Field reps log doctor visits in plain English, and an AI agent fills in the CRM.",
@@ -372,10 +368,6 @@ export default {
         {
           "label": "GitHub",
           "href": "https://github.com/AnkitDimri4/quickcart-mern"
-        },
-        {
-          "label": "Live",
-          "href": "https://quickcart-mern.vercel.app/"
         }
       ],
       "summary": "MERN store with user and admin roles (JWT cookies), Stripe checkout and Cloudinary.",
@@ -386,7 +378,7 @@ export default {
     }
   ],
   "GITHUB": {
-    "text": "GitHub: 1,900+ contributions in the last year (1,299 at FileSure, private) and 1,050+ commits across my own projects, summed up on my [brain map](https://portfolio-nine-orcin-33.vercel.app/brain-map/)."
+    "text": "GitHub: 3,200+ contributions in the last year (1,299 at FileSure, private) and 1,050+ commits across my own projects, summed up on my [brain map](https://portfolio-nine-orcin-33.vercel.app/brain-map/)."
   },
   "PROBLEM_SOLVING": {
     "text": "690+ LeetCode problems solved (380+ medium, 125+ hard) and 590+ commits of [daily-challenge solutions](https://github.com/AnkitDimri4/LeetCode2024-25DCC)."
