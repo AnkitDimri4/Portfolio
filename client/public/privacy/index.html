@@ -90,7 +90,7 @@
     <p class="label">Privacy</p>
     <h1>What this site does with your details</h1>
     <p class="lede">It's my personal portfolio. Here's everything it collects, why, and where it goes.</p>
-    <p class="label updated">Last updated 24 December 2026</p>
+    <p class="label updated">Last updated 25 December 2026</p>
 
     <section>
       <h2>Who I am</h2>
@@ -110,7 +110,10 @@
           time you picked and your time zone, and if you like, a phone number and a note. They're used
           to put the call in my Google Calendar with a Google Meet link and to send you the invitation,
           which Google Calendar emails to you. The event, with your name and email, stays in my calendar.
-          Your phone number and note aren't in it: they come to me in an email. I use your phone number
+          Your phone number and note aren't in it: they come to me in an email. An AI service, Groq, reads
+          the note to help me get ready for the call. My server never gives it your name, email or phone
+          number, takes any out of the note first, and doesn't save what it answers: that's only in the
+          email to me. Please leave out anything confidential. I use your phone number
           only about the call, for example if it needs to move. So the form can't be used to send
           invitations to other people, the server counts the calls booked for each address for a week,
           and from each IP address for a day, under a one-way code made from it (a hash), never the
@@ -224,7 +227,7 @@
         <li><strong>Neon</strong> is the database where contact messages, Ask me's messages, resumes (for 30 days), accounts with their drafts, the page timings (for 28 days), and the counts that stop repeated requests (below) are saved.</li>
         <li><strong>Google</strong> holds the calendar events and the Meet calls, sends the resume builder's emails from my Gmail, and signs you in if you continue with Google.</li>
         <li><strong>Resend</strong> sends the emails that tell me about messages and bookings.</li>
-        <li><strong>Groq</strong> runs the AI model that writes the two helpers' answers.</li>
+        <li><strong>Groq</strong> runs the AI model that writes the two helpers' answers, sorts the messages you send me and starts my reply, and reads the note on a call you book.</li>
         <li><strong>Razorpay</strong> takes the payments for PDFs and plans.</li>
       </ul>
       <p>
