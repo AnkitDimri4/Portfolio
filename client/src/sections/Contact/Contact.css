@@ -274,6 +274,17 @@
 .form-status.is-error {
   color: var(--accent-ink);
 }
+/* Who reads it: me, and the AI that sorts it (the privacy page has the rest) */
+.form-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.form-note a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 @media (max-width: 1024px) {
   .contact-direct,

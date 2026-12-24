@@ -3,6 +3,7 @@ const { validateContact } = require("../lib/contact");
 const { notify } = require("../lib/mailer");
 const { contactEmail } = require("../lib/emails");
 const limits = require("../lib/limits");
+const leads = require("../lib/leads");
 const { clientKey } = require("../middleware/rateLimit");
 
 // The emails the form sends me go through Resend, whose free plan sends 100 a day, shared with the
@@ -83,15 +84,17 @@ const sendEmailController = async (req, res) => {
     return true;
   });
   if (!allowed) console.warn("Contact email skipped: the day's share is used; the message is saved");
+  // Whether the AI sorts it and starts my reply (lib/leads.js), for the email's button to it
+  const drafted = await leads.on().catch(() => false);
 
   // Save and notify independently: if one channel fails, the message is still delivered
   // through the other, and the visitor isn't told to resend (which created duplicates).
   const [saved, emailed] = await Promise.allSettled([
-    pool.query("INSERT INTO contacts (name, email, message) VALUES ($1, $2, $3)", [name, email, msg]),
+    pool.query("INSERT INTO contacts (name, email, message) VALUES ($1, $2, $3) RETURNING id", [name, email, msg]),
     allowed
       ? notify({
           subject: `📩 New Portfolio Contact: ${name}`,
-          html: contactEmail({ name, email, msg, receivedAt: receivedAt() }),
+          html: contactEmail({ name, email, msg, receivedAt: receivedAt(), drafted }),
           replyTo: email,
         })
       : Promise.resolve(null),
@@ -113,7 +116,10 @@ const sendEmailController = async (req, res) => {
     });
   }
 
-  return res.status(200).json({ success: true, message: "Message sent and saved successfully" });
+  res.status(200).json({ success: true, message: "Message sent and saved successfully" });
+  // It waits for me in the admin view's Messages, and the AI sorts it: after the visitor has their answer
+  const id = saved.value?.rows?.[0]?.id;
+  if (id) leads.arrived(id); // never throws
 };
 
 module.exports = { sendEmailController, DAILY_EMAILS, DAILY_SAVES };

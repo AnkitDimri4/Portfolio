@@ -191,6 +191,9 @@ const Contact = () => {
                 {status.message}
               </p>
             </div>
+            <p className="form-note">
+              I read every message myself. An AI helps me sort them, without seeing your name or email. <a href="/privacy/">Privacy</a>
+            </p>
             <HumanCheck human={human} />
           </Reveal>
         </div>
