@@ -1,0 +1,178 @@
+/* Ask about my work: one card between Certificates and Contact. Gradients drawn once, nothing blurred
+   (docs/runbooks/smooth-effects.md). */
+.ask {
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+.ask-card {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.4rem, 3.5vw, 3rem);
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(34rem 18rem at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(30rem 18rem at 100% 100%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 70%),
+    var(--bg-2);
+}
+.ask-title {
+  margin: 0.8rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-3, clamp(2rem, 4vw, 3.2rem));
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.ask-title .serif {
+  color: var(--accent);
+}
+.ask-intro > p:last-child {
+  max-width: 38ch;
+  color: var(--muted);
+}
+.ask-main {
+  min-width: 0;
+}
+.ask-form {
+  display: flex;
+  gap: 0.6rem;
+}
+.ask-form input {
+  flex: 1;
+  min-width: 0;
+  height: 3.1rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.ask-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.ask-form .btn {
+  flex: none;
+}
+.ask-try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+.ask-try button {
+  min-height: 2.1rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: left;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.ask-try button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--text);
+}
+.ask-try button:disabled {
+  opacity: 0.6;
+}
+.ask-status {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.ask-status:empty {
+  display: none;
+}
+.ask-status.is-error {
+  color: var(--accent-ink);
+}
+.ask-answers {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.3rem;
+  list-style: none;
+}
+.ask-answers:empty {
+  display: none;
+}
+.ask-answers > li {
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--line-strong);
+}
+.ask-answers > li:first-child {
+  border-left-color: var(--accent);
+}
+.ask-q {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.ask-a {
+  margin-top: 0.3rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ask-from {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.ask-from svg {
+  flex: none;
+  color: var(--accent-2);
+}
+.ask-lines {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.ask-lines li {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ask-lines b {
+  margin-right: 0.35rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.ask-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+.ask-note {
+  margin-top: 1.3rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.ask-note a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .ask-card {
+    grid-template-columns: 1fr;
+  }
+}

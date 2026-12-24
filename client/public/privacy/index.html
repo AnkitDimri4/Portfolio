@@ -119,6 +119,12 @@
           belongs to, and deletes that 60 days after the booking. Google Calendar emails you any change.
         </li>
         <li>
+          <strong>The two AI helpers.</strong> What you type in Plan it (on the freelance page) or Ask about my work
+          (on the home page) goes to Groq, an AI service, to write the answer. My server doesn't save it or log it.
+          It takes out email addresses and phone numbers first, but please leave out anything confidential. To stop
+          repeated use, it counts the requests from each IP address for a day, under a one-way code made from it.
+        </li>
+        <li>
           <strong>The contact form.</strong> Your name, email and message are saved in my database and
           emailed to me, so I can reply. So the form can't be used to flood my inbox, the server counts
           the messages from each email address and each IP address for a day, under a one-way code made
@@ -213,6 +219,7 @@
         <li><strong>Neon</strong> is the database where contact messages, Ask me's messages, resumes (for 30 days), accounts with their drafts, the page timings (for 28 days), and the counts that stop repeated requests (below) are saved.</li>
         <li><strong>Google</strong> holds the calendar events and the Meet calls, sends the resume builder's emails from my Gmail, and signs you in if you continue with Google.</li>
         <li><strong>Resend</strong> sends the emails that tell me about messages and bookings.</li>
+        <li><strong>Groq</strong> runs the AI model that writes the two helpers' answers.</li>
         <li><strong>Razorpay</strong> takes the payments for PDFs and plans.</li>
       </ul>
       <p>

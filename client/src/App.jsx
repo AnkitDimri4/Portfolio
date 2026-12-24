@@ -8,6 +8,7 @@ import Work from "./sections/Work/Work";
 import Journey from "./sections/Journey/Journey";
 import Stack from "./sections/Stack/Stack";
 import Certificates from "./sections/Certificates/Certificates";
+import Ask from "./sections/Ask/Ask";
 import Contact from "./sections/Contact/Contact";
 import SchedulerHost from "./components/Scheduler/SchedulerHost";
 import "./styles/unfold.css";
@@ -32,6 +33,7 @@ function App() {
           <Journey />
           <Stack />
           <Certificates />
+          <Ask />
           <Contact />
         </Suspense>
       </main>
