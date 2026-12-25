@@ -50,20 +50,32 @@ describe("real visits' timings", () => {
     expect(beacon.mock.calls[0][0]).toMatch(/\/api\/v1\/portfolio\/vitals$/);
     expect(beacon.mock.calls[0][1].type).toBe("text/plain"); // the one body a beacon sends without asking the API first
     expect(await sentBody(beacon.mock.calls[0])).toEqual({ page: "home", device: "mobile", lcp: 2105, fcp: 1203, ttfb: 410, cls: 0.012, inp: 88 });
-    // once a visit: hidden again, or the page closing, sends nothing more
+    // once a visit: hidden again sends nothing more
     hide();
-    window.dispatchEvent(new Event("pagehide"));
     expect(beacon).toHaveBeenCalledTimes(1);
     stop();
   });
 
-  it("on a desktop says so, and closing the page sends too; without a tap there's no INP, and without any timing nothing", async () => {
+  it("as the visitor goes to another page, wait for the last timings: the browser says the page is leaving before it says it's hidden", async () => {
+    const { report, load } = library();
+    reportVitals("home", { load });
+    await settle();
+    report.FCP(700);
+    window.dispatchEvent(new Event("pagehide"));
+    expect(beacon).not.toHaveBeenCalled();
+    report.INP(64); // the library gives these as the page is hidden
+    report.CLS(0.02);
+    hide();
+    expect(await sentBody(beacon.mock.calls[0])).toEqual({ page: "home", device: "mobile", fcp: 700, inp: 64, cls: 0.02 });
+  });
+
+  it("on a desktop says so; without a tap there's no INP, and without any timing nothing", async () => {
     window.matchMedia = vi.fn(() => ({ matches: false }));
     const { report, load } = library();
     reportVitals("builder", { load });
     await settle();
     report.LCP(900);
-    window.dispatchEvent(new Event("pagehide"));
+    hide();
     expect(await sentBody(beacon.mock.calls[0])).toEqual({ page: "builder", device: "desktop", lcp: 900 });
 
     beacon.mockClear();

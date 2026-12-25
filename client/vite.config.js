@@ -24,6 +24,21 @@ const publicPages = {
   },
 };
 
+// Visits to public/'s own pages (src/lib/visits-page.js, with Google's web-vitals before it): one file,
+// /visits.js, for the pages that ask for it. Apart from the bundle, so no other page's files change.
+const VISITS = ["./node_modules/web-vitals/dist/web-vitals.iife.js", "./src/lib/visits-page.js"];
+const visitsSource = () => VISITS.map((file) => readFileSync(new URL(file, import.meta.url), "utf8").trimEnd()).join("\n") + "\n";
+const pageVisits = {
+  name: "page-visits",
+  configureServer(server) {
+    server.middlewares.use("/visits.js", (_req, res) => res.setHeader("Content-Type", "text/javascript").end(visitsSource()));
+  },
+  generateBundle() {
+    // the browser's build alone, not the pre-render's
+    if (this.environment?.name !== "ssr") this.emitFile({ type: "asset", fileName: "visits.js", source: visitsSource() });
+  },
+};
+
 // `npm run preview` serves the build with the headers Vercel sends (vercel.json), each rule on the
 // paths it matches (the Content-Security-Policy on all of them; the microphone allowed on the English
 // coach's page alone), so every page can be tried before a deploy. vercel.json's sources are regular
@@ -142,7 +157,7 @@ const latestActivity = {
 };
 
 export default defineConfig({
-  plugins: [react(), publicPages, vercelHeaders, inlineCss, coachPreloadHelper, builderCopies, latestActivity],
+  plugins: [react(), publicPages, pageVisits, vercelHeaders, inlineCss, coachPreloadHelper, builderCopies, latestActivity],
   // Keep the REACT_APP_* names already used in .env files and on Vercel.
   envPrefix: ["VITE_", "REACT_APP_"],
   server: {

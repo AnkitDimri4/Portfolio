@@ -43,10 +43,10 @@ export const reportVitals = (page, { load = () => import("web-vitals") } = {}) =
         const keep = ({ name, value }) => {
           timings[name.toLowerCase()] = name === "CLS" ? Math.round(value * 1000) / 1000 : Math.round(value);
         };
-        // each reports as the page is hidden, before the listener below, so the beacon has their last values
+        // each reports as the page is hidden, before the listener below, so the beacon has their last values.
+        // Not on "pagehide": as a visitor leaves, it comes before "hidden", so INP and CLS weren't in yet (#376)
         for (const watch of [onLCP, onINP, onCLS, onFCP, onTTFB]) watch(keep);
         document.addEventListener("visibilitychange", onHide);
-        window.addEventListener("pagehide", send);
       })
       .catch(() => {}); // the library's file gone after a deploy (an old tab): no timings, and nothing breaks
   });
@@ -54,6 +54,5 @@ export const reportVitals = (page, { load = () => import("web-vitals") } = {}) =
     stopped = true;
     cancel();
     document.removeEventListener("visibilitychange", onHide);
-    window.removeEventListener("pagehide", send);
   };
 };
