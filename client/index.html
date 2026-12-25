@@ -46,6 +46,14 @@
     @font-face { font-family: "Geist"; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
     @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
     @font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+    /* The page shows before its fonts are in (its CSS is inside it, #379). Until then the words are set in the
+       computer's own Arial or the phone's own Roboto, each stretched to the real font's width and height, so
+       lines break in the same places and nothing jumps when the real one comes. */
+    @font-face { font-family: "Bricolage Arial"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 500 800; size-adjust: 92.7%; ascent-override: 100.3%; descent-override: 29.1%; line-gap-override: 0%; }
+    @font-face { font-family: "Bricolage Roboto"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 500 800; size-adjust: 98.2%; ascent-override: 94.7%; descent-override: 27.5%; line-gap-override: 0%; }
+    @font-face { font-family: "Geist Arial"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 400 600; size-adjust: 102.7%; ascent-override: 98.3%; descent-override: 29.2%; line-gap-override: 0%; }
+    @font-face { font-family: "Geist Roboto"; src: local("Roboto"), local("Roboto-Regular"); font-weight: 400 600; size-adjust: 103%; ascent-override: 98.1%; descent-override: 29.1%; line-gap-override: 0%; }
+    @font-face { font-family: "Instrument Times"; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"); font-style: italic; font-weight: 400; size-adjust: 87.8%; ascent-override: 112.7%; descent-override: 35.3%; line-gap-override: 0%; }
   </style>
 
   <!-- Apply the saved theme before first paint (no flash) -->

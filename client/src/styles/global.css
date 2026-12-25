@@ -3,10 +3,10 @@
    ===================================================================== */
 
 :root {
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Roboto", "Bricolage Arial", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Geist", "Geist Roboto", "Geist Arial", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Instrument Serif", "Instrument Times", Georgia, "Times New Roman", serif;
 
   --gutter: clamp(1rem, 4vw, 4.5rem);
   --maxw: 1800px;

@@ -62,13 +62,14 @@ const vercelHeaders = {
   },
 };
 
-// The resume builder's three pages and the English coach carry their CSS inside the page, as a <style>,
-// rather than as <link>s the browser must fetch before it can paint anything: one round trip less on a
-// first visit (Lighthouse's render-blocking requests; `npm run measure`, docs/runbooks/activity.md).
-// None of them loads more CSS later. The home page does (the call scheduler and the stack grid each
-// bring a <link> to the shared CSS they need, which would then come twice, after the page's own), so it
-// keeps its links.
-const INLINE_CSS = ["resume-builder/index.html", "resume-builder/account/index.html", "resume-builder/admin/index.html", "english/index.html"];
+// Each page carries its CSS inside it, as a <style>, rather than as <link>s the browser must fetch before
+// it can paint anything: one round trip less on a first visit (Lighthouse's render-blocking requests;
+// `npm run measure`, docs/runbooks/activity.md). The home page loads more CSS later: the call scheduler and
+// the stack grid each ask for the shared CSS they need, by <link>, unless the page has that link already.
+// So it keeps its links too, `disabled`: the browser doesn't fetch those, and Vite's loader finds them there
+// and doesn't add the same CSS a second time, after the page's own (#379).
+const LOADS_MORE = "index.html";
+const INLINE_CSS = [LOADS_MORE, "resume-builder/index.html", "resume-builder/account/index.html", "resume-builder/admin/index.html", "english/index.html"];
 const clientRoot = fileURLToPath(new URL(".", import.meta.url));
 const inlineCss = {
   name: "inline-css",
@@ -82,9 +83,23 @@ const inlineCss = {
         const source = bundle[file]?.source;
         const css = typeof source === "string" ? source : source && new TextDecoder().decode(source);
         if (!css || css.includes("</style")) throw new Error(`${file} can't be written into ${page}`);
-        return `<style>${css}</style>`;
+        return `<style>${css}</style>${page === LOADS_MORE ? `<link rel="stylesheet" href="/${file}" disabled>` : ""}`;
       });
     },
+  },
+};
+
+// The home page's HTML is whole as it arrives (scripts/prerender.js), so its scripts only bring it to life:
+// they ask to wait behind what it shows (the HTML, its fonts), rather than share a phone's connection with it.
+// Lighthouse, too, counts a script asked for at a high priority as holding the first paint up (#379). The
+// other pages are drawn by their scripts, so theirs stay as they are.
+const paintFirst = {
+  name: "paint-first",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler: (html, { filename }) =>
+      relative(clientRoot, filename) === "index.html" ? html.replace(/<(script type="module"|link rel="modulepreload") crossorigin/g, '<$1 fetchpriority="low" crossorigin') : html,
   },
 };
 
@@ -157,7 +172,7 @@ const latestActivity = {
 };
 
 export default defineConfig({
-  plugins: [react(), publicPages, pageVisits, vercelHeaders, inlineCss, coachPreloadHelper, builderCopies, latestActivity],
+  plugins: [react(), publicPages, pageVisits, vercelHeaders, inlineCss, paintFirst, coachPreloadHelper, builderCopies, latestActivity],
   // Keep the REACT_APP_* names already used in .env files and on Vercel.
   envPrefix: ["VITE_", "REACT_APP_"],
   server: {
