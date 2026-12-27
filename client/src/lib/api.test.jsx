@@ -1,6 +1,6 @@
 // useApi with the page's snapshot: the API's answers when the page was built (scripts/prerender.js)
 import { act, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setSnapshot, snapshotScript, useApi } from "./api";
 
 const Show = ({ path }) => {
@@ -43,7 +43,7 @@ describe("useApi with the page's snapshot", () => {
   // Lighthouse counts in the largest paint whatever finished loading before the paint it saw. On GitHub's
   // machine that paint often comes a second or two late, so the API's answers, from another address, were
   // counted in it (#232)
-  it("with the snapshot showing, asks the API only after the page's first frame and a quiet moment", () => {
+  it("with the snapshot showing, asks the API only after the page's first frame and a quiet moment", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const frames = [];
     vi.stubGlobal("requestAnimationFrame", vi.fn((cb) => frames.push(cb)));
@@ -57,16 +57,68 @@ describe("useApi with the page's snapshot", () => {
       act(() => frames.splice(0).forEach((cb) => cb(0)));
       expect(fetch).not.toHaveBeenCalled();
       act(() => vi.runAllTimers()); // jsdom has no requestIdleCallback: 300 ms stands in for it
+      await act(async () => {}); // the API's image arriving
       expect(fetch).toHaveBeenCalledTimes(1);
     } finally {
       vi.useRealTimers();
     }
   });
 
-  it("without a snapshot, asks the API at once", () => {
+  it("without a snapshot, asks the API at once", async () => {
     answer({ n: "live" });
     render(<Show path="/e" />);
+    await act(async () => {});
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+// Render sometimes refuses to wake the sleeping API (429): a refused fetch left errors in the console that no
+// code can prevent, and a refused image leaves none, so the page knocks with one first (#382)
+describe("knocking on the API", () => {
+  let useFreshApi;
+  let knocks;
+  beforeEach(async () => {
+    vi.resetModules(); // a page load of its own: the API is knocked on once in each
+    ({ useApi: useFreshApi } = await import("./api"));
+    knocks = [];
+    vi.stubGlobal("Image", class { constructor() { knocks.push(this); } });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  });
+  afterEach(() => vi.useRealTimers());
+  const Fresh = ({ path }) => {
+    const { data, error } = useFreshApi(path);
+    return <p>{error ? "error" : data ? data.n : "loading"}</p>;
+  };
+  const after = (ms) => act(async () => vi.advanceTimersByTime(ms));
+
+  it("asks for nothing until the API's image has arrived, and knocks once for the whole page", async () => {
+    answer({ n: "live" });
+    render(<><Fresh path="/one" /><Fresh path="/two" /></>);
+    await after(30_000); // the API waking up
+    expect(fetch).not.toHaveBeenCalled();
+    expect(knocks.map((image) => image.src)).toEqual([expect.stringMatching(/\/health\.gif$/)]);
+
+    await act(async () => knocks[0].onload());
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByText("live")).toHaveLength(2);
+  });
+
+  it("knocks again after 20 and 40 seconds when it's refused, then gives up, having asked for nothing", async () => {
+    answer({ n: "live" });
+    render(<Fresh path="/one" />);
+    for (const [n, pause] of [[1, 20_000], [2, 40_000]]) {
+      await act(async () => knocks.at(-1).onerror());
+      await after(pause - 1);
+      expect(knocks).toHaveLength(n);
+      await after(1);
+      expect(knocks).toHaveLength(n + 1);
+    }
+    expect(screen.getByText("loading")).toBeInTheDocument();
+    await act(async () => knocks[2].onerror());
+    expect(screen.getByText("error")).toBeInTheDocument(); // with the page's snapshot, its numbers stay instead
+    await after(120_000);
+    expect(knocks).toHaveLength(3);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
 

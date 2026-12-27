@@ -42,12 +42,38 @@ const request = async (path, attempt = 1) => {
   return request(path, attempt + 1);
 };
 
+// The home page asks on its own, so it knocks first. Render sometimes refuses to wake the sleeping API for an
+// address that has woken too many (429, "hibernate-rate-limited") instead of keeping it waiting. A fetch it
+// refuses leaves errors in the console that no code can prevent; an image leaves none (#382). So the page
+// fetches the API's one-pixel image, which wakes it too, and asks for the numbers once that has arrived.
+const PAUSES = [20_000, 40_000]; // before knocking again: asking sooner only keeps Render refusing
+let awake = null;
+const knock = (tries = 0) =>
+  new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = resolve;
+    image.onerror = () => {
+      serverTrouble(); // for Schedule a call, which checks for itself and says so
+      if (tries === PAUSES.length) reject(new Error("The API can't be reached."));
+      else setTimeout(() => knock(tries + 1).then(resolve, reject), PAUSES[tries]);
+    };
+    image.src = `${BASE}/health.gif`;
+  });
+/** Resolves once the API is awake; asked for once a page load, however many wait for it. */
+const apiAwake = () => {
+  awake ??= knock().catch((err) => {
+    awake = null;
+    throw err;
+  });
+  return awake;
+};
+
 // One request per path per page load, shared by every component that asks.
 export const fetchJSON = (path) => {
   if (!cache.has(path)) {
     cache.set(
       path,
-      request(path).catch((err) => {
+      apiAwake().then(() => request(path)).catch((err) => {
         cache.delete(path);
         throw err;
       })

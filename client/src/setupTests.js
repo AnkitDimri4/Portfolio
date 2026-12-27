@@ -25,6 +25,12 @@ if (typeof window !== "undefined") {
     this.open = false;
     this.dispatchEvent(new Event("close"));
   };
+  // jsdom fetches no images: here each arrives at once (the home page knocks on the API with one, lib/api.js)
+  globalThis.Image = class {
+    set src(_) {
+      queueMicrotask(() => this.onload?.());
+    }
+  };
   // Requests never settle, so no state updates land after a test has finished.
   globalThis.fetch = () => new Promise(() => {});
   // Each test opens its page at a bare address, as a browser opens a new tab: the admin view writes

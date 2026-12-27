@@ -86,6 +86,13 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", uptime: Math.round(process.uptime()) });
 });
 
+// The same as an image, one pixel: the home page knocks with it before it asks for anything, since a browser
+// writes no error for an image Render wouldn't wake the API for (client/src/lib/api.js).
+const PIXEL = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
+app.get("/health.gif", (req, res) => {
+  res.set("Cache-Control", "no-store").type("gif").send(PIXEL);
+});
+
 app.use("/api/v1/portfolio", portfolioRoutes);
 
 // Unknown routes → JSON 404
