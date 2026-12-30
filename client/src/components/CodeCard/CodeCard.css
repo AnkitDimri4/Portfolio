@@ -318,14 +318,8 @@
 .t-pun {
   color: var(--syn-pun);
 }
-/* The code is typed into an empty editor (CodeCard.jsx): until then it's there, unseen */
-.code-text > span {
-  visibility: hidden;
-}
-.code-body.is-typed .code-text > span {
-  visibility: visible;
-}
-.code-line.is-at .code-text::after {
+/* The cursor, at the code's end */
+.code-line:last-child .code-text::after {
   content: "";
 }
 .code-text::after {
@@ -348,28 +342,23 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.7;
-  opacity: 0;
-  transform: translateY(8px);
   transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
-.code-term.is-done {
-  opacity: 1;
-  transform: none;
-}
-/* With less motion, or without JavaScript, nothing's typed: it's all there from the first, the cursor at its end */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .code-text > span {
-    visibility: visible;
+/* The code is typed into an empty editor (CodeCard.jsx): until then it's there, unseen, and the cursor is on the
+   line being typed. With less motion, or without the page's scripts, nothing's typed: it's all there at once. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.no-scripts) .code-body:not(.is-typed) .code-text > span {
+    visibility: hidden;
   }
-  .code-line.is-at .code-text::after {
+  :root:not(.no-scripts) .code-line:not(.is-at) .code-text::after {
     content: none;
   }
-  .code-line:last-child .code-text::after {
+  :root:not(.no-scripts) .code-line.is-at .code-text::after {
     content: "";
   }
-  .code-term {
-    opacity: 1;
-    transform: none;
+  :root:not(.no-scripts) .code-term:not(.is-done) {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 .code-ok {

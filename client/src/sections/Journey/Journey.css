@@ -182,8 +182,8 @@
   color: var(--text);
 }
 /* The bars draw themselves, first to last, as the timeline comes into view */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .jline:not(.in) .jrow-bar::before {
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.no-scripts) .jline:not(.in) .jrow-bar::before {
     transform: scaleX(0);
   }
 }
@@ -233,12 +233,10 @@
     transform: translateY(18px);
   }
 }
-/* No JavaScript, nothing to press: every one shows, one after the other */
-@media (scripting: none) {
-  .jpanel[hidden] {
-    display: block;
-    content-visibility: visible;
-  }
+/* Without the page's scripts there's nothing to press: every one shows, one after the other */
+.no-scripts .jpanel[hidden] {
+  display: block;
+  content-visibility: visible;
 }
 
 .jpanel-title {

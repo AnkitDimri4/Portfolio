@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="no-scripts">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -67,8 +67,27 @@
     } catch (e) {}
   </script>
 
-  <!-- Without JavaScript, show the content that otherwise fades in on scroll -->
-  <noscript><style>.reveal, .rise-word { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <!-- The page's own scripts: should one of them not arrive (a connection that drops for a moment), none
+       runs. So ask for them once more, by loading the page again. If that fails too, show the page as it
+       came, with nothing in it waiting for them, and say so (.no-scripts, src/styles/global.css) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-scripts");
+      // A link followed meanwhile: Firefox drops what's still on its way, which is no fault
+      var leaving = false;
+      var leave = function () { leaving = true; };
+      addEventListener("beforeunload", leave);
+      addEventListener("load", function () { removeEventListener("beforeunload", leave); });
+      addEventListener("error", function (e) {
+        if (e.target.type !== "module" || leaving) return;
+        var visit = performance.getEntriesByType("navigation")[0];
+        if (visit && visit.type !== "reload" && navigator.onLine !== false) return location.reload();
+        root.classList.add("no-scripts");
+        document.body.insertAdjacentHTML("beforeend", '<p class="lost" role="status">Part of this page didn\'t load. <a href="">Load it again</a></p>');
+      }, true);
+    })();
+  </script>
 
   <script type="application/ld+json">
   {

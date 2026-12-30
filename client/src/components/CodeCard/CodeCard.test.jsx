@@ -62,10 +62,15 @@ it("types nothing with less motion, or without JavaScript: the code is there fro
   act(() => vi.advanceTimersByTime(10_000));
   expect(lines()[1]).toBe('  name: "Ankit Dimri",');
   expect(document.querySelector(".code-body")).not.toHaveClass("is-typed");
-  // and seen, by the stylesheet alone
-  const css = readFileSync(`${import.meta.dirname}/CodeCard.css`, "utf8");
-  const still = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce), (scripting: none)"));
-  expect(still).toMatch(/^@media[^{]+\{\s*\.code-text > span \{\s*visibility: visible;/);
+  // and seen, by the stylesheet alone: it hides anything only where there's motion, and the page's scripts
+  const css = readFileSync(`${import.meta.dirname}/CodeCard.css`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const moving = css.indexOf("@media (prefers-reduced-motion: no-preference) {");
+  const hides = [...css.matchAll(/([^{}]+)\{[^{}]*(?:visibility: hidden|opacity: 0;)[^{}]*\}/g)].filter(([, selector]) => /code-(text|term)/.test(selector));
+  expect(hides).toHaveLength(2);
+  for (const hide of hides) {
+    expect(hide.index).toBeGreaterThan(moving);
+    expect(hide[1]).toContain(":root:not(.no-scripts) ");
+  }
 });
 
 it("types nothing until it's seen: never on a phone, which doesn't show it", () => {
