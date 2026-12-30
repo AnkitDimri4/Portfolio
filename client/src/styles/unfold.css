@@ -131,8 +131,8 @@
     .stat,
     .about-link,
     .repos > *,
-    .stack-card,
-    .jitem,
+    .kb,
+    .jline,
     .certs-rail,
     .contact-form {
       transform-origin: 50% 0%;
@@ -146,14 +146,12 @@
     /* Stagger items that share a row */
     .stat:nth-child(3n + 2),
     .about-link:nth-child(3n + 2),
-    .repos > :nth-child(3n + 2),
-    .stack-card:nth-child(3n + 2) {
+    .repos > :nth-child(3n + 2) {
       animation-range: entry 6% cover 36%;
     }
     .stat:nth-child(3n + 3),
     .about-link:nth-child(3n + 3),
-    .repos > :nth-child(3n + 3),
-    .stack-card:nth-child(3n + 3) {
+    .repos > :nth-child(3n + 3) {
       animation-range: entry 12% cover 42%;
     }
 

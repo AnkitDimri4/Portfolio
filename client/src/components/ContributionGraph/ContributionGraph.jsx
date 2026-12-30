@@ -18,6 +18,7 @@ const TOP = 14; // room for the month labels
 // Spelled out rather than toLocaleDateString, so the pre-rendered HTML and the browser agree.
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const month = (iso) => MON[Number(iso.slice(5, 7)) - 1];
+const count = (n) => `${n.toLocaleString("en-US")} contribution${n === 1 ? "" : "s"}`;
 const day = (iso) => `${Number(iso.slice(8, 10))} ${month(iso)}`; // "25 Apr"
 
 const CELLS = DAYS.map((iso) => {
@@ -36,8 +37,19 @@ const ACTIVE_DAYS = ACTIVE.length;
 // The first day with a contribution, not the Sunday the graph starts on.
 const FROM = DAYS.find((d) => ACTIVITY[d]);
 const TO = DAYS.at(-1);
+const BUSIEST = DAYS.reduce((best, d) => (ACTIVITY[d] > ACTIVITY[best] ? d : best)); // the earlier on a tie
 
-const ContributionGraph = ({ title }) => {
+// Each month's total, oldest first
+const BY_MONTH = Object.entries(
+  DAYS.reduce((sums, d) => ({ ...sums, [d.slice(0, 7)]: (sums[d.slice(0, 7)] ?? 0) + ACTIVITY[d] }), {}),
+).map(([key, n]) => ({ key, label: month(`${key}-01`), n }));
+const MOST = Math.max(...BY_MONTH.map((m) => m.n));
+
+/**
+ * `marks`: days worth a mark, [{ date, where }] ("on Google Play"), each a small triangle on its square, as
+ * the days this site was deployed have on the card under this one, and named under the graph.
+ */
+const ContributionGraph = ({ title, marks = [] }) => {
   const ref = useRef(null);
   // A square (and its tooltip) for every day is drawn once the graph comes near: the page the build
   // writes keeps the graph's size, its months and its summary, so nothing moves when they appear.
@@ -59,9 +71,14 @@ const ContributionGraph = ({ title }) => {
         {near &&
           CELLS.map((c) => (
             <rect key={c.iso} className={`cg-l${level(c.n)}`} x={c.col * P} y={TOP + c.row * P} width={C} height={C} rx="2">
-              <title>{`${day(c.iso)}: ${c.n} contribution${c.n === 1 ? "" : "s"}`}</title>
+              <title>{[`${day(c.iso)}: ${count(c.n)}`, ...marks.filter((m) => m.date === c.iso).map((m) => `live ${m.where}`)].join(", ")}</title>
             </rect>
           ))}
+        {near &&
+          CELLS.filter((c) => marks.some((m) => m.date === c.iso)).map((c) => {
+            const [x, y] = [c.col * P, TOP + c.row * P];
+            return <path key={c.iso} className="cgraph-mark" d={`M${x + C / 2} ${y + 1.8}L${x + C - 1.6} ${y + C - 1.8}H${x + 1.6}Z`} />;
+          })}
       </svg>
       <p className="cgraph-foot label">
         <span>
@@ -69,6 +86,34 @@ const ContributionGraph = ({ title }) => {
         </span>
         <span className="cgraph-scale" aria-hidden="true">
           Less {[0, 1, 2, 3, 4].map((l) => <i key={l} className={`cg-l${l}`} />)} More
+        </span>
+      </p>
+      {/* The months, as text with a bar over each: read out as it stands, and as readable on a phone */}
+      <ol className="cgraph-months" aria-label="Contributions month by month">
+        {BY_MONTH.map((m) => (
+          <li key={m.key} className={m.n === MOST ? "is-most" : undefined}>
+            <span className="cgraph-n">{m.n.toLocaleString("en-US")}</span>
+            <span className="cgraph-bar" style={{ "--h": (m.n / MOST).toFixed(3) }} aria-hidden="true" />
+            <span className="label">{m.label}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="cgraph-note">
+        {marks.length > 0 && (
+          <span>
+            <span className="cgraph-tri" aria-hidden="true">
+              ▲
+            </span>{" "}
+            Live: {marks.map((m, i) => (
+              <span key={m.date}>
+                {i > 0 && ", "}
+                <b>{day(m.date)}</b> {m.where}
+              </span>
+            ))}
+          </span>
+        )}
+        <span>
+          Busiest day, <b>{day(BUSIEST)}</b>: {count(ACTIVITY[BUSIEST])}
         </span>
       </p>
       <p className="cgraph-dates label">

@@ -318,7 +318,17 @@
 .t-pun {
   color: var(--syn-pun);
 }
-.code-cursor {
+/* The code is typed into an empty editor (CodeCard.jsx): until then it's there, unseen */
+.code-text > span {
+  visibility: hidden;
+}
+.code-body.is-typed .code-text > span {
+  visibility: visible;
+}
+.code-line.is-at .code-text::after {
+  content: "";
+}
+.code-text::after {
   display: inline-block;
   width: 0.55em;
   height: 1.15em;
@@ -345,6 +355,22 @@
 .code-term.is-done {
   opacity: 1;
   transform: none;
+}
+/* With less motion, or without JavaScript, nothing's typed: it's all there from the first, the cursor at its end */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .code-text > span {
+    visibility: visible;
+  }
+  .code-line.is-at .code-text::after {
+    content: none;
+  }
+  .code-line:last-child .code-text::after {
+    content: "";
+  }
+  .code-term {
+    opacity: 1;
+    transform: none;
+  }
 }
 .code-ok {
   display: flex;

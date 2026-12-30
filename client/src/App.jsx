@@ -23,17 +23,34 @@ function App() {
       <main id="main">
         <Hero />
         {/* React takes over the pre-rendered nav and hero at once, as the page loads. What's below the
-            first screen, inside these boundaries, it takes over afterwards in short slices between
-            frames, rather than in the same long task (nothing suspends: the boundaries only split the
-            work). A click down there first finishes its part at once. */}
+            first screen, it takes over afterwards in short slices between frames, rather than in the same
+            long task: each part is inside a boundary of its own (nothing suspends: they only split the
+            work), so a click on one finishes that part alone, at once.
+            It starts those slices again from the first whenever the nav or the hero gives it something new
+            to draw. So nothing up there may do that over and over: what moves by itself writes to the page
+            instead (CodeCard.jsx, Hero.jsx's RoleRotator, ScrambleText.jsx), and Hero.test.jsx keeps it so. */}
         <Suspense>
           <Marquee />
+        </Suspense>
+        <Suspense>
           <About />
+        </Suspense>
+        <Suspense>
           <Work />
+        </Suspense>
+        <Suspense>
           <Journey />
+        </Suspense>
+        <Suspense>
           <Stack />
+        </Suspense>
+        <Suspense>
           <Certificates />
+        </Suspense>
+        <Suspense>
           <Ask />
+        </Suspense>
+        <Suspense>
           <Contact />
         </Suspense>
       </main>

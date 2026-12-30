@@ -103,34 +103,77 @@
   line-height: 1.2;
 }
 
-/* ---------- The recommendation's quote ---------- */
-.cert-quote {
+/* ---------- The letter of recommendation: its words, and the letter standing beside them ---------- */
+.letter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
   margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-  max-width: 52rem;
-  padding-left: clamp(1rem, 2vw, 1.5rem);
-  border-left: 2px solid var(--accent);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  overflow: hidden;
 }
-.cert-quote blockquote {
+.letter-words {
+  display: grid;
+  align-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 3.5vw, 3.25rem);
+  padding-right: 0;
+}
+.letter blockquote {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.3rem, 0.9rem + 1.5vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
 }
-.cert-quote figcaption {
+.letter blockquote::before {
+  content: "“";
+  display: block;
+  height: 0.42em;
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  line-height: 0.8;
+  color: var(--accent);
+}
+.letter figcaption {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 0.9rem;
-  margin-top: 1rem;
+  align-items: center;
+  gap: 0.6rem 1rem;
 }
-.cert-quote-name {
+.letter-name {
   font-weight: 600;
 }
-.cert-quote-link {
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.letter figcaption .btn {
+  margin-left: auto;
+}
+/* The page stands at an angle, its foot below the card's edge, and straightens under the pointer */
+.letter-page {
+  position: relative;
+  min-height: 19rem;
+  perspective: 1200px;
+  cursor: zoom-in;
+}
+.letter-page img {
+  position: absolute;
+  top: 2.25rem;
+  left: 0;
+  width: min(100% - 2.5rem, 30rem);
+  max-width: none;
+  border-radius: 6px 6px 0 0;
+  background: #fbf8ee;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55);
+  transform: rotateY(-16deg) rotateX(7deg) rotate(2deg);
+  transform-origin: 50% 100%;
+  transition: transform 0.8s var(--ease-out);
+}
+.letter:hover .letter-page img {
+  transform: rotateY(-4deg) rotateX(2deg) translateY(-10px);
 }
 
 /* ---------- Lightbox ---------- */
@@ -190,5 +233,24 @@
   .lightbox-bar {
     flex-direction: column;
     align-items: start;
+  }
+  .letter {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .letter-words {
+    gap: 1.5rem;
+    padding: 1.4rem 1.25rem 0;
+  }
+  .letter figcaption .btn {
+    margin-left: 0;
+  }
+  .letter-page {
+    min-height: 13rem;
+  }
+  .letter-page img {
+    top: 1.5rem;
+    left: 1.25rem;
+    width: calc(100% - 2.5rem);
   }
 }

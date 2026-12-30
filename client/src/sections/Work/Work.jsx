@@ -80,12 +80,12 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
   const extra = project.tech.length - 7;
   const tech = allTech ? project.tech : project.tech.slice(0, 7);
   return (
-    <article className={`project${flip ? " is-flipped" : ""}`}>
+    <article className={`project${flip ? " is-flipped" : ""}`} data-project={project.repo ?? project.work}>
       <Reveal className="project-media-wrap">
         {project.work ? (
           <div className="project-media">
-            <div className="project-screen project-screen--graph">
-              <ContributionGraph title={`GitHub activity at ${project.work}`} />
+            <div className="project-screen project-screen--graph project-screen--activity">
+              <ContributionGraph title={`GitHub activity at ${project.work}`} marks={project.launches} />
             </div>
           </div>
         ) : project.activity ? (

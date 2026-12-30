@@ -55,11 +55,19 @@ const poster = (file) => {
   return url;
 };
 
+// The days FileSure's apps went live, marked on its contribution graph: the resume's own dates (a test
+// reads them there: ContributionGraph.test.jsx).
+export const FILESURE_LAUNCHES = [
+  { date: "2026-07-13", where: "on Google Play" },
+  { date: "2026-08-03", where: "on the App Store" },
+];
+
 export const PROJECTS = [
   {
     // A job, not a personal repo: its links replace Source/Live, and my contribution graph
     // from there replaces the demo.
     work: "FileSure",
+    launches: FILESURE_LAUNCHES,
     title: "FileSure",
     kind: "Work · iOS & Android · Web · Cloud",
     summary:
@@ -96,7 +104,7 @@ export const PROJECTS = [
     short: "English Coach",
     kind: "AI · LLMs · Speech",
     summary:
-      "A private coach for my written and spoken English. Type corrects each sentence and says why, Talk checks every line of a spoken conversation, and My progress drills the mistakes I make most. It runs free on my Mac on open models (Qwen3-4B through llama.cpp, checked by LanguageTool), or online on gpt-oss-120b and Whisper through Groq. On a 61-sentence test, Qwen3-4B scores 0.98 F0.5 at 4.2 s a sentence, and gpt-oss-120b 0.94 at 0.9 s.",
+      "A private coach for my written and spoken English. Type corrects each sentence and says why, Talk checks every line of a spoken conversation, and My progress drills the mistakes I make most. It runs free on my Mac on open models (Qwen3-4B through llama.cpp, checked by LanguageTool), or online on gpt-oss-120b and Whisper through Groq. On a 61-sentence test, Qwen3-4B scores 0.98 F0.5 at 4.2\u00a0s a sentence, and gpt-oss-120b 0.94 at 0.9\u00a0s.",
     tech: ["Node.js", "llama.cpp", "Qwen3-4B", "Groq", "gpt-oss-120b", "Whisper", "LanguageTool", "React", "Metal", "CUDA"],
     videos: [{ src: COACH_DEMO, label: "Demo", poster: poster("english-coach") }],
     links: [{ label: "Demo video", play: true }],
@@ -217,16 +225,23 @@ export const WORK_CONTRIBUTIONS = EXPERIENCE.filter((job) => job.github).map((jo
 export const allContributions = (publicCommits) =>
   publicCommits == null ? null : WORK_CONTRIBUTIONS.reduce((sum, w) => sum + w.count, publicCommits);
 
+/**
+ * The months a job or a stretch of learning covers. One still going runs to the month the site was built in
+ * (vite.config.js), not the month it's opened in: the page arrives drawn, and React keeps it only if the
+ * browser draws the same. The next build moves it on.
+ */
+export const monthsOf = (job) => monthsAt(job, import.meta.env.VITE_BUILT);
+
 // Years building and teaching: every month at an employer counted once, rounded down to a half year
 // (44 months → 3.5), with each employer's share, oldest first, marked part-time where every role there
 // was, so the number reads as what it is.
-const MONTHS_WORKED = new Set(EXPERIENCE.flatMap(monthsAt)).size;
+const MONTHS_WORKED = new Set(EXPERIENCE.flatMap(monthsOf)).size;
 export const EXPERIENCE_YEARS = {
   years: Math.floor((MONTHS_WORKED / 12) * 2) / 2,
   employers: EXPERIENCE.map((job) => ({
     org: job.short ?? job.org,
-    months: monthsAt(job).length,
-    text: duration(monthsAt(job).length),
+    months: monthsOf(job).length,
+    text: duration(monthsOf(job).length),
     partTime: job.roles.every((r) => r.type === "Part-time"),
   })).reverse(),
 };
@@ -236,10 +251,18 @@ export const EXPERIENCE_YEARS = {
 // Full-time isn't shown: it's the default (showType).
 const typeOfAll = (job) => (job.roles.every((r) => showType(r) && r.type === job.roles[0].type) ? job.roles[0].type : null);
 
-const WORK = EXPERIENCE.map((job) => {
+// A row's name in the page's ids ("jtab-filesure"): its employer's, and a second stint there gets a number
+const slugs = EXPERIENCE.map((job) => (job.short ?? job.org).toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+const rowId = (i) => (slugs.indexOf(slugs[i]) === i ? slugs[i] : `${slugs[i]}-${slugs.slice(0, i + 1).filter((s) => s === slugs[i]).length}`);
+
+const WORK = EXPERIENCE.map((job, i) => {
   const shared = typeOfAll(job);
   return {
-    period: tenure(job).replace(" – ", " — "),
+    id: rowId(i),
+    short: job.short ?? job.org,
+    kind: job.roles[0].title.split(" – ")[0],
+    period: tenure(job),
+    spans: job.roles.map(({ start, end }) => ({ start, end })).reverse(),
     tag: "Work",
     title: job.roles[0].title,
     org: [job.org, job.location, ...(shared ? [shared] : [])].join(" · "),
@@ -263,12 +286,18 @@ const WORK = EXPERIENCE.map((job) => {
   };
 });
 
+// Each stretch of it: `id` and `short` (its name on the timeline), `kind` (the line under it), `period` in
+// words, and `spans`, the same dates as the timeline draws them, oldest first: one a role.
 export const JOURNEY = [
   ...WORK,
   // Self-learning before the jobs above: each ends in Jan 2026, newest start first.
   {
-    period: "2023 — Jan 2026",
-    tag: "ML",
+    id: "machine-learning",
+    short: "Machine learning",
+    kind: "Self-taught, by projects",
+    period: "2023 – Jan 2026",
+    spans: [{ start: "Jan 2023", end: "Jan 2026" }],
+    tag: "Learning",
     title: "Applied Machine Learning & Data Science",
     org: "Project-based · GitHub-driven",
     points: [
@@ -277,8 +306,12 @@ export const JOURNEY = [
     ],
   },
   {
-    period: "2021 — Jan 2026",
-    tag: "Build",
+    id: "web-mobile",
+    short: "Web & mobile",
+    kind: "Self-taught, by building",
+    period: "2021 – Jan 2026",
+    spans: [{ start: "Jan 2021", end: "Jan 2026" }],
+    tag: "Learning",
     title: "Full Stack Web & React Native Development",
     org: "Self-taught · Courses · Internships",
     points: [
@@ -286,14 +319,10 @@ export const JOURNEY = [
       "Designed REST APIs, secure authentication flows and navigation, with a focus on maintainable, scalable code.",
     ],
   },
-  {
-    period: "Degree",
-    tag: "Education",
-    title: "Bachelor of Arts",
-    org: "Dehradun, India",
-    points: [],
-  },
 ];
+
+// Under the timeline: it has no dates to draw
+export const DEGREE = { title: "Bachelor of Arts", where: "Dehradun, India" };
 
 // The letter's own words, shown under the gallery.
 export const RECOMMENDATION = {

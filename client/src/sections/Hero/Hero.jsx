@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiArrowDown, FiArrowUpRight, FiClock, FiFileText, FiMapPin } from "react-icons/fi";
 import NeuralField from "../../components/NeuralField";
 import LocalTime from "../../components/LocalTime";
@@ -13,18 +13,30 @@ import "./Hero.css";
 // "A D" as 8-bit ASCII — shown when hovering the name
 const INITIALS_BINARY = "01000001 01000100";
 
+/**
+ * What I build, one after another: all of them on the page, one shown at a time. The change is made on the
+ * page itself, not in React's state, for the same reason as the code card's typing (CodeCard.jsx).
+ */
 const RoleRotator = ({ items }) => {
-  const [i, setI] = useState(0);
+  const box = useRef(null);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 2400);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const all = box.current.children;
+    let i = 0;
+    const id = setInterval(() => {
+      all[i].classList.remove("is-on");
+      i = (i + 1) % all.length;
+      all[i].classList.add("is-on"); // it rises in as it's shown (Hero.css)
+    }, 2400);
     return () => clearInterval(id);
-  }, [items.length]);
+  }, []);
   return (
-    <span className="rotator">
-      <span key={i} className="rotator-item">
-        {items[i]}
-      </span>
+    <span ref={box} className="rotator">
+      {items.map((item, i) => (
+        <span key={item} className={`rotator-item${i === 0 ? " is-on" : ""}`}>
+          {item}
+        </span>
+      ))}
     </span>
   );
 };

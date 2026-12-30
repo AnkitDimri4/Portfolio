@@ -9,6 +9,10 @@ import { LATEST as LATEST_ACTIVITY } from "./scripts/activity.js";
 // its report was measured (VERCEL_GIT_COMMIT_SHA is Vercel's; a local build has none)
 process.env.VITE_DEPLOY_SHA ??= process.env.VERCEL_GIT_COMMIT_SHA ?? "";
 
+// The month it's built in ("Dec 2026", as the resume writes its dates): what "Present" means on the page
+// (monthsOf, src/data/profile.js). The month alone, so the page's files stay the same from day to day.
+process.env.VITE_BUILT ??= new Date().toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+
 // `npm start` serves public/'s own pages (the download page, privacy, terms, the brain map) at their
 // folder's URL, as Vercel does, instead of falling back to the portfolio.
 const publicPages = {

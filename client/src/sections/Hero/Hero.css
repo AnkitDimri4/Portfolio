@@ -295,8 +295,11 @@
   vertical-align: bottom;
 }
 .rotator-item {
-  display: inline-block;
+  display: none;
   animation: rot-in 0.6s var(--ease-out) both;
+}
+.rotator-item.is-on {
+  display: inline-block;
 }
 .rotator-item::after {
   content: "_";

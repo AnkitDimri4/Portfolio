@@ -90,3 +90,39 @@ test("hydrates without mismatches for a visitor with a saved light theme, reduce
     window.matchMedia = matchMedia;
   }
 });
+
+// How long I've been at a job still going ("Present") is counted when the page's files load: at the build,
+// and again in the browser, which may be in a later month, or a later year (a column more on the timeline).
+test("hydrates without mismatches in a later year, with a job still going", async () => {
+  const { errors, restore } = captureErrors();
+  /** The page as it's drawn on `day`, from files loaded that day. */
+  const on = async (day) => {
+    vi.setSystemTime(new Date(day));
+    vi.resetModules();
+    const { default: Page } = await import("./App");
+    return <Page />;
+  };
+  try {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.stubEnv("VITE_BUILT", "Dec 2026"); // written into the page's files by the build (vite.config.js)
+    const { default: DATA } = await import("./data/resume-data.js");
+    const [latest, ...before] = DATA.EXPERIENCE;
+    const going = { ...latest, roles: [{ ...latest.roles[0], end: "Present" }, ...latest.roles.slice(1)] };
+    vi.doMock("./data/resume-data.js", () => ({ default: { ...DATA, EXPERIENCE: [going, ...before] } }));
+
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(await on("2026-12-30T12:00:00Z"));
+    document.body.append(container);
+    const page = await on("2027-02-03T12:00:00Z");
+    await act(async () => {
+      hydrateRoot(container, page, { onRecoverableError: (error) => errors.push(`recoverable: ${error.message}`) });
+    });
+    expect(container.querySelector("#journey")).toHaveTextContent("Present"); // that job is in it
+    expect(errors).toEqual([]);
+  } finally {
+    restore();
+    vi.doUnmock("./data/resume-data.js");
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  }
+}, 20_000);

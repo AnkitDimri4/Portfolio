@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { FiCheckCircle, FiGitBranch, FiGitCommit } from "react-icons/fi";
 import { SiNodedotjs, SiPython, SiReact, SiTypescript } from "../brandIcons";
 import { useApi } from "../../lib/api";
+import { useInView } from "../../lib/reveal";
 import { allContributions } from "../../data/profile";
-import { useIsomorphicLayoutEffect } from "../../lib/useIsomorphicLayoutEffect";
 import "./CodeCard.css";
 
 // What a recruiter scans for first: since when I've built, where, what I build, and that I'm available.
@@ -43,38 +43,72 @@ const tokenize = (line) => {
 };
 
 const LINES = SOURCE.split("\n").map(tokenize);
-const TOTAL = SOURCE.replace(/\n/g, "").length;
+
+// The same pieces one after another, each with its line and how many letters come before it
+const PIECES = [];
+LINES.forEach((tokens, line) => {
+  for (const [, text] of tokens) {
+    const last = PIECES.at(-1);
+    PIECES.push({ line, text, from: last ? last.from + last.text.length : 0 });
+  }
+});
+
+/**
+ * Types the code on the card, from an empty editor to its end, then `onDone`. Returns what stops it.
+ *
+ * It writes the letters into the page itself, as ScrambleText does. As React's state, each step had the card
+ * drawn again, and React takes over what's below the first screen (App.jsx) only while nothing else asks for
+ * it, from the start each time: on a slow phone, which doesn't even show the card, nothing down there worked
+ * before the last letter, 9 s in.
+ */
+const typeCode = (code, onDone) => {
+  const lines = code.querySelectorAll(".code-line");
+  const texts = [...code.querySelectorAll(".code-text > span")].map((el) => el.firstChild);
+  for (const text of texts) text.data = "";
+  code.classList.add("is-typed"); // seen from here on (CodeCard.css)
+  let typed = 0;
+  let at = 0; // the piece being typed
+  const id = setInterval(() => {
+    typed += 3;
+    lines[PIECES[at].line].classList.remove("is-at");
+    for (; at < PIECES.length; at += 1) {
+      const { text, from } = PIECES[at];
+      texts[at].data = text.slice(0, typed - from);
+      if (typed < from + text.length) break;
+    }
+    lines[(PIECES[at] ?? PIECES.at(-1)).line].classList.add("is-at");
+    if (at < PIECES.length) return;
+    clearInterval(id);
+    onDone();
+  }, 22);
+  return () => clearInterval(id);
+};
+
+const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const CodeCard = () => {
   const cardRef = useRef(null);
+  const codeRef = useRef(null);
   const gh = useApi("/api/v1/portfolio/github");
   const contributions = allContributions(gh.data?.totalCommits);
-  // Known only in the browser; the pre-rendered HTML starts with an empty editor either way.
-  const [reduced, setReduced] = useState(false);
-  const [typed, setTyped] = useState(0);
-  const done = typed >= TOTAL;
-
-  useIsomorphicLayoutEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setReduced(true);
-    setTyped(TOTAL);
-  }, []);
+  const [done, setDone] = useState(false);
+  const inView = useInView(codeRef); // never on a phone, unless it's turned on its side: the card isn't shown
 
   useEffect(() => {
-    if (reduced) return;
-    let id;
-    const startId = setTimeout(() => {
-      id = setInterval(() => setTyped((n) => (n >= TOTAL ? (clearInterval(id), n) : n + 3)), 22);
+    if (!inView || lessMotion()) return undefined; // with less motion, it's all there from the start (CodeCard.css)
+    let stop;
+    const start = setTimeout(() => {
+      stop = typeCode(codeRef.current, () => setDone(true));
     }, 700);
     return () => {
-      clearTimeout(startId);
-      clearInterval(id);
+      clearTimeout(start);
+      stop?.();
     };
-  }, [reduced]);
+  }, [inView]);
 
   // 3D tilt + glare that follows the pointer
   const onMove = (e) => {
-    if (reduced) return;
+    if (lessMotion()) return;
     const el = cardRef.current;
     const r = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
@@ -89,9 +123,6 @@ const CodeCard = () => {
     el.style.setProperty("--rx", "0deg");
     el.style.setProperty("--ry", "0deg");
   };
-
-  let budget = typed;
-  let cursorPlaced = false;
 
   return (
     // Pointer is tracked on the flat stage: in 3D, parts of the tilted card sit behind
@@ -138,34 +169,21 @@ const CodeCard = () => {
           </span>
         </div>
 
-        <pre className="code-body" aria-hidden="true">
+        {/* All of it is in the page from the start, unseen until it's typed; the cursor is on the line `is-at` */}
+        <pre ref={codeRef} className="code-body" aria-hidden="true">
           <code>
-            {LINES.map((tokens, li) => {
-              const content = [];
-              for (const [cls, text] of tokens) {
-                if (budget <= 0) break;
-                const shown = text.slice(0, budget);
-                budget -= shown.length;
-                content.push(
-                  <span key={content.length} className={cls ? `t-${cls}` : undefined}>
-                    {shown}
-                  </span>
-                );
-              }
-              const showCursor = !cursorPlaced && budget <= 0;
-              if (showCursor) cursorPlaced = true;
-              return (
-                <div className="code-line" key={li}>
-                  <span className="code-ln" aria-hidden="true">
-                    {li + 1}
-                  </span>
-                  <span className="code-text">
-                    {content}
-                    {showCursor && <span className="code-cursor" aria-hidden="true" />}
-                  </span>
-                </div>
-              );
-            })}
+            {LINES.map((tokens, li) => (
+              <div className={`code-line${li === 0 ? " is-at" : ""}`} key={li}>
+                <span className="code-ln">{li + 1}</span>
+                <span className="code-text">
+                  {tokens.map(([cls, text], i) => (
+                    <span key={i} className={cls ? `t-${cls}` : undefined}>
+                      {text}
+                    </span>
+                  ))}
+                </span>
+              </div>
+            ))}
           </code>
         </pre>
 

@@ -12,6 +12,9 @@ import {
 } from "react-icons/si";
 import { TbBrandVscode, TbApi, TbChartDots, TbPointerFilled, TbShieldLock, TbSeo, TbDevices, TbSpider } from "react-icons/tb";
 
+// The keyboard's lines come in the same file, so the section asks for one, once
+export { NOTES } from "./stackNotes";
+
 export const ICONS = {
   // Frontend
   React: SiReact, "Next.js": SiNextdotjs, TypeScript: SiTypescript, JavaScript: SiJavascript, Redux: SiRedux,

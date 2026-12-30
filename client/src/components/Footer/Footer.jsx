@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { FiArrowUp, FiArrowUpRight, FiBriefcase, FiCalendar, FiClock, FiEdit3, FiFileText, FiMail, FiMapPin, FiMaximize2 } from "react-icons/fi";
-import LocalTime from "../LocalTime";
+import { FiArrowUp, FiArrowUpRight, FiBriefcase, FiEdit3, FiFileText, FiMail, FiMaximize2 } from "react-icons/fi";
 import { NAV, PROFILE, RESUME_BUILDER } from "../../data/profile";
 import { useTheme } from "../../lib/theme";
-import { bookingEnabled, bookingProps } from "../../lib/booking";
 // Pre-rendered from OpenStreetMap tiles (© OpenStreetMap contributors), centred on Dehradun
 import mapDark from "../../assets/img/map-dehradun-dark.webp";
 import mapLight from "../../assets/img/map-dehradun-light.webp";
+import CallTimes from "./CallTimes";
 import MapDialog from "./MapDialog";
 import "./Footer.css";
 
@@ -63,24 +62,11 @@ const Footer = () => {
                 </a>
               </li>
             )}
-            {bookingEnabled && (
-              <li>
-                <button type="button" className="footer-link" {...bookingProps}>
-                  <FiCalendar aria-hidden="true" /> Schedule a call
-                </button>
-              </li>
-            )}
           </ul>
         </div>
 
-        <div className="footer-col footer-col--time">
-          <p className="label">Local time</p>
-          <p className="footer-time">
-            <FiClock aria-hidden="true" /> <LocalTime />
-          </p>
-          <p className="footer-muted">
-            <FiMapPin aria-hidden="true" /> {PROFILE.location}
-          </p>
+        <div className="footer-call">
+          <CallTimes />
           <button type="button" className="footer-map" onClick={() => setMapOpen(true)}>
             {/* Named by its content (not aria-label) so the visible map credit is part of the name. */}
             <span className="sr-only">Open full-screen map of Dehradun, India</span>
@@ -97,9 +83,6 @@ const Footer = () => {
           <MapDialog open={mapOpen} onClose={() => setMapOpen(false)} />
         </div>
 
-        <a href="#home" className="footer-top-link">
-          Back to top <FiArrowUp aria-hidden="true" />
-        </a>
       </div>
 
       <div className="footer-bottom">
@@ -115,6 +98,9 @@ const Footer = () => {
             Terms
           </a>
         </p>
+        <a href="#home" className="footer-top-link">
+          Back to top <FiArrowUp aria-hidden="true" />
+        </a>
       </div>
     </div>
   </footer>

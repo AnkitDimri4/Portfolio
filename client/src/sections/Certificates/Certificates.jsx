@@ -132,15 +132,21 @@ const Certificates = () => {
       <RailFoot className="wrap" thumb={thumb} current={current} total={CERTIFICATES.length} hint="Drag or swipe" />
 
       <div className="wrap">
-        <Reveal as="figure" className="cert-quote">
-          <blockquote>“{RECOMMENDATION.quote}”</blockquote>
-          <figcaption>
-            <span className="cert-quote-name">{RECOMMENDATION.name}</span>
-            <span className="label">{RECOMMENDATION.role}</span>
-            <button className="cert-quote-link" onClick={() => setOpen(LETTER)}>
-              Read the full letter
-            </button>
-          </figcaption>
+        {/* What the letter says, beside the letter itself: both open it */}
+        <Reveal as="figure" className="letter">
+          <div className="letter-words">
+            <blockquote>{RECOMMENDATION.quote}</blockquote>
+            <figcaption>
+              <span className="letter-name">{RECOMMENDATION.name}</span>
+              <span className="label">{RECOMMENDATION.role}</span>
+              <button className="btn btn-sm" onClick={() => setOpen(LETTER)}>
+                Read the full letter <FiMaximize2 size={14} aria-hidden="true" />
+              </button>
+            </figcaption>
+          </div>
+          <button className="letter-page" tabIndex={-1} aria-hidden="true" onClick={() => setOpen(LETTER)}>
+            <img src={CERTIFICATES[LETTER].full} alt="" loading="lazy" decoding="async" draggable="false" />
+          </button>
         </Reveal>
       </div>
 

@@ -1,4 +1,4 @@
-// A tab opened before a deploy: the logos' file, asked for by its old name, is gone (404). The grid is
+// A tab opened before a deploy: the logos' file, asked for by its old name, is gone (404). The keyboard is
 // already in the page at its full size, so it stays as it is, without logos: no note, no reload, and no
 // change in height. A file of its own, with logos that never arrive.
 import { act, render, screen } from "@testing-library/react";
@@ -19,10 +19,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("the grid stays as it was, every tool listed, without logos, with no note and no reload", async () => {
+test("the keyboard stays as it was, every tool listed, without logos, with no note and no reload", async () => {
   const reload = vi.spyOn(page, "reload").mockImplementation(() => {});
   const { container } = render(<Stack />);
-  const grid = () => container.querySelector(".stack-grid").outerHTML; // the heading's letters shuffle on their own
+  const grid = () => container.querySelector(".kb").outerHTML; // the heading's letters shuffle on their own
   const before = grid();
   await act(() => new Promise((done) => setTimeout(done, 50))); // the import fails meanwhile
 

@@ -9,8 +9,8 @@
 
 .footer-top {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  gap: 2rem;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 6vw, 7rem);
   align-items: start;
 }
 .footer-col {
@@ -53,42 +53,105 @@
   opacity: 1;
   transform: none;
 }
-.footer-time,
-.footer-muted {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+
+/* ---------- When to call me: my clock, the visitor's, and my hours over their day; then where I am ---------- */
+.footer-call {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
 }
-.footer-time {
+.call-times {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+}
+.call-clocks {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  width: 100%;
+}
+.call-clocks p {
+  display: grid;
+  gap: 0.35rem;
+}
+.call-clocks .label {
+  font-size: var(--text-small);
+  letter-spacing: 0.08em;
+}
+.call-clocks strong {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.1rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.footer-time svg {
-  font-size: 1.2rem;
-  color: var(--accent);
+.call-day {
+  width: 100%;
 }
-.footer-muted {
+.call-day-track {
+  position: relative;
+  height: 1.6rem;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 24)), var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.call-day-open {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent-2) 34%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-2) 60%, transparent);
+}
+.call-day-now {
+  position: absolute;
+  inset-block: -0.35rem;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.call-day-hours {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  font-size: var(--text-small);
+  letter-spacing: 0.02em;
+}
+.call-say {
+  max-width: 44ch;
   color: var(--muted);
+  font-size: 0.95rem;
+}
+.call-say strong {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* ---------- Location map ---------- */
 .footer-map {
   position: relative;
   display: block;
-  margin-top: 0.4rem;
   width: 100%;
-  max-width: 360px;
-  aspect-ratio: 9 / 5;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
+  min-height: 12rem;
+  border-left: 1px solid var(--line-strong);
   overflow: hidden;
   isolation: isolate;
   background: var(--bg-3);
-  transition: border-color 0.3s var(--ease), transform 0.5s var(--ease-out);
 }
 .footer-map img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -103,9 +166,8 @@
   pointer-events: none;
   background: radial-gradient(circle at 50% 50%, transparent 45%, color-mix(in srgb, var(--bg-2) 70%, transparent) 100%);
 }
-.footer-map:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+.footer-map:focus-visible {
+  outline-offset: -4px;
 }
 .footer-map:hover img {
   transform: scale(1.12);
@@ -313,9 +375,6 @@
   font-size: var(--text-small);
   color: var(--muted);
 }
-.footer-muted svg {
-  color: var(--faint);
-}
 .footer-top-link {
   display: inline-flex;
   align-items: center;
@@ -333,9 +392,10 @@
 .footer-bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -350,27 +410,22 @@
   color: var(--text);
 }
 
-@media (max-width: 860px) {
+/* The links side by side, and the clocks and the map under them, across the width */
+@media (max-width: 1100px) {
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .footer-top-link {
-    justify-self: start;
-  }
-}
-/* A phone: the local time and its map across the width, so the map's coordinates aren't cut off by
-   its expand button (in half the width the map was 155 px wide at 375 px) */
-@media (max-width: 480px) {
-  .footer-col--time {
+  .footer-call {
     grid-column: 1 / -1;
   }
 }
-
-/* "Schedule a call" opens the scheduler, so it's a button that looks like the links around it */
-button.footer-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
+/* A phone: the map under the clocks */
+@media (max-width: 640px) {
+  .footer-call {
+    grid-template-columns: 1fr;
+  }
+  .footer-map {
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
 }

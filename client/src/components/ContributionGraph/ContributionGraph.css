@@ -1,7 +1,8 @@
 .cgraph {
   display: grid;
   gap: 0.75rem;
-  width: min(100%, 34rem);
+  width: 100%;
+  min-width: 0;
 }
 .cgraph-title {
   color: var(--muted);
@@ -38,6 +39,15 @@
   fill: var(--accent-2);
   background: var(--accent-2);
 }
+/* A day worth a mark: a small triangle over its square, as a deployment has on the card under this one */
+.cgraph-mark {
+  fill: var(--text);
+  stroke: var(--bg-3); /* a ring of the card's colour, so it shows on the brightest square too */
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none; /* the square under it says what it is */
+}
 .cgraph-foot {
   display: flex;
   flex-wrap: wrap;
@@ -59,6 +69,69 @@
   width: 9px;
   height: 9px;
   border-radius: 2px;
+}
+
+/* ---------- Month by month: one bar each, its total on top ---------- */
+.cgraph-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  height: 8.5rem;
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+.cgraph-months li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.cgraph-n {
+  align-self: end;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+}
+.is-most .cgraph-n {
+  color: var(--text);
+  font-weight: 650;
+}
+.cgraph-bar {
+  width: 1.5rem;
+  height: calc(var(--h) * 5.6rem);
+  min-height: 2px; /* April's two are still something */
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--accent-2) 52%, transparent);
+}
+.is-most .cgraph-bar {
+  background: var(--accent-2);
+}
+.cgraph-months .label {
+  width: 100%;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--text-small);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.cgraph-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cgraph-note b {
+  color: var(--text);
+  font-weight: 600;
+}
+.cgraph-tri {
+  font-size: 0.62rem;
+  color: var(--text);
 }
 .cgraph-dates {
   font-size: var(--text-small);

@@ -133,6 +133,13 @@
   #account svg { width: 17px; height: 17px; }
   #account .i-user, #account.is-in .i-in { display: none; }
   #account.is-in .i-user { display: block; }
+  #book {
+    font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--glass-line); background: var(--glass-fill) border-box; color: var(--glass-ink);
+  }
+  #book svg { width: 15px; height: 15px; }
+  #book:hover { filter: brightness(1.08); }
   /* Phones and narrow tablets, under 860 px, where the links, the account icon and the switch no longer fit
      on one row beside the name: the name, the account icon and the theme switch on the first row, then the
      links. The "Portfolio" link hides there: the name already links to the portfolio. */
@@ -144,13 +151,17 @@
     #book { padding: 8px 14px; font-size: 13.5px; }
     .corner { position: absolute; top: 10px; right: 16px; }
   }
-  #book {
-    font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
-    border: 1px solid var(--glass-line); background: var(--glass-fill) border-box; color: var(--glass-ink);
+  /* A phone: the links and Schedule a call side by side, on one row where they took two */
+  @media (max-width: 480px) {
+    header { row-gap: 14px; }
+    nav { gap: 8px; font-size: 13px; }
+    .links { padding: 3px; }
+    .links a, .links button { padding: 7px 10px; }
+    #book { padding: 8px 12px; font-size: 13px; gap: 6px; }
   }
-  #book svg { width: 15px; height: 15px; }
-  #book:hover { filter: brightness(1.08); }
+  @media (max-width: 374px) {
+    #book svg { display: none; }
+  }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .intro { max-width: 1200px; margin: 40px auto 0; padding: 0 24px; }

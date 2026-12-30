@@ -12,11 +12,14 @@ import { setSnapshot, snapshotScript } from "./lib/api";
  */
 export const render = (snapshot = {}) => {
   setSnapshot(snapshot);
-  return renderToString(
+  const html = renderToString(
     <StrictMode>
       <App />
     </StrictMode>
   );
+  // The timeline's closed rows, looked in by the browser's find from the first moment: a link to a line of
+  // text (as search engines make) is followed before React has started. React writes `hidden` with no value.
+  return html.replace(/(class="jpanel") hidden=""/g, '$1 hidden="until-found"');
 };
 
 export { snapshotScript };
