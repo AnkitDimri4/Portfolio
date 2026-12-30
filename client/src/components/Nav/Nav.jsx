@@ -78,7 +78,15 @@ const Nav = () => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // A tablet turned on its side: the menu and its button go (Nav.css), so it closes, or the page behind would
+    // stay held still with nothing left to let it go
+    const wide = window.matchMedia?.("(min-width: 961px)");
+    const onWide = () => wide.matches && setOpen(false);
+    wide?.addEventListener?.("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide?.removeEventListener?.("change", onWide);
+    };
   }, [open]);
 
   return (

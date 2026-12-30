@@ -16,10 +16,12 @@ const readColors = () => {
 const NeuralField = () => {
   const canvasRef = useRef(null);
   const colors = useRef(null);
+  const redraw = useRef(null); // draws it once more where it keeps still (less motion asked for, or paused)
   const [theme] = useTheme();
 
   useEffect(() => {
     colors.current = readColors();
+    redraw.current?.();
   }, [theme]);
 
   useEffect(() => {
@@ -188,6 +190,7 @@ const NeuralField = () => {
     document.addEventListener("visibilitychange", onVisibility);
 
     resize();
+    redraw.current = () => !running && nodes.length > 0 && draw();
     // Keep the loop off the critical path: wait for load, then an idle moment.
     const idle = (cb) => (window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 300));
     const cancelIdle = (id) => (window.requestIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
@@ -202,6 +205,7 @@ const NeuralField = () => {
     else window.addEventListener("load", kickoff, { once: true });
 
     return () => {
+      redraw.current = null;
       stop();
       // Gone before that idle moment: without this, the loop would still start, with nothing left to stop it.
       cancelIdle(waiting);

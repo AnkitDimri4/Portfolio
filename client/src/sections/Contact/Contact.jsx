@@ -24,6 +24,7 @@ const CONTACT_CHIPS = [
 // `company` is the honeypot the API checks: people never see it, bots tend to fill it in.
 const EMPTY = { name: "", email: "", msg: "", company: "" };
 const SLOW_MS = 5000;
+const OFFLINE = "Couldn't reach the server, so your message hasn't gone. Try again in a minute, or write to me directly: my email is on this page.";
 
 const Contact = () => {
   const [form, setForm] = useState(EMPTY);
@@ -54,7 +55,8 @@ const Contact = () => {
       setStatus({ state: "sent", message: "Thanks — your message is on its way. I'll reply soon." });
     } catch (err) {
       human.done(err);
-      setStatus({ state: "error", message: err.message });
+      // No answer at all comes with the browser's own words ("Failed to fetch"), which say nothing to a visitor
+      setStatus({ state: "error", message: err.status || err.human ? err.message : OFFLINE });
     } finally {
       clearTimeout(slow);
     }

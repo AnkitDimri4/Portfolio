@@ -50,3 +50,14 @@ test("non-string values are coerced safely", () => {
 test("honeypot field marks the request as spam", () => {
   assert.deepEqual(validateContact({ name: "Bot", email: "bot@x.io", msg: "buy", company: "Spam Inc" }), { ok: true, spam: true });
 });
+
+test("a message keeps its lines and loses what the database can't keep", () => {
+  const { data } = validateContact({ name: "Jane", email: "jane@example.com", msg: "One\r\nTwo\tthree\u0000\u000b four\n" });
+  assert.equal(data.msg, "One\nTwo\tthree four");
+});
+
+test("an address with something round it is refused, so no reply or invitation goes nowhere", () => {
+  for (const email of ["jane@example.com,", "Jane<jane@example.com>", "a<jane@example.com", "jane@example.com;b", '"jane"@example.com', "jane@-example.com", "\ud800@example.com"])
+    assert.match(validateContact({ name: "Jane", email, msg: "Hi" }).message, /valid email/, email);
+  for (const email of ["jane.doe+work@example.co.in", "o'neil@example.com", "j_d-1@sub.example.museum"]) assert.equal(validateContact({ name: "Jane", email, msg: "Hi" }).ok, true, email);
+});

@@ -1,6 +1,10 @@
 // Pure helpers for the contact form (kept free of I/O so they are easy to test).
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// The browser's own check for <input type="email"> (the HTML standard's), for every address the site takes: a
+// comma after it or a name round it ("Jane <jane@example.com>") is refused with a word to the sender, rather
+// than kept as an address no reply or invitation can reach.
+const EMAIL_RE =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 // Limits match the `contacts` table: name VARCHAR(100), email VARCHAR(150), message TEXT.
 const LIMITS = { name: 100, email: 150, msg: 5000 };
@@ -24,7 +28,12 @@ const validateContact = (body = {}) => {
     .replace(/\s+/g, " ")
     .trim();
   const email = String(body.email ?? "").trim();
-  const msg = String(body.msg ?? "").trim();
+  // Its line breaks and tabs stay; any other control character goes: Postgres refuses a NUL, so a message
+  // pasted with one was emailed but never saved
+  const msg = String(body.msg ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[^\P{Cc}\t\n]+/gu, "")
+    .trim();
 
   if (!name || !email || !msg) return { ok: false, message: "Name, email, and message are required" };
   // The length first: on a long made-up address, the pattern takes time that grows with its square

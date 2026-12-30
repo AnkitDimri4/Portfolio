@@ -75,3 +75,24 @@ describe("the nav's account icon", () => {
     expect(account()).toHaveAccessibleName("Sign in");
   });
 });
+
+describe("the phone menu", () => {
+  it("closes when the window grows past it (a tablet turned on its side), so the page can scroll again", () => {
+    const real = window.matchMedia;
+    const wide = Object.assign(new EventTarget(), { matches: false });
+    window.matchMedia = (query) => (query === "(min-width: 961px)" ? wide : real(query));
+    try {
+      render(<Nav />);
+      fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+      expect(document.body.style.overflow).toBe("hidden");
+      act(() => {
+        wide.matches = true;
+        wide.dispatchEvent(new Event("change"));
+      });
+      expect(document.body.style.overflow).toBe("");
+      expect(screen.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
+    } finally {
+      window.matchMedia = real;
+    }
+  });
+});

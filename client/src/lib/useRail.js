@@ -70,6 +70,11 @@ const useRail = (railRef, thumbRef, total) => {
       if (!down) return;
       down = false;
       if (!moved) return;
+      // The click a drag ends with comes before this runs. A drag let go outside the rail has none, and the
+      // next click (a key's, say) would be swallowed in its place
+      setTimeout(() => {
+        if (!down) moved = false;
+      });
       let vel = -v * 16; // px per frame
       const step = () => {
         vel *= 0.93;
