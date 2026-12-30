@@ -29,7 +29,7 @@ const SAID = {
 
 // How a tool is written there, where that isn't its key's own name
 const WRITTEN = {
-  "CSS / SCSS": /design system/,
+  "CSS / SCSS": /design system|\bCSS\b/,
   "Responsive UI": /responsive/i,
   "Expo & Expo Router": /\bExpo\b/,
   "iOS apps": /\biOS\b/,
@@ -44,6 +44,7 @@ const WRITTEN = {
   "PostgreSQL · Neon": /PostgreSQL/,
   "Redis · Upstash": /Redis/,
   "TensorFlow · Keras": /TensorFlow/,
+  "Matplotlib · Seaborn": /Matplotlib/,
   "Google Cloud (GCP)": /\bGCP\b/,
   "Cloud Storage (GCS)": /Cloud Storage/,
   "Kubernetes (K8s)": /Kubernetes/,
@@ -77,8 +78,9 @@ test("the places' tools are keys, each once, and nothing named there was left ou
     const tech = PROJECTS.find((p) => p.repo === place.project && p.repo)?.tech ?? [];
     for (const tool of tech.filter((t) => TOOLS.includes(t))) expect(place.tools, place.name).toContain(tool);
   }
-  expect(usedAt("ClickHouse")).toEqual(["filesure"]);
-  expect(usedAt("Bootstrap")).toEqual([]);
+  expect(usedAt("NetBird")).toEqual(["filesure"]);
+  expect(usedAt("Postman")).toEqual(["filesure", "tutedude"]);
+  expect(usedAt("Firebase")).toEqual([]);
 });
 
 test("a place leads somewhere: its row on the timeline, or its card in Work", () => {

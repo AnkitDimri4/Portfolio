@@ -19,7 +19,8 @@
 //   role, the site's Journey shows `summary` and `highlights` (LinkedIn's sections, each a heading
 //   and its points); the resume keeps `points`. `github.contributions` counts my work account's
 //   contributions in private repositories, which the site adds to the live GitHub count; `skills`
-//   shows under the job on the site; `links` sit on the company's line (`short` is the resume's label;
+//   shows under the job on the site, and the page's Ask agent and its keyboard of tools (the Stack
+//   section: a test there fails on a tool a job doesn't name) go by it; `links` sit on the company's line (`short` is the resume's label;
 //   a link's `icon` names its icon, or "none", where its label's isn't the one: parts.js LABEL_ICONS).
 // PROJECTS: a one-line `summary` each, and `points` for the main projects, most important first
 //   (the detailed private resume keeps only the first). Keep each to one line: one that wraps can

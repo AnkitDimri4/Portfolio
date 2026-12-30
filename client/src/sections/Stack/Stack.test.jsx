@@ -124,11 +124,11 @@ describe("the keyboard", () => {
     expect(key("Redis · Upstash")).toHaveAttribute("aria-pressed", "true");
     expect([...says().querySelectorAll("p")].map((p) => p.textContent.trim())).toEqual(["Redis · Upstash Databases", "RN-Wallet's caching and rate limiting."]);
     expect(lit(container)).toEqual([]);
-    expect(litPlaces(container)).toEqual(["RN-Wallet"]);
+    expect(litPlaces(container)).toEqual(["Tutedude", "RN-Wallet"]);
     fireEvent.click(key("React"));
     expect(litPlaces(container)).toEqual(PLACES.filter((p) => usedAt("React").includes(p.id)).map((p) => p.name));
     // One nothing here tells of says so, plainly, with a way to ask
-    fireEvent.click(key("Bootstrap"));
+    fireEvent.click(key("Firebase"));
     expect(litPlaces(container)).toEqual([]);
     expect(says()).toHaveTextContent("nothing on this page shows it yet");
     expect(within(says()).getByRole("link", { name: "Ask me about it" })).toHaveAttribute("href", "#contact");

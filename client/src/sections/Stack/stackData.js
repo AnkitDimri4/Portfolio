@@ -56,10 +56,11 @@ export const PLACES = [
   {
     id: "filesure", name: "FileSure", at: "#work", what: "Its iOS and Android apps, website, API, and the cloud they run on.",
     tools: [
-      "Next.js", "Responsive UI", "React Native", "Expo & Expo Router", "iOS apps", "Android apps", "App Store releases",
-      "Google Play releases", "OTA updates (EAS)", "Node.js", "Express", "REST APIs", "MongoDB", "ClickHouse", "GitHub", "Linear",
-      "Slack", "Google Cloud (GCP)", "AWS", "Cloud Storage (GCS)", "Cloudflare", "Docker", "Kubernetes (K8s)", "Jenkins CI/CD",
-      "NetBird", "Sentry", "Mixpanel",
+      "React", "Next.js", "Responsive UI", "Figma", "React Native", "Expo & Expo Router", "iOS apps", "Android apps",
+      "App Store releases", "Google Play releases", "OTA updates (EAS)", "Xcode", "Android Studio", "Node.js", "Express",
+      "REST APIs", "Clerk Auth", "Web scraping", "MongoDB", "ClickHouse", "Python", "Git", "GitHub", "Postman", "Cursor",
+      "Claude Code", "Linear", "Slack", "Google Cloud (GCP)", "AWS", "Cloud Storage (GCS)", "Cloudflare", "Docker",
+      "Kubernetes (K8s)", "Jenkins CI/CD", "NetBird", "Sentry", "Mixpanel",
     ],
   },
   {
@@ -67,8 +68,15 @@ export const PLACES = [
     tools: ["Web scraping", "Python", "Linear", "AWS"],
   },
   {
-    id: "tutedude", name: "Tutedude", at: "#journey", tab: "jtab-tutedude", what: "What I taught 25,000+ learners, with DSA and ML.",
-    tools: ["React", "React Native", "Node.js", "Express", "MongoDB", "Python", "C++"],
+    id: "tutedude", name: "Tutedude", at: "#journey", tab: "jtab-tutedude", what: "What I worked with there, mentoring 25,000+ learners.",
+    tools: [
+      "React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "Material UI", "Bootstrap", "HTML5", "CSS / SCSS",
+      "Responsive UI", "SEO", "Figma", "React Native", "Node.js", "Express", "FastAPI", "Django", "Flask", "REST APIs",
+      "Clerk Auth", "Web scraping", "MongoDB", "PostgreSQL · Neon", "ClickHouse", "MySQL", "Redis · Upstash", "Python",
+      "scikit-learn", "TensorFlow · Keras", "NumPy", "Pandas", "Matplotlib · Seaborn", "Jupyter", "LangGraph", "C++", "Git",
+      "GitHub", "Postman", "VS Code", "Cursor", "Claude Code", "PyCharm", "Linear", "Slack", "Vitest", "Puppeteer", "Render",
+      "Vercel",
+    ],
   },
   {
     id: "portfolio", name: "This site", at: "#work", project: "Portfolio", what: "The page you're on, its API and its resume builder.",
