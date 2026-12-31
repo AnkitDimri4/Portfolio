@@ -10,6 +10,7 @@ import usePhone from "../../lib/usePhone";
 import useRail from "../../lib/useRail";
 import RailFoot from "../../components/RailFoot/RailFoot";
 import { useApi } from "../../lib/api";
+import { monthYear } from "../../lib/figures";
 import { webUrl } from "../../lib/webUrl";
 import { PINNED_REPOS, PROFILE, PROJECTS, REPO_CARDS } from "../../data/profile";
 import Ambient from "../../components/Ambient/Ambient";
@@ -17,8 +18,6 @@ import PartFailed from "../../components/PartFailed/PartFailed";
 import { orReload } from "../../lib/reload";
 import "./Work.css";
 
-// In India's time wherever it runs, so the pre-rendered page and the browser show the same month
-const monthYear = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 const prettyRepo = (name) => name.replace(/[-_]+/g, " ");
 // The same address, give or take a slash at the end
 const sameUrl = (a, b) => Boolean(a && b) && a.replace(/\/+$/, "") === b.replace(/\/+$/, "");

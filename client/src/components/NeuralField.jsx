@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { afterAwake } from "../lib/awake";
 import { useTheme } from "../lib/theme";
 
 const readColors = () => {
@@ -12,6 +13,9 @@ const readColors = () => {
 /**
  * Hero background: a drifting node network (a nod to neural nets / systems)
  * that leans toward the cursor. Plain 2D canvas, paused when off-screen.
+ * A touch screen has no cursor for it to lean toward, so there it's drawn once and drifts as one picture
+ * (Hero.css's field-drift), which the graphics chip does alone. Drawn again for each frame, it kept a phone's
+ * processor busy for as long as the first screen showed: battery, and a heavier start and scroll.
  */
 const NeuralField = () => {
   const canvasRef = useRef(null);
@@ -29,6 +33,7 @@ const NeuralField = () => {
     const ctx = canvas.getContext("2d");
     const host = canvas.parentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touch = window.matchMedia("(pointer: coarse)").matches;
     colors.current = colors.current || readColors();
 
     let w = 0, h = 0, nodes = [], raf = 0, running = false, visible = true, ready = false;
@@ -37,9 +42,6 @@ const NeuralField = () => {
     const RADIUS = 190;
     const IDLE_MS = 1100; // cursor effects fade out this long after the pointer stops
     const BUCKETS = 5;
-    // Touch devices have no hover interaction, so 30fps is plenty and saves battery.
-    const frameGap = window.matchMedia("(pointer: coarse)").matches ? 1000 / 30 : 0;
-    let lastFrame = 0;
     let idleTimer = 0;
 
     const seed = () => {
@@ -53,8 +55,7 @@ const NeuralField = () => {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      const nw = rect.width, nh = rect.height;
+      const nw = canvas.clientWidth, nh = canvas.clientHeight; // its place on the page, whatever it has drifted by
       if (!nw || !nh) return;
       const reseed = !nodes.length || Math.abs(nw * nh - w * h) / (w * h || 1) > 0.25;
       w = nw;
@@ -63,7 +64,7 @@ const NeuralField = () => {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (reseed) seed();
-      if (!running) draw();
+      if (touch || !running) draw();
     };
 
     const draw = () => {
@@ -140,20 +141,19 @@ const NeuralField = () => {
       }
     };
 
-    const loop = (now) => {
-      if (now - lastFrame >= frameGap) {
-        lastFrame = now;
-        draw();
-      }
+    const loop = () => {
+      draw();
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
       if (!ready || running || reduced || !visible || document.hidden) return;
       running = true;
-      raf = requestAnimationFrame(loop);
+      if (touch) canvas.classList.add("is-drifting");
+      else raf = requestAnimationFrame(loop);
     };
     const stop = () => {
       running = false;
+      canvas.classList.remove("is-drifting");
       cancelAnimationFrame(raf);
     };
 
@@ -190,31 +190,23 @@ const NeuralField = () => {
     document.addEventListener("visibilitychange", onVisibility);
 
     resize();
-    redraw.current = () => !running && nodes.length > 0 && draw();
-    // Keep the loop off the critical path: wait for load, then an idle moment.
-    const idle = (cb) => (window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 300));
-    const cancelIdle = (id) => (window.requestIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
-    let waiting = 0;
-    const kickoff = () => {
-      waiting = idle(() => {
-        ready = true;
-        start();
-      });
-    };
-    if (document.readyState === "complete") kickoff();
-    else window.addEventListener("load", kickoff, { once: true });
+    redraw.current = () => (touch || !running) && nodes.length > 0 && draw();
+    // Its first picture, drawn above, keeps still until every part of the page is awake (lib/awake.js).
+    const cancelStart = afterAwake(() => {
+      ready = true;
+      start();
+    });
 
     return () => {
       redraw.current = null;
       stop();
-      // Gone before that idle moment: without this, the loop would still start, with nothing left to stop it.
-      cancelIdle(waiting);
+      // Gone before that quiet moment: without this, the loop would still start, with nothing left to stop it.
+      cancelStart();
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("load", kickoff);
       clearTimeout(idleTimer);
     };
   }, []);

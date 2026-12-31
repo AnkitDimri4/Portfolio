@@ -11,6 +11,7 @@ import Certificates from "./sections/Certificates/Certificates";
 import Ask from "./sections/Ask/Ask";
 import Contact from "./sections/Contact/Contact";
 import SchedulerHost from "./components/Scheduler/SchedulerHost";
+import { PageAwake } from "./lib/awake";
 import "./styles/unfold.css";
 
 function App() {
@@ -22,10 +23,10 @@ function App() {
       <Nav />
       <main id="main">
         <Hero />
-        {/* React takes over the pre-rendered nav and hero at once, as the page loads. What's below the
-            first screen, it takes over afterwards in short slices between frames, rather than in the same
-            long task: each part is inside a boundary of its own (nothing suspends: they only split the
-            work), so a click on one finishes that part alone, at once.
+        {/* React takes over the pre-rendered nav and hero first, as the page loads, then what's below the
+            first screen, all in short slices between frames rather than in one long task (main.jsx). Each
+            part below is inside a boundary of its own (nothing suspends: they only split the work), so the
+            first screen never waits for them, and a click on one finishes that part alone, at once.
             It starts those slices again from the first whenever the nav or the hero gives it something new
             to draw. So nothing up there may do that over and over: what moves by itself writes to the page
             instead (CodeCard.jsx, Hero.jsx's RoleRotator, ScrambleText.jsx), and Hero.test.jsx keeps it so. */}
@@ -56,6 +57,7 @@ function App() {
       </main>
       <Suspense>
         <Footer />
+        <PageAwake />
       </Suspense>
       {/* With the hero: its Schedule a call button opens the scheduler through this, from the start */}
       <SchedulerHost />

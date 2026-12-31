@@ -3,7 +3,7 @@
 // India has no daylight saving, so it's 5 h 30 min ahead of UTC all year; the visitor's own offset is asked
 // of their browser at the moment in question, so their clocks changing is followed.
 
-const INDIA = 330; // minutes ahead of UTC
+export const INDIA = 330; // minutes ahead of UTC
 const DAY = 24 * 60;
 
 // When I usually take calls, in India: weekdays, in minutes after midnight, with an hour for lunch. The same

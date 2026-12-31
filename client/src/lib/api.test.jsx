@@ -2,15 +2,24 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setSnapshot, snapshotScript, useApi } from "./api";
+import { PageAwake, sleepAgain } from "./awake";
 
 const Show = ({ path }) => {
   const { data, error } = useApi(path);
   return <p>{error ? "error" : data ? data.n : "loading"}</p>;
 };
+/** The whole page taken over, as App.jsx ends it. */
+const Page = ({ path }) => (
+  <>
+    <Show path={path} />
+    <PageAwake />
+  </>
+);
 const answer = (body, status = 200) => vi.stubGlobal("fetch", vi.fn(async () => ({ ok: status < 400, status, json: async () => body })));
 
 afterEach(() => {
   setSnapshot({});
+  sleepAgain();
   vi.unstubAllGlobals();
 });
 
@@ -19,7 +28,7 @@ describe("useApi with the page's snapshot", () => {
   it("starts from the snapshot, then shows the live answer", async () => {
     setSnapshot({ "/a": { n: "from the build" } });
     answer({ n: "live" });
-    render(<Show path="/a" />);
+    render(<Page path="/a" />);
     expect(screen.getByText("from the build")).toBeInTheDocument();
     expect(await screen.findByText("live")).toBeInTheDocument();
   });
@@ -27,7 +36,7 @@ describe("useApi with the page's snapshot", () => {
   it("keeps the snapshot when the API can't answer: older numbers rather than none", async () => {
     setSnapshot({ "/b": { n: "from the build" } });
     answer({ message: "Not found" }, 404);
-    render(<Show path="/b" />);
+    render(<Page path="/b" />);
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     await act(async () => {});
     expect(screen.getByText("from the build")).toBeInTheDocument();
@@ -43,14 +52,18 @@ describe("useApi with the page's snapshot", () => {
   // Lighthouse counts in the largest paint whatever finished loading before the paint it saw. On GitHub's
   // machine that paint often comes a second or two late, so the API's answers, from another address, were
   // counted in it (#232)
-  it("with the snapshot showing, asks the API only after the page's first frame and a quiet moment", async () => {
+  it("with the snapshot showing, asks the API only once the page is awake, and after its first frame and a quiet moment", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const frames = [];
     vi.stubGlobal("requestAnimationFrame", vi.fn((cb) => frames.push(cb)));
     try {
       setSnapshot({ "/d": { n: "from the build" } });
       answer({ n: "live" });
-      render(<Show path="/d" />);
+      const { rerender } = render(<Show path="/d" />);
+      act(() => vi.runAllTimers());
+      expect(requestAnimationFrame).not.toHaveBeenCalled(); // parts of the page are still asleep
+
+      rerender(<><Show path="/d" /><PageAwake /></>);
       act(() => vi.runAllTimers());
       expect(fetch).not.toHaveBeenCalled(); // no frame drawn yet
 

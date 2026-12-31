@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { MONTHS as MON, num } from "../../lib/figures";
 import { useInView } from "../../lib/reveal";
 import SNAPSHOT from "../../data/portfolioActivity.json";
 import WORK from "../../data/workActivity.json";
@@ -20,11 +21,8 @@ import "./SiteActivity.css";
 
 const DAY = 864e5;
 const EMPTY = { commits: 0, pullRequests: 0, deployments: 0 };
-// Spelled out rather than toLocaleDateString, so the pre-rendered HTML and the browser agree.
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const month = (iso) => MON[Number(iso.slice(5, 7)) - 1];
 const dayLabel = (iso) => `${Number(iso.slice(8, 10))} ${month(iso)}`;
-const num = (n) => n.toLocaleString("en-US");
 const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
 
 /** A total per active day (a day with a commit), said as the profile card says it: whole from 10, one decimal below. */
@@ -143,7 +141,8 @@ const SiteActivity = ({ title }) => {
     fetch(LIVE_URL, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((latest) => {
-        if (isActivity(latest) && latest.to >= SNAPSHOT.to) setActivity(latest);
+        // In slices: its calendar's few hundred squares, redrawn while the card is being scrolled to
+        if (isActivity(latest) && latest.to >= SNAPSHOT.to) startTransition(() => setActivity(latest));
       })
       .catch(() => {}); // offline or blocked: the copy from the build stays
     return () => controller.abort();

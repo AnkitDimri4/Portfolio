@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiCheckCircle, FiGitBranch, FiGitCommit } from "react-icons/fi";
 import { SiNodedotjs, SiPython, SiReact, SiTypescript } from "../brandIcons";
 import { useApi } from "../../lib/api";
+import { num } from "../../lib/figures";
 import { useInView } from "../../lib/reveal";
 import { allContributions } from "../../data/profile";
 import "./CodeCard.css";
@@ -213,7 +214,7 @@ const CodeCard = () => {
       {contributions != null && (
         <div className="code-chip code-chip--commits" aria-hidden="true">
           <FiGitCommit />
-          <b>{contributions.toLocaleString("en-US")}</b> contributions
+          <b>{num(contributions)}</b> contributions
           <span className="code-chip-live" />
         </div>
       )}

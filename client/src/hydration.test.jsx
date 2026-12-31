@@ -37,9 +37,9 @@ afterEach(() => {
 });
 
 // React marks each <Suspense> boundary's part of the pre-rendered HTML with <!--$--> and <!--/$-->. The
-// hero (and the nav) are outside any: React takes them over at once, as the page loads; the parts below
-// the first screen are inside one, taken over after it in short slices, so no long task holds the page.
-test("the hero is taken over at once, and every part below it later, in pieces", () => {
+// hero (and the nav) are outside any: React takes them over first, as the page loads; each part below the
+// first screen is inside one, taken over after it. (In slices, either way: lib/awake.test.jsx.)
+test("the hero is taken over first, and every part below it later, each on its own", () => {
   const html = renderToString(app);
   const inBoundary = (at) => html.lastIndexOf("<!--$-->", at) > html.lastIndexOf("<!--/$-->", at);
   for (const part of ['id="home"', 'id="hero-name"', 'class="nav']) expect(inBoundary(html.indexOf(part)), part).toBe(false);

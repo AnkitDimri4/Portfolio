@@ -6,6 +6,7 @@ import CountUp from "../../components/CountUp";
 import LiveSignal, { timeAgo } from "../../components/LiveSignal";
 import { Reveal } from "../../lib/reveal";
 import { useApi } from "../../lib/api";
+import { num } from "../../lib/figures";
 import { EXPERIENCE_YEARS, PROFILE, WORK_CONTRIBUTIONS, allContributions } from "../../data/profile";
 import portrait from "../../assets/img/portrait.webp";
 import Ambient from "../../components/Ambient/Ambient";
@@ -25,7 +26,6 @@ const Stat = ({ value, loading, label, icon: Icon, children, ...fmt }) => (
 );
 
 const LEVELS = ["easy", "medium", "hard"];
-const num = (n) => n.toLocaleString("en-US");
 
 /** A proportional bar plus a legend: what a stat is made of (each part's colour comes from its class). */
 const Split = ({ label, parts }) => (

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import ACTIVITY from "../../data/workActivity.json";
+import { MONTHS as MON, num } from "../../lib/figures";
 import { useInView } from "../../lib/reveal";
 import "./ContributionGraph.css";
 
@@ -15,10 +16,8 @@ const level = (n) => (n === 0 ? 0 : 1 + CUTS.filter((c) => n > c).length);
 const P = 11.5; // cell pitch
 const C = 9; // cell size
 const TOP = 14; // room for the month labels
-// Spelled out rather than toLocaleDateString, so the pre-rendered HTML and the browser agree.
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const month = (iso) => MON[Number(iso.slice(5, 7)) - 1];
-const count = (n) => `${n.toLocaleString("en-US")} contribution${n === 1 ? "" : "s"}`;
+const count = (n) => `${num(n)} contribution${n === 1 ? "" : "s"}`;
 const day = (iso) => `${Number(iso.slice(8, 10))} ${month(iso)}`; // "25 Apr"
 
 const CELLS = DAYS.map((iso) => {
@@ -61,7 +60,7 @@ const ContributionGraph = ({ title, marks = [] }) => {
         className="cgraph-svg"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label={`${TOTAL.toLocaleString("en-US")} contributions on ${ACTIVE_DAYS} days between ${day(FROM)} and ${day(TO)} ${TO.slice(0, 4)}`}
+        aria-label={`${num(TOTAL)} contributions on ${ACTIVE_DAYS} days between ${day(FROM)} and ${day(TO)} ${TO.slice(0, 4)}`}
       >
         {MONTHS.map((m) => (
           <text key={m.col} x={m.col * P} y="9">
@@ -82,7 +81,7 @@ const ContributionGraph = ({ title, marks = [] }) => {
       </svg>
       <p className="cgraph-foot label">
         <span>
-          <b>{TOTAL.toLocaleString("en-US")}</b> contributions · <b>{ACTIVE_DAYS}</b> active days
+          <b>{num(TOTAL)}</b> contributions · <b>{ACTIVE_DAYS}</b> active days
         </span>
         <span className="cgraph-scale" aria-hidden="true">
           Less {[0, 1, 2, 3, 4].map((l) => <i key={l} className={`cg-l${l}`} />)} More
@@ -92,7 +91,7 @@ const ContributionGraph = ({ title, marks = [] }) => {
       <ol className="cgraph-months" aria-label="Contributions month by month">
         {BY_MONTH.map((m) => (
           <li key={m.key} className={m.n === MOST ? "is-most" : undefined}>
-            <span className="cgraph-n">{m.n.toLocaleString("en-US")}</span>
+            <span className="cgraph-n">{num(m.n)}</span>
             <span className="cgraph-bar" style={{ "--h": (m.n / MOST).toFixed(3) }} aria-hidden="true" />
             <span className="label">{m.label}</span>
           </li>

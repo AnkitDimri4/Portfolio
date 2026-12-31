@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { num } from "../lib/figures";
 import { useInView } from "../lib/reveal";
 import { useIsomorphicLayoutEffect } from "../lib/useIsomorphicLayoutEffect";
-
-const fmt = (n, decimals) =>
-  n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
 /**
  * Animates a number from 0 to `value` the first time it scrolls into view.
@@ -42,12 +40,12 @@ const CountUp = ({ value, decimals = 0, prefix = "", suffix = "", duration = 140
     <span ref={ref} className="countup">
       <span aria-hidden="true">
         {prefix}
-        {fmt(animate ? shown : value ?? 0, decimals)}
+        {num(animate ? shown : value ?? 0, decimals)}
         {suffix}
       </span>
       <span className="sr-only">
         {prefix}
-        {value != null ? fmt(value, decimals) : ""}
+        {value != null ? num(value, decimals) : ""}
         {suffix}
       </span>
     </span>

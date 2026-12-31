@@ -67,13 +67,14 @@ describe("the About section's live stats", () => {
     container.remove();
   });
 
-  it("then show the live numbers when the API answers", async () => {
+  it("then show the live numbers, asked for once the whole page is awake", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url) => ({ ok: true, status: 200, json: async () => (String(url).includes("leetcode") ? { ...LEETCODE, totalSolved: 693 } : GITHUB) }))
     );
     const About = await fresh(SNAPSHOT);
-    render(<About />);
+    const { PageAwake } = await import("../../lib/awake");
+    render(<><About /><PageAwake /></>);
     await waitFor(() => expect(document.querySelector(".stats")).toHaveTextContent("693"));
   });
 

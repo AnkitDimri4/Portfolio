@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { afterLoad } from "./idle";
+import { startTransition, useEffect, useState } from "react";
+import { afterAwake } from "./awake";
 import { API_BASE as BASE, STUCK_MS, serverOk, serverTrouble } from "./serverStatus";
 
 const cache = new Map();
@@ -120,15 +120,18 @@ export const useApi = (path) => {
     const ask = () =>
       fetchJSON(path)
         .then(
-          (data) => live && setState({ data, error: null, slow: false }),
+          // In slices: one answer redraws the repository feed, About's numbers and the project cards together,
+          // which in one go held a slow phone for a tenth of a second, often under a finger already scrolling
+          (data) => live && startTransition(() => setState({ data, error: null, slow: false })),
           // With the snapshot, it stays: older numbers rather than none
           (error) => live && setState((s) => (s.data ? s : { data: null, error, slow: false }))
         )
         .finally(() => clearTimeout(timer));
-    // With the snapshot showing, the live answer can wait until the page has painted and settled: on a
-    // slow phone it then never competes with the first screen (Lighthouse counted it in the largest paint)
+    // With the snapshot showing, the live answer can wait until the page has painted and every part of it is
+    // awake: on a slow phone it then never competes with the first screen (Lighthouse counted it in the
+    // largest paint), nor makes React start again on the parts below it
     let cancel = () => {};
-    if (snapshot[path]) cancel = afterLoad(ask);
+    if (snapshot[path]) cancel = afterAwake(ask);
     else ask();
     return () => {
       live = false;
