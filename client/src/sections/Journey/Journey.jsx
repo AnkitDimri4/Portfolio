@@ -237,7 +237,7 @@ const Timeline = () => {
 };
 
 const Journey = () => (
-  <section className="section journey" id="journey" aria-labelledby="journey-title">
+  <section className="section journey" id="journey" data-far aria-labelledby="journey-title">
     <Ambient side="left" tone="warm" />
     <div className="wrap">
       <div className="journey-head">

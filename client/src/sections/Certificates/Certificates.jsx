@@ -80,7 +80,7 @@ const Certificates = () => {
   };
 
   return (
-    <section className="section certs" id="certificates" aria-labelledby="certs-title">
+    <section className="section certs" id="certificates" data-far aria-labelledby="certs-title">
       <Ambient side="left" tone="warm" />
       <div className="wrap">
         <div className="certs-head">

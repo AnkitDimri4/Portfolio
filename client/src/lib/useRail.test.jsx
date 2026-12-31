@@ -18,6 +18,20 @@ function Rail({ onOpen }) {
   );
 }
 
+it("measures its rail when the browser has laid it out, never while the page is waking", () => {
+  let report;
+  vi.stubGlobal("ResizeObserver", class { constructor(callback) { report = callback; } observe() {} disconnect() {} });
+  vi.stubGlobal("requestAnimationFrame", (callback) => (callback(0), 1));
+  const width = vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(1000);
+  vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(250);
+  const { container } = render(<Rail />);
+  expect(width).not.toHaveBeenCalled();
+  report();
+  expect(container.lastChild).toHaveStyle({ width: "25%" });
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
 const press = (type, target, x) => fireEvent(target, Object.assign(new MouseEvent(type, { bubbles: true, clientX: x, button: 0 }), { pointerType: "mouse" }));
 const drag = (card) => {
   press("pointerdown", card, 100);

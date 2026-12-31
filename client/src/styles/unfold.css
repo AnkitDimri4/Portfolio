@@ -177,3 +177,45 @@
     }
   }
 }
+
+/* The parts far below the first screen, left out of a fresh visit's start (index.html). All of them are laid out,
+   one at a time, once the visitor moves on (lib/awake.js), and any of them by the browser itself as it comes
+   near. Until then each counts as about as tall as it is, for the scroll bar: nothing else goes by these. */
+@media screen {
+  .is-partial [data-far] {
+    content-visibility: auto;
+    contain-intrinsic-height: auto 1200px;
+  }
+  .is-partial #work { contain-intrinsic-height: auto 4400px; }
+}
+
+/* What only decorates the page, and moves without end, holds still in a part that's off the screen (`data-away`,
+   lib/awake.js). Chrome moves what's far away on the page's own thread, and goes over the whole page for it: 60 times
+   a second for something nobody sees. The first ones hold still, too, until every part of the page is awake: each of
+   their frames is time taken from its start. Without JavaScript nothing wakes, so nothing waits.
+   endless.test.js finds what's missing here. */
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .hero-blobs span,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .hero-beam::before,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .radar::before,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .radar::after,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .lane--tech::before,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .lane--tech::after,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .live-bars i,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .map-pin::before,
+:is(:root:not(.is-awake, .no-scripts), [data-away]) .map-pin::after,
+[data-away] .neural-field.is-drifting,
+[data-away] .rotator-item::after,
+[data-away] .scroll-cue svg,
+[data-away] .code-sway,
+[data-away] .code-chip--stack,
+[data-away] .code-chip--commits,
+[data-away] .code-text::after,
+[data-away] .fchip,
+[data-away] .skeleton,
+[data-away] .vp-wait {
+  animation-play-state: paused;
+}
+/* Each glow by itself: a part can be many screens long. Its other motion follows the scroll, and goes on */
+.ambient span[data-away] {
+  animation-play-state: paused, running;
+}

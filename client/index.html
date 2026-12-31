@@ -89,6 +89,23 @@
     })();
   </script>
 
+  <!-- On a fresh visit from the top, the parts far below the first screen stay out of the page's start: they're
+       laid out once the visitor moves on (src/lib/awake.js), or as they come near ([data-far] in
+       src/styles/unfold.css). Someone coming back, or straight to a part, needs the whole page at once, to
+       land in the right place. So does someone who then goes to a part, to the end, or prints -->
+  <script>
+    (function () {
+      var visit = performance.getEntriesByType("navigation")[0];
+      if (!visit || visit.type !== "navigate" || (visit.name + location.hash).indexOf("#") > -1) return;
+      var root = document.documentElement;
+      var whole = function () { root.classList.remove("is-partial"); };
+      root.classList.add("is-partial");
+      addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a[href*='#']")) whole(); }, true);
+      addEventListener("keydown", function (e) { if (e.key === "End" || (e.metaKey && e.key === "ArrowDown")) whole(); }, true);
+      addEventListener("beforeprint", whole);
+    })();
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

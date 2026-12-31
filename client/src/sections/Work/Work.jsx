@@ -461,7 +461,7 @@ const Work = () => {
   const repoAt = useRail(phone ? repoRow : none, repoThumb, repoCount);
 
   return (
-    <section className="section work" id="work" aria-labelledby="work-title">
+    <section className="section work" id="work" data-far aria-labelledby="work-title">
       <Ambient side="right" tone="warm" />
       <div className="wrap">
         <SectionHead

@@ -22,7 +22,7 @@ const Stack = () => {
   }, [near]);
 
   return (
-    <section className="section stack" id="stack" aria-labelledby="stack-title">
+    <section className="section stack" id="stack" data-far aria-labelledby="stack-title">
       <Ambient side="right" tone="cool" />
       <div className="wrap">
         <SectionHead

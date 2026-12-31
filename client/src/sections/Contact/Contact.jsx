@@ -75,7 +75,7 @@ const Contact = () => {
   const sending = status.state === "sending";
 
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
+    <section className="section contact" id="contact" data-far aria-labelledby="contact-title">
       <div className="wrap">
         <Reveal as="p" className="label sec-index">
           (06) — Contact

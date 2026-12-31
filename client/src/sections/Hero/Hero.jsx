@@ -24,6 +24,7 @@ const RoleRotator = ({ items }) => {
     const all = box.current.children;
     let i = 0;
     const id = setInterval(() => {
+      if (box.current.closest("[data-away]")) return; // nobody sees it (lib/awake.js)
       all[i].classList.remove("is-on");
       i = (i + 1) % all.length;
       all[i].classList.add("is-on"); // it rises in as it's shown (Hero.css)

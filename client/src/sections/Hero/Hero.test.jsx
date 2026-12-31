@@ -100,6 +100,22 @@ describe("the hero's first screen", () => {
     }
   });
 
+  it("changes no word while the first screen is out of sight", () => {
+    vi.useFakeTimers();
+    try {
+      render(<Hero />);
+      const shown = () => document.querySelector(".rotator-item.is-on").textContent;
+      document.getElementById("home").setAttribute("data-away", "");
+      act(() => vi.advanceTimersByTime(2400 * 5));
+      expect(shown()).toBe(PROFILE.roles[0]);
+      document.getElementById("home").removeAttribute("data-away");
+      act(() => vi.advanceTimersByTime(2400));
+      expect(shown()).toBe(PROFILE.roles[1]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("registers no custom property to animate, as the beam's old angle was", () => {
     for (const file of FILES) expect(read(file), file).not.toMatch(/@property/);
   });

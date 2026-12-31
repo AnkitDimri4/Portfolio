@@ -47,7 +47,7 @@ const Ask = () => {
   };
 
   return (
-    <section className="ask" id="ask" aria-labelledby={`${id}-title`}>
+    <section className="ask" id="ask" data-far aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <Reveal className="ask-card">
           <div className="ask-intro">

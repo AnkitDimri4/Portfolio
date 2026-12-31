@@ -13,7 +13,7 @@ const Footer = () => {
   const [theme] = useTheme();
   const [mapOpen, setMapOpen] = useState(false);
   return (
-  <footer className="footer">
+  <footer className="footer" data-far>
     <div className="wrap">
       <div className="footer-top">
         <div className="footer-col">

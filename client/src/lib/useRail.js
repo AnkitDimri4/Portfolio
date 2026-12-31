@@ -36,9 +36,10 @@ const useRail = (railRef, thumbRef, total) => {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // Its first call comes by itself, once the rail is laid out. Measured here instead, every rail had the page
+    // laid out in one go as it woke, the parts far below the screen too (lib/awake.js)
     const ro = new ResizeObserver(onScroll);
     ro.observe(rail);
-    update();
 
     // ---- drag with momentum (mouse only) ----
     let down = false, moved = false, startX = 0, startLeft = 0, lastX = 0, lastT = 0, v = 0, glide = 0;
