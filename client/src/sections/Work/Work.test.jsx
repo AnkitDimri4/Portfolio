@@ -68,20 +68,24 @@ describe("the Work section", () => {
     expect(within(crm).getByRole("link", { name: /Source/ })).toHaveAttribute("href", "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm");
   });
 
-  it("links no live demo for a project whose demo is down, though GitHub still gives its address", async () => {
-    const repo = (name) => ({ name, description: `${name}.`, url: `https://github.com/AnkitDimri4/${name}`, homepage: `https://${name.toLowerCase()}.example/`, language: "Python", stars: 1, forks: 0, pushedAt: "2026-11-01T00:00:00Z", commits: 3 });
+  it("links a project's own live demo: none while it's down, and never this site as if it were one", async () => {
+    // RN-Wallet and Todo name this site as theirs on GitHub, which made a Live button that led back here
+    const here = "https://portfolio-nine-orcin-33.vercel.app";
+    const homepages = { "Portfolio": `${here}/`, "RN-WALLET": `${here}/`, "TODO-RN": here, "quickcart-mern": "https://quickcart-mern.vercel.app/", "ai-first-hcp-interaction-crm": "https://crm.example/" };
+    const repo = (name) => ({ name, description: `${name}.`, url: `https://github.com/AnkitDimri4/${name}`, homepage: homepages[name], language: "Python", stars: 1, forks: 0, pushedAt: "2026-11-01T00:00:00Z", commits: 3 });
     vi.resetModules();
     const api = await import("../../lib/api");
-    api.setSnapshot({ "/api/v1/portfolio/github": { status: "success", repos: ["ai-first-hcp-interaction-crm", "quickcart-mern", "RN-WALLET"].map(repo) } });
+    api.setSnapshot({ "/api/v1/portfolio/github": { status: "success", repos: Object.keys(homepages).map(repo) } });
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {}))); // no live answer: the snapshot stays
     try {
       const { default: FreshWork } = await import("./Work");
       render(<FreshWork />);
-      for (const title of ["AI-first HCP CRM", "QuickCart"]) {
+      for (const title of ["AI-first HCP CRM", "RN-Wallet", "Todo — Expo × Convex"]) {
         expect(within(rowOf(title)).getByText(/3 commits/)).toBeInTheDocument(); // GitHub's data is in
         expect(within(rowOf(title)).queryByRole("link", { name: /Live/ })).not.toBeInTheDocument();
       }
-      expect(within(rowOf("RN-Wallet")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://rn-wallet.example/");
+      expect(within(rowOf("QuickCart")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://quickcart-mern.vercel.app/");
+      expect(within(rowOf("This Portfolio")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", `${here}/`);
     } finally {
       vi.unstubAllGlobals();
     }

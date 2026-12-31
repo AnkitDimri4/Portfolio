@@ -183,15 +183,17 @@ export const PROJECTS = [
     github: "https://github.com/AnkitDimri4/TODO-RN",
   },
   {
+    // Its Live button is the address GitHub has for it. The picture is three real views of the shop
+    // (assets/img/projects/quickcart.webp): the back office's are of a test shop, its orders made up.
     repo: "quickcart-mern",
     title: "QuickCart",
     short: "QuickCart",
     kind: "Full Stack · E-commerce",
     summary:
-      "A full MERN storefront: product catalogue, cart and checkout with Stripe payments, JWT authentication, Redux state management and Cloudinary-hosted media.",
-    tech: ["React", "Redux", "Material UI", "Node.js", "Express", "MongoDB", "JWT", "Stripe", "Cloudinary"],
-    image: `${GH}2eefd77e-6808-472b-85be-f4e43edf3b20`,
-    demoDown: true, // as the CRM's above: its server doesn't answer
+      "An online shop you walk along like a street: five windows built in Blender, and 81 sample products in 8 collections, some of which you can turn round. React and Redux in front, Express and MongoDB behind. The server works out every price itself before Stripe takes the card, and a back office handles orders, stock, collections and reviews. It's a demo: nothing is really sold.",
+    tech: ["React", "Redux", "Node.js", "Express", "MongoDB", "Stripe", "Blender", "JWT", "Cloudinary", "Material UI"],
+    image: poster("quickcart"),
+    imageAlt: "QuickCart in three views: the shop window, with price tags on a suitcase, sunglasses and shoes; headphones to turn round, on a phone; and the back office, with the month's sales on a pin board",
     github: "https://github.com/AnkitDimri4/quickcart-mern",
   },
 ];

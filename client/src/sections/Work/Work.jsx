@@ -13,6 +13,7 @@ import { useApi } from "../../lib/api";
 import { monthYear } from "../../lib/figures";
 import { webUrl } from "../../lib/webUrl";
 import { PINNED_REPOS, PROFILE, PROJECTS, REPO_CARDS } from "../../data/profile";
+import { CONTACT } from "../../data/resume";
 import Ambient from "../../components/Ambient/Ambient";
 import PartFailed from "../../components/PartFailed/PartFailed";
 import { orReload } from "../../lib/reload";
@@ -21,6 +22,16 @@ import "./Work.css";
 const prettyRepo = (name) => name.replace(/[-_]+/g, " ");
 // The same address, give or take a slash at the end
 const sameUrl = (a, b) => Boolean(a && b) && a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
+// This site's own address, as the resume has it
+const THIS_SITE = CONTACT.links.find((l) => l.icon === "web")?.href;
+
+/** Where a project's Live button leads: its repo's own site on GitHub. None while its demo is down, when a
+ * link of its own already goes there, or when it's only this site (RN-Wallet's and Todo's on GitHub). */
+const liveUrl = (project, repo) => {
+  const url = webUrl(repo?.homepage);
+  if (!url || project.demoDown || project.links?.some((l) => sameUrl(l.href, url))) return undefined;
+  return project.activity || !sameUrl(url, THIS_SITE) ? url : undefined;
+};
 
 /** Video is only mounted once the card nears the viewport, so demos cost nothing on first load. It plays
  * in the site's own player (components/VideoPlayer): its still and length first, then its controls.
@@ -78,6 +89,7 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
   const [redesign, setRedesign] = useState(false); // "Before & after" open
   const extra = project.tech.length - 7;
   const tech = allTech ? project.tech : project.tech.slice(0, 7);
+  const live = liveUrl(project, repo);
   return (
     <article className={`project${flip ? " is-flipped" : ""}`} data-project={project.repo ?? project.work}>
       <Reveal className="project-media-wrap">
@@ -145,9 +157,8 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
               <FiGithub size={15} /> Source <FiArrowUpRight size={15} />
             </a>
           )}
-          {/* The repo's own site, unless its demo is down or a link above already goes there */}
-          {!project.demoDown && webUrl(repo?.homepage) && !project.links?.some((l) => sameUrl(l.href, repo.homepage)) && (
-            <a className="btn btn-sm btn-primary btn-glass" href={webUrl(repo.homepage)} target="_blank" rel="noreferrer">
+          {live && (
+            <a className="btn btn-sm btn-primary btn-glass" href={live} target="_blank" rel="noreferrer">
               Live <FiArrowUpRight size={15} />
             </a>
           )}

@@ -11,7 +11,7 @@ export const NOTES = {
   JavaScript: "This site, the front and the back of it.",
   Redux: "QuickCart's state, and the HCP CRM's with Redux Toolkit.",
   "Tailwind CSS": "For styling web pages, in my mentoring at Tutedude.",
-  "Material UI": "QuickCart's interface.",
+  "Material UI": "QuickCart's dialogs, sliders and star ratings.",
   Bootstrap: "For laying out web pages, in my mentoring at Tutedude.",
   HTML5: "300 hours of Responsive Web Design at freeCodeCamp.",
   "CSS / SCSS": "This site's design system, built by hand.",
