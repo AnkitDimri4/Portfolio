@@ -19,6 +19,9 @@ export const NOTES = {
   SEO: "This site: pre-rendered, so a search engine reads every word.",
   Figma: "At FileSure, and for Elementum: a Figma design built in React.",
   // Mobile
+  Flutter: "Local Shop: a phone app, and a desktop app for shop owners.",
+  Dart: "Local Shop, all of it: 100 Flutter tests in CI.",
+  Firebase: "Local Shop: Firestore rules, Cloud Functions, push notifications.",
   "React Native": "FileSure's app, from scratch: 92 of its first 100 commits.",
   "Expo & Expo Router": "Three apps: FileSure, RN-Wallet and Todo.",
   "iOS apps": "FileSure on the App Store, live on 3 Aug 2026.",

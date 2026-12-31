@@ -405,18 +405,18 @@ export default {
       "tech": "React Native (Expo), Node.js, PostgreSQL (Neon), Redis, Clerk, FastAPI, scikit-learn"
     },
     {
-      "title": "QuickCart — MERN e-commerce",
+      "title": "Local Shop — Flutter + Firebase",
       "links": [
         {
           "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/quickcart-mern"
+          "href": "https://github.com/AnkitDimri4/local-shop"
         }
       ],
-      "summary": "MERN store with user and admin roles (JWT cookies), Stripe checkout and Cloudinary.",
+      "summary": "Order from local shops and pay by UPI; shop owners run orders in a desktop app.",
       "points": [
-        "Admin dashboard for products, orders, users and reviews, with sales charts."
+        "Firestore rules, Cloud Functions for Razorpay and push; 100 Flutter tests."
       ],
-      "tech": "React, Redux, Material UI, Node.js, Express, MongoDB, Stripe, Cloudinary, Chart.js"
+      "tech": "Flutter, Dart, Riverpod, Firebase, Cloud Functions, Razorpay, GitHub Actions"
     }
   ],
   "GITHUB": {
@@ -434,7 +434,7 @@ export default {
   "SKILLS": [
     [
       "Mobile",
-      "React Native (Expo, EAS), iOS, Android, App Store & Google Play releases, Firebase"
+      "React Native (Expo, EAS), Flutter (Dart), iOS, Android, App Store & Google Play releases, Firebase"
     ],
     [
       "Frontend",

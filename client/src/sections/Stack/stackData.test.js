@@ -20,6 +20,7 @@ const SAID = {
   portfolio: words(project("Portfolio"), onResume("Developer portfolio")),
   coach: words(project("english-coach"), onResume("AI English coach")),
   interview: words(project("interview-prep")),
+  localshop: words(project("local-shop"), onResume("Local Shop")),
   crm: words(project("ai-first-hcp-interaction-crm"), onResume("AI-first HCP CRM")),
   wallet: words(project("RN-WALLET"), onResume("RN-Wallet")),
   todo: words(project("TODO-RN")),
@@ -80,7 +81,8 @@ test("the places' tools are keys, each once, and nothing named there was left ou
   }
   expect(usedAt("NetBird")).toEqual(["filesure"]);
   expect(usedAt("Postman")).toEqual(["filesure", "tutedude"]);
-  expect(usedAt("Firebase")).toEqual([]);
+  expect(usedAt("Firebase")).toEqual(["localshop"]);
+  expect(TOOLS.filter((t) => usedAt(t).length === 0)).toEqual([]); // every key lights a place
 });
 
 test("a place leads somewhere: its row on the timeline, or its card in Work", () => {

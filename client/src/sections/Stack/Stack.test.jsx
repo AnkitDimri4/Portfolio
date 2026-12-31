@@ -111,7 +111,7 @@ describe("the keyboard", () => {
     expect(place("FileSure")).toHaveAttribute("aria-pressed", "false");
     expect(within(says()).getByRole("link", { name: "See it" })).toHaveAttribute("href", "#work");
     expect([...container.querySelectorAll(".stack-group")].map((h) => h.textContent)).toEqual([
-      "Frontend 2 of 13", "Mobile 11", "Backend 1 of 8", "Databases 1 of 5", "AI / ML & Data 1 of 8", "Languages & Tools 12", "Cloud, DevOps & Monitoring 12",
+      "Frontend 2 of 13", "Mobile 13", "Backend 1 of 8", "Databases 1 of 5", "AI / ML & Data 1 of 8", "Languages & Tools 12", "Cloud, DevOps & Monitoring 12",
     ]);
   });
 
@@ -127,11 +127,11 @@ describe("the keyboard", () => {
     expect(litPlaces(container)).toEqual(["Tutedude", "RN-Wallet"]);
     fireEvent.click(key("React"));
     expect(litPlaces(container)).toEqual(PLACES.filter((p) => usedAt("React").includes(p.id)).map((p) => p.name));
-    // One nothing here tells of says so, plainly, with a way to ask
+    // Firebase, the last key with nothing to show, has Local Shop now: every key lights a place
     fireEvent.click(key("Firebase"));
-    expect(litPlaces(container)).toEqual([]);
-    expect(says()).toHaveTextContent("nothing on this page shows it yet");
-    expect(within(says()).getByRole("link", { name: "Ask me about it" })).toHaveAttribute("href", "#contact");
+    expect(litPlaces(container)).toEqual(["Local Shop"]);
+    expect(says()).toHaveTextContent("Local Shop: Firestore rules, Cloud Functions, push notifications.");
+    expect(says()).not.toHaveTextContent("nothing on this page shows it yet");
   });
 
   test("is one stop for the Tab key; arrows, Home and End move over it, and a letter goes to its tool", () => {
@@ -151,12 +151,12 @@ describe("the keyboard", () => {
     press("ArrowRight");
     expect(key("Vercel")).toHaveFocus();
     press("d"); // round again from the start
-    expect(key("Django")).toHaveFocus();
-    expect(key("Django")).toHaveAttribute("aria-pressed", "true");
+    expect(key("Dart")).toHaveFocus();
+    expect(key("Dart")).toHaveAttribute("aria-pressed", "true");
     press("D");
-    expect(key("Docker")).toHaveFocus();
+    expect(key("Django")).toHaveFocus();
     press("r", { ctrlKey: true }); // the browser's own
-    expect(key("Docker")).toHaveFocus();
+    expect(key("Django")).toHaveFocus();
     press("Home");
     expect(key("React")).toHaveFocus();
     act(() => key("Slack").focus()); // put there by a screen reader, not by a key: they go on from it

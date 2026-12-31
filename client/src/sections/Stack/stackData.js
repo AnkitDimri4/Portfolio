@@ -12,8 +12,8 @@ export const STACK = [
   {
     group: "Mobile",
     items: [
-      "React Native", "Expo & Expo Router", "iOS apps", "Android apps", "App Store releases", "Google Play releases",
-      "OTA updates (EAS)", "Xcode", "Android Studio", "Firebase", "RN Chart Kit & SVG",
+      "React Native", "Expo & Expo Router", "Flutter", "Dart", "iOS apps", "Android apps", "App Store releases",
+      "Google Play releases", "OTA updates (EAS)", "Xcode", "Android Studio", "Firebase", "RN Chart Kit & SVG",
     ],
   },
   {
@@ -92,6 +92,10 @@ export const PLACES = [
   {
     id: "interview", name: "Interview Prep", at: "#work", project: "interview-prep", what: "Mock interviews out loud, with a voice agent. In progress.",
     tools: ["React", "Next.js", "PostgreSQL · Neon", "Python", "Render"],
+  },
+  {
+    id: "localshop", name: "Local Shop", at: "#work", project: "local-shop", what: "Order from local shops and pay by UPI, on Flutter and Firebase.",
+    tools: ["Flutter", "Dart", "Firebase", "SEO"],
   },
   {
     id: "crm", name: "HCP CRM", at: "#work", project: "ai-first-hcp-interaction-crm", what: "An AI agent that fills in the CRM from plain English.",

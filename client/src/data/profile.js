@@ -124,6 +124,21 @@ export const PROJECTS = [
     imageAlt: "Design of Interview Prep on a phone: setting up an interview, the interviewer asking about the student's project, and the report with a score of 66 and five rubric scores",
   },
   {
+    // Its picture is three screens of its demo build (assets/img/projects/local-shop.webp, marked "Demo
+    // build"): the app run as a web page on the seed file's made-up shops, until it's on Google Play and a
+    // recording of the real thing replaces it. Only what's true now: no testers or A/B result yet.
+    repo: "local-shop",
+    title: "Local Shop",
+    short: "Local Shop",
+    kind: "Mobile · Flutter · Firebase",
+    summary:
+      "Order from the shops near you in Dehradun, pay by UPI, and collect. A Flutter phone app for shoppers, and a desktop app where a shop owner takes each order live, with a sound and keyboard keys. Firebase underneath: sign-in, Firestore with security rules (22 tests), and Cloud Functions for Razorpay checkout, refunds and push notifications. 100 Flutter tests in CI, and a public page per shop, pre-rendered for SEO.",
+    tech: ["Flutter", "Dart", "Riverpod", "Firebase", "Firestore", "Cloud Functions", "Razorpay", "GitHub Actions"],
+    image: poster("local-shop"),
+    imageAlt: "Local Shop's demo build on three phones: the shops near you, Doon Bakery's catalogue with two items added, and the cart with a Pay ₹250 with UPI button",
+    github: "https://github.com/AnkitDimri4/local-shop",
+  },
+  {
     // The resume's AI agent, in its own words there (resume-data.js). No demo video or screenshot of it
     // here yet: its picture is a diagram of how it works (assets/img/projects/hcp-crm.webp, drawn in the
     // site's look and marked "Diagram"), until a real one replaces it.
@@ -174,7 +189,7 @@ export const PROJECTS = [
     kind: "Full Stack · E-commerce",
     summary:
       "A full MERN storefront: product catalogue, cart and checkout with Stripe payments, JWT authentication, Redux state management and Cloudinary-hosted media.",
-    tech: ["React", "Redux", "Node.js", "Express", "MongoDB", "JWT", "Stripe", "Cloudinary"],
+    tech: ["React", "Redux", "Material UI", "Node.js", "Express", "MongoDB", "JWT", "Stripe", "Cloudinary"],
     image: `${GH}2eefd77e-6808-472b-85be-f4e43edf3b20`,
     demoDown: true, // as the CRM's above: its server doesn't answer
     github: "https://github.com/AnkitDimri4/quickcart-mern",
