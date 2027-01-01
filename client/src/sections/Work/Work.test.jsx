@@ -85,6 +85,8 @@ describe("the Work section", () => {
         expect(within(rowOf(title)).queryByRole("link", { name: /Live/ })).not.toBeInTheDocument();
       }
       expect(within(rowOf("QuickCart")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://quickcart-mern.vercel.app/");
+      // Its back office has a door of its own, beside the Live button and not instead of it
+      expect(within(rowOf("QuickCart")).getByRole("link", { name: /Back office/ })).toHaveAttribute("href", "https://quickcart-mern.vercel.app/look-around");
       expect(within(rowOf("This Portfolio")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", `${here}/`);
     } finally {
       vi.unstubAllGlobals();

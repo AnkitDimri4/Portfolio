@@ -190,10 +190,12 @@ export const PROJECTS = [
     short: "QuickCart",
     kind: "Full Stack · E-commerce",
     summary:
-      "An online shop you walk along like a street: five windows built in Blender, and 81 sample products in 8 collections, some of which you can turn round. React and Redux in front, Express and MongoDB behind. The server works out every price itself before Stripe takes the card, and a back office handles orders, stock, collections and reviews. It's a demo: nothing is really sold.",
+      "An online shop you walk along like a street: five windows built in Blender, and 81 sample products in 8 collections, some of which you can turn round. React and Redux in front, Express and MongoDB behind. The server works out every price itself before Stripe takes the card. Its back office opens without an account: pack an order, change a price or dress a window, among people who are made up. It's a demo: nothing is really sold.",
     tech: ["React", "Redux", "Node.js", "Express", "MongoDB", "Stripe", "Blender", "JWT", "Cloudinary", "Material UI"],
     image: poster("quickcart"),
     imageAlt: "QuickCart in three views: the shop window, with price tags on a suitcase, sunglasses and shoes; headphones to turn round, on a phone; and the back office, with the month's sales on a pin board",
+    // The back office with made-up orders and people, run in the visitor's own browser. No account.
+    links: [{ label: "Back office", href: "https://quickcart-mern.vercel.app/look-around" }],
     github: "https://github.com/AnkitDimri4/quickcart-mern",
   },
 ];
