@@ -147,13 +147,13 @@ export const PROJECTS = [
     short: "HCP CRM",
     kind: "AI agent · LangGraph",
     summary:
-      "Field reps log doctor visits in plain English, and an AI agent fills in the CRM. A LangGraph agent on Groq calls five tools (log, edit, follow-up, materials, history) and pulls eight fields into PostgreSQL through SQLAlchemy; an edit changes only the fields it names. FastAPI behind a React and Redux Toolkit app.",
+      "Field reps log doctor visits in plain English, and an AI agent fills in the CRM. A LangGraph agent on Groq calls five tools (log, edit, follow-up, materials, history) and pulls eight fields into PostgreSQL through SQLAlchemy; an edit changes only the fields it names. FastAPI behind a React and Redux Toolkit app. It's a demo: the doctors are made up, and its free server may need a minute to wake.",
     tech: ["LangGraph", "FastAPI", "Groq", "PostgreSQL", "SQLAlchemy", "React", "Redux Toolkit"],
     image: poster("hcp-crm"),
     imageAlt: "Diagram of the AI-first HCP CRM: a rep's one-line note goes to a LangGraph agent with five tools, which fills eight fields of the CRM record",
-    // Its server is down (24 December 2026), so no live link, not even the one GitHub gives. When it
-    // answers again, remove this line.
-    demoDown: true,
+    // For the Live button, as QuickCart's below. When a demo's server stops answering, `demoDown: true` here
+    // hides the button, and scripts/demos.test.js says where else its link is.
+    site: "https://ai-first-hcp-interaction-crm.vercel.app/",
     github: "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm",
   },
   {

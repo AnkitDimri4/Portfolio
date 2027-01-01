@@ -61,9 +61,26 @@ describe("the Work section", () => {
     expect(screen.getByText("7 projects · pick one")).toBeInTheDocument();
   });
 
-  it("has QuickCart's Live button at once, also while the API that knows GitHub's address is asleep", () => {
+  it("has QuickCart's and the CRM's Live buttons at once, also while the API that knows GitHub's address is asleep", () => {
     render(<Work />);
     expect(within(rowOf("QuickCart")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://quickcart-mern.vercel.app/");
+    expect(within(rowOf("AI-first HCP CRM")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://ai-first-hcp-interaction-crm.vercel.app/");
+  });
+
+  it("hides the Live button of a demo that's down (demoDown), which a free server can be for weeks", async () => {
+    vi.resetModules();
+    vi.doMock("../../data/profile", async (original) => {
+      const real = await original();
+      return { ...real, PROJECTS: real.PROJECTS.map((p) => (p.title === "AI-first HCP CRM" ? { ...p, demoDown: true } : p)) };
+    });
+    try {
+      const { default: FreshWork } = await import("./Work");
+      render(<FreshWork />);
+      expect(within(rowOf("AI-first HCP CRM")).getByRole("link", { name: /Source/ })).toBeInTheDocument();
+      expect(within(rowOf("AI-first HCP CRM")).queryByRole("link", { name: /Live/ })).not.toBeInTheDocument();
+    } finally {
+      vi.doUnmock("../../data/profile");
+    }
   });
 
   it("shows the AI CRM agent with its diagram (said to be one) and its source", () => {
@@ -73,7 +90,7 @@ describe("the Work section", () => {
     expect(within(crm).getByRole("link", { name: /Source/ })).toHaveAttribute("href", "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm");
   });
 
-  it("links a project's own live demo: none while it's down, and never this site as if it were one", async () => {
+  it("links a project's own live demo, at GitHub's address for it, and never this site as if it were one", async () => {
     // RN-Wallet and Todo name this site as theirs on GitHub, which made a Live button that led back here
     const here = "https://portfolio-nine-orcin-33.vercel.app";
     const homepages = { "Portfolio": `${here}/`, "RN-WALLET": `${here}/`, "TODO-RN": here, "quickcart-mern": "https://quickcart-mern.vercel.app/", "ai-first-hcp-interaction-crm": "https://crm.example/" };
@@ -85,7 +102,8 @@ describe("the Work section", () => {
     try {
       const { default: FreshWork } = await import("./Work");
       render(<FreshWork />);
-      for (const title of ["AI-first HCP CRM", "RN-Wallet", "Todo — Expo × Convex"]) {
+      expect(within(rowOf("AI-first HCP CRM")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://crm.example/");
+      for (const title of ["RN-Wallet", "Todo — Expo × Convex"]) {
         expect(within(rowOf(title)).getByText(/3 commits/)).toBeInTheDocument(); // GitHub's data is in
         expect(within(rowOf(title)).queryByRole("link", { name: /Live/ })).not.toBeInTheDocument();
       }

@@ -347,10 +347,6 @@ export default {
         {
           "label": "Live",
           "href": "https://portfolio-nine-orcin-33.vercel.app/"
-        },
-        {
-          "label": "Brain map",
-          "href": "https://portfolio-nine-orcin-33.vercel.app/brain-map/"
         }
       ],
       "summary": "Responsive, SEO-optimized React site and Node.js API; hosts the AI English coach.",
@@ -380,6 +376,10 @@ export default {
         {
           "label": "GitHub",
           "href": "https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm"
+        },
+        {
+          "label": "Live",
+          "href": "https://ai-first-hcp-interaction-crm.vercel.app/"
         }
       ],
       "summary": "Field reps log doctor visits in plain English, and an AI agent fills in the CRM.",
@@ -405,22 +405,26 @@ export default {
       "tech": "React Native (Expo), Node.js, PostgreSQL (Neon), Redis, Clerk, FastAPI, scikit-learn"
     },
     {
-      "title": "Local Shop — Flutter + Firebase",
+      "title": "QuickCart — MERN e-commerce",
       "links": [
         {
           "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/local-shop"
+          "href": "https://github.com/AnkitDimri4/quickcart-mern"
+        },
+        {
+          "label": "Live",
+          "href": "https://quickcart-mern.vercel.app/"
         }
       ],
-      "summary": "Order from local shops and pay by UPI; shop owners run orders in a desktop app.",
+      "summary": "Online shop with a back office for orders, stock, collections and reviews.",
       "points": [
-        "Firestore rules, Cloud Functions for Razorpay and push; 100 Flutter tests."
+        "Stripe checkout, prices set on the server; JWT sign-in, user and admin roles."
       ],
-      "tech": "Flutter, Dart, Riverpod, Firebase, Cloud Functions, Razorpay, GitHub Actions"
+      "tech": "React, Redux, Material UI, Node.js, Express, MongoDB, Stripe, JWT"
     }
   ],
   "GITHUB": {
-    "text": "GitHub: 3,200+ contributions in the last year (1,299 at FileSure, private) and 1,050+ commits across my own projects, summed up on my [brain map](https://portfolio-nine-orcin-33.vercel.app/brain-map/)."
+    "text": "GitHub: 3,200+ contributions in the last year (1,299 at FileSure, private) and 1,050+ commits across my own projects."
   },
   "PROBLEM_SOLVING": {
     "text": "690+ LeetCode problems solved (380+ medium, 125+ hard) and 590+ commits of [daily-challenge solutions](https://github.com/AnkitDimri4/LeetCode2024-25DCC)."
@@ -434,7 +438,7 @@ export default {
   "SKILLS": [
     [
       "Mobile",
-      "React Native (Expo, EAS), Flutter (Dart), iOS, Android, App Store & Google Play releases, Firebase"
+      "React Native (Expo, EAS), iOS, Android, App Store & Google Play releases, Firebase"
     ],
     [
       "Frontend",
