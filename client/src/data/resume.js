@@ -9,13 +9,14 @@
 //
 // CONTACT: the resume's header. `links` is its link row, on one line: short labels with icons
 //   (`icon`: github, linkedin, leetcode, web, brain, or any other in src/resume/parts.js LINK_ICONS),
-//   all clickable. The portfolio keeps its address, as the hub that links to everything else.
+//   all clickable. Names, not addresses: the links are in the PDF.
 // BOOKING: "Schedule a call", the site's own scheduler (/#schedule), booked into my Google Calendar
 //   with a Google Meet link by the API. `enabled` shows the site's buttons and the resume's link; the
 //   brain map keeps its own switch (SCHEDULE_URL in public/brain-map/index.html). `minutes` is what
 //   the buttons say; the API's MEET_MINUTES decides the actual length.
 // EXPERIENCE: one entry per employer. `roles` newest first; a promotion is two roles under one
-//   employer, each with its own `points`, so the resume and the site show the progression. On a
+//   employer, each with its own `points`, so the resume and the site show the progression. The same
+//   title going on with other hours (full-time, then part-time) is one line on the resume. On a
 //   role, the site's Journey shows `summary` and `highlights` (LinkedIn's sections, each a heading
 //   and its points); the resume keeps `points`. `github.contributions` counts my work account's
 //   contributions in private repositories, which the site adds to the live GitHub count; `skills`

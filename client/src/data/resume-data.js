@@ -10,12 +10,12 @@ export default {
     "links": [
       {
         "icon": "github",
-        "text": "github.com/AnkitDimri4",
+        "text": "GitHub",
         "href": "https://github.com/AnkitDimri4"
       },
       {
         "icon": "linkedin",
-        "text": "linkedin.com/in/ankit-dimri-a6ab98263",
+        "text": "LinkedIn",
         "href": "https://www.linkedin.com/in/ankit-dimri-a6ab98263/"
       },
       {
@@ -25,8 +25,13 @@ export default {
       },
       {
         "icon": "web",
-        "text": "portfolio-nine-orcin-33.vercel.app",
+        "text": "Portfolio",
         "href": "https://portfolio-nine-orcin-33.vercel.app/"
+      },
+      {
+        "icon": "brain",
+        "text": "Brain map",
+        "href": "https://portfolio-nine-orcin-33.vercel.app/brain-map/"
       }
     ]
   },
@@ -325,49 +330,14 @@ export default {
             ]
           ],
           "points": [
-            "Mentored 25,000+ learners in MERN, DSA, ML, React Native; led 3 ML projects."
+            "Mentored 25,000+ learners in MERN, DSA, ML, React Native; led 3 ML projects.",
+            "Reviewed assignments and projects, and prepared learners for coding interviews."
           ]
         }
       ]
     }
   ],
   "PROJECTS": [
-    {
-      "title": "QuickCart — MERN online shop",
-      "links": [
-        {
-          "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/quickcart-mern"
-        },
-        {
-          "label": "Live",
-          "href": "https://quickcart-mern.vercel.app/"
-        },
-        {
-          "label": "Admin demo",
-          "href": "https://quickcart-mern.vercel.app/look-around"
-        }
-      ],
-      "summary": "Online shop with sign-in, search, cart, orders and test-mode Stripe payments.",
-      "points": [
-        "Admin side, open without an account: products, stock, orders, reviews and roles."
-      ],
-      "tech": "MongoDB, Express, React, Node.js, Redux, Material UI, Stripe, Cloudinary"
-    },
-    {
-      "title": "AI English coach — llama.cpp + Groq",
-      "links": [
-        {
-          "label": "Demo",
-          "icon": "video",
-          "href": "https://drive.google.com/file/d/10MZJRrcRF5zHe988B0g7wJ0bffHyZ8-N/view"
-        }
-      ],
-      "summary": "Corrects written and spoken English: Qwen3-4B on a laptop, or gpt-oss-120b online.",
-      "points": [
-        "61-sentence benchmark: Qwen3-4B 0.98 F0.5 at 4.2 s, gpt-oss-120b 0.94 at 0.9 s."
-      ]
-    },
     {
       "title": "AI-first HCP CRM — LangGraph + FastAPI",
       "links": [
@@ -408,6 +378,43 @@ export default {
       "tech": "Python, PyTorch, Gymnasium, SQLite, Docker, GitHub Actions"
     },
     {
+      "title": "AI English coach — llama.cpp + Groq",
+      "links": [
+        {
+          "label": "Demo",
+          "icon": "video",
+          "href": "https://drive.google.com/file/d/10MZJRrcRF5zHe988B0g7wJ0bffHyZ8-N/view"
+        }
+      ],
+      "summary": "Corrects written and spoken English: Qwen3-4B on a laptop, or gpt-oss-120b online.",
+      "points": [
+        "61-sentence benchmark: Qwen3-4B 0.98 F0.5 at 4.2 s, gpt-oss-120b 0.94 at 0.9 s."
+      ]
+    },
+    {
+      "title": "QuickCart — MERN online shop",
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/AnkitDimri4/quickcart-mern"
+        },
+        {
+          "label": "Live",
+          "href": "https://quickcart-mern.vercel.app/"
+        },
+        {
+          "label": "Admin demo",
+          "icon": "external",
+          "href": "https://quickcart-mern.vercel.app/look-around"
+        }
+      ],
+      "summary": "Online shop with sign-in, search, cart, orders and test-mode Stripe payments.",
+      "points": [
+        "Admin side, open without an account: products, stock, orders, reviews and roles."
+      ],
+      "tech": "MongoDB, Express, React, Node.js, Redux, Material UI, Stripe, Cloudinary"
+    },
+    {
       "title": "Developer portfolio",
       "links": [
         {
@@ -417,10 +424,6 @@ export default {
         {
           "label": "Live",
           "href": "https://portfolio-nine-orcin-33.vercel.app/"
-        },
-        {
-          "label": "Brain map",
-          "href": "https://portfolio-nine-orcin-33.vercel.app/brain-map/"
         }
       ],
       "summary": "Responsive, SEO-optimized React site and Node.js API; hosts the AI English coach.",
@@ -488,6 +491,7 @@ export default {
     "HackerRank: [Python (Basic)](https://www.hackerrank.com/certificates/298d6262809d)"
   ],
   "STYLE": {
-    "icons": "none"
+    "icons": "ink",
+    "links": "ink"
   }
 };
