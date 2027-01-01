@@ -133,8 +133,8 @@ const Certificates = () => {
 
       <div className="wrap">
         {/* What the letter says, beside the letter itself: both open it */}
-        <Reveal as="figure" className="letter">
-          <div className="letter-words">
+        <Reveal className="letter">
+          <figure className="letter-words">
             <blockquote>{RECOMMENDATION.quote}</blockquote>
             <figcaption>
               <span className="letter-name">{RECOMMENDATION.name}</span>
@@ -143,7 +143,7 @@ const Certificates = () => {
                 Read the full letter <FiMaximize2 size={14} aria-hidden="true" />
               </button>
             </figcaption>
-          </div>
+          </figure>
           <button className="letter-page" tabIndex={-1} aria-hidden="true" onClick={() => setOpen(LETTER)}>
             <img src={CERTIFICATES[LETTER].full} alt="" loading="lazy" decoding="async" draggable="false" />
           </button>

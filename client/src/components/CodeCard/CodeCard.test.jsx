@@ -51,6 +51,7 @@ it("types the code letter by letter to its end, the card drawn again only once i
   expect(lines()).toEqual(whole);
   expect(cursor()).toBe(whole.length - 1);
   expect(document.querySelectorAll(".code-line.is-at")).toHaveLength(1);
+  expect(document.querySelector("code div")).toBeNull(); // only words may stand inside <code>
   expect(document.querySelector(".code-term")).toHaveClass("is-done");
   expect(drawn).toHaveBeenCalledTimes(first + 1);
   expect(vi.getTimerCount()).toBe(0);

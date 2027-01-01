@@ -127,6 +127,21 @@
     }
     footer { margin-top: 3.5rem; color: var(--faint); font-size: 0.92rem; }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    /* Windows' high contrast: the system's own colours, without backgrounds, and a box behind each line of words. So the part
+       being read is outlined in the index, and a title's lines stand clear of each other */
+    @media (forced-colors: active) {
+      :is([aria-current]):not(:focus-visible) { outline: 3px solid Highlight; outline-offset: -1px; }
+      h1, h2, h3 { line-height: 1.35 !important; }
+    }
+    /* On paper, or saved as a PDF: ink on white, whichever theme the screen has, and nothing that's only pressed */
+    @media print {
+      :root, :root[data-theme] {
+        color-scheme: light; --bg: #fff; --bg-2: #fff; --line: #dddad3; --line-strong: #b9b5ab;
+        --text: #141310; --muted: #45444a; --accent: #c9400f; --accent-ink: #b0370c; --faint: #6b6970;
+      }
+      .theme, .toc { display: none; }
+      h2, h3 { break-after: avoid; }
+    }
   </style>
   <script>
     // The same saved theme as the rest of the site

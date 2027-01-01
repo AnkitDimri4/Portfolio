@@ -246,6 +246,9 @@ button.chip:hover {
 }
 
 @media (max-width: 1024px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr); /* as the hero's: its gaps grow with the text */
+  }
   .project-media-wrap,
   .project.is-flipped .project-media-wrap,
   .project-info,

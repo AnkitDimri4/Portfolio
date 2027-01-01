@@ -91,14 +91,6 @@ describe("the Journey's timeline", () => {
     }
   });
 
-  it("gives the ones that are only words a stop for the Tab key: the rest have links or lines to press", () => {
-    render(<Journey />);
-    for (const item of JOURNEY) {
-      const inside = panel(item).querySelector("a, summary, button");
-      expect(panel(item).tabIndex, item.short).toBe(inside ? -1 : 0);
-    }
-  });
-
   it("moves with the arrow keys, Home and End, one stop for the Tab key", () => {
     render(<Journey />);
     const press = (key) => fireEvent.keyDown(document.activeElement, { key });
@@ -118,6 +110,18 @@ describe("the Journey's timeline", () => {
     fireEvent.keyDown(document.activeElement, { key: "ArrowUp", metaKey: true });
     expect(shown()).toEqual([JOURNEY.at(-1).id]);
     expect(screen.getAllByRole("tab").filter((t) => t.tabIndex === 0)).toHaveLength(1);
+  });
+
+  it("gives the Tab key a stop in the one shown when it holds only words, and never in one that's closed", () => {
+    render(<Journey />);
+    const stops = () => JOURNEY.filter((item) => panel(item).tabIndex === 0).map((item) => item.id);
+    for (const item of JOURNEY) {
+      fireEvent.click(document.getElementById(`jtab-${item.id}`));
+      expect(shown()).toEqual([item.id]);
+      const inside = panel(item).querySelector("a, summary, button"); // a stop already
+      expect(stops()).toEqual(inside ? [] : [item.id]);
+    }
+    expect(stops()).toEqual([JOURNEY.at(-1).id]); // the last one holds only words, so the loop has seen both kinds
   });
 
   it("keeps every line in the page, whichever is open", () => {

@@ -33,12 +33,14 @@
 .ask-main {
   min-width: 0;
 }
+/* The button moves under the question once the question's box has less than 9.5rem beside it: a small phone, or large text */
 .ask-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 .ask-form input {
-  flex: 1;
+  flex: 9999 1 9.5rem;
   min-width: 0;
   height: 3.1rem;
   padding: 0 1.2rem;
@@ -54,7 +56,7 @@
   border-color: transparent;
 }
 .ask-form .btn {
-  flex: none;
+  flex: 1 0 auto;
 }
 .ask-try {
   display: flex;

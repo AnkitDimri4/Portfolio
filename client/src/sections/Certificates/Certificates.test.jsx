@@ -17,7 +17,10 @@ afterAll(() => Object.assign(HTMLDialogElement.prototype, { showModal, close }))
 
 test("the letter's words stand beside the letter, and both open it", () => {
   const { container } = render(<Certificates />);
-  expect(container.querySelector(".letter blockquote")).toHaveTextContent(RECOMMENDATION.quote);
+  // Who said it is the caption of what was said: a browser only takes it as one right under its figure
+  const letter = container.querySelector("figure:has(> figcaption) > blockquote");
+  expect(letter).toHaveTextContent(RECOMMENDATION.quote);
+  expect(letter.parentElement.querySelector("figcaption")).toHaveTextContent(RECOMMENDATION.name);
   const viewer = container.querySelector("dialog.lightbox");
   const opened = () => within(viewer).getByRole("img", { hidden: true }).getAttribute("alt");
   fireEvent.click(screen.getByRole("button", { name: "Read the full letter" }));

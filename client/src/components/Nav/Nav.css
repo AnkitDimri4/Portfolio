@@ -354,8 +354,10 @@
 }
 
 /* A phone under 375 px: the round buttons a little smaller and closer, so the name keeps to one row beside
-   them; under 353 px even that doesn't fit, and the account icon waits in the menu, after the brain map */
-@media (max-width: 374px) {
+   them; under 353 px even that doesn't fit, and the account icon waits in the menu, after the brain map; and under
+   281 px (a folded phone) the mark stands for the name. In em, which counts the text size set in the browser: larger
+   text needs the room sooner. In px, it pushed the menu's own button off the screen */
+@media (max-width: 23.4em) {
   .nav-actions {
     gap: 0.4rem;
   }
@@ -364,8 +366,13 @@
     height: 2.25rem;
   }
 }
-@media (max-width: 352px) {
+@media (max-width: 22em) {
   .nav-account {
+    display: none;
+  }
+}
+@media (max-width: 17.6em) {
+  .brand-name {
     display: none;
   }
 }

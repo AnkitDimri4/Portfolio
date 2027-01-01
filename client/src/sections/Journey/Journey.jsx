@@ -226,7 +226,8 @@ const Timeline = () => {
             aria-labelledby={`jtab-${item.id}`}
             className="jpanel"
             hidden={active !== i}
-            tabIndex={item.links?.length || item.highlights || item.roles?.length ? undefined : 0} // only words in it: a stop of its own for the Tab key
+            // Only words in it: a stop of its own for the Tab key, while it's the one shown (one left for the browser's find still takes focus)
+            tabIndex={active !== i || item.links?.length || item.highlights || item.roles?.length ? undefined : 0}
           >
             <Panel item={item} />
           </div>

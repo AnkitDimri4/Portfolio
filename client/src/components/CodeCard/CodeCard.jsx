@@ -174,7 +174,7 @@ const CodeCard = () => {
         <pre ref={codeRef} className="code-body" aria-hidden="true">
           <code>
             {LINES.map((tokens, li) => (
-              <div className={`code-line${li === 0 ? " is-at" : ""}`} key={li}>
+              <span className={`code-line${li === 0 ? " is-at" : ""}`} key={li}>
                 <span className="code-ln">{li + 1}</span>
                 <span className="code-text">
                   {tokens.map(([cls, text], i) => (
@@ -183,7 +183,7 @@ const CodeCard = () => {
                     </span>
                   ))}
                 </span>
-              </div>
+              </span>
             ))}
           </code>
         </pre>

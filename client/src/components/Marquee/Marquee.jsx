@@ -76,7 +76,7 @@ const Marquee = () => {
                 <span className="log-name">{r.name}</span>
                 {r.commits != null && <span>{r.commits} commits</span>}
                 {r.language && <span className="log-sep">{r.language}</span>}
-                <span className="log-sep">{monthYear(r.pushedAt)}</span>
+                {r.pushedAt && <span className="log-sep">{monthYear(r.pushedAt)}</span>}
               </span>
             ))
           : FALLBACK.map((w) => (

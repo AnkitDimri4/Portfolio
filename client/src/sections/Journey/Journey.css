@@ -181,6 +181,15 @@
 .jrow[aria-selected="true"] .jrow-when {
   color: var(--text);
 }
+/* High contrast drops their colour: an edge draws them */
+@media (forced-colors: active) {
+  .jrow-bar::before {
+    border: 2px solid;
+  }
+  .jrow-bar::after {
+    display: none;
+  }
+}
 /* The bars draw themselves, first to last, as the timeline comes into view */
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.no-scripts) .jline:not(.in) .jrow-bar::before {

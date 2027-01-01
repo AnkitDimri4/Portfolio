@@ -11,8 +11,17 @@ import Certificates from "./sections/Certificates/Certificates";
 import Ask from "./sections/Ask/Ask";
 import Contact from "./sections/Contact/Contact";
 import SchedulerHost from "./components/Scheduler/SchedulerHost";
+import PartFailed, { BROKE } from "./components/PartFailed/PartFailed";
 import { PageAwake } from "./lib/awake";
 import "./styles/unfold.css";
+import "./styles/print.css";
+
+/** A part of the page, on its own: if something in it breaks, a note takes its place, and the rest of the page stays. */
+const Part = ({ at, children }) => (
+  <PartFailed place="part" what="This part of the page stopped working." why={BROKE} hash={at}>
+    {children}
+  </PartFailed>
+);
 
 function App() {
   return (
@@ -20,9 +29,13 @@ function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav />
+      <Part>
+        <Nav />
+      </Part>
       <main id="main">
-        <Hero />
+        <Part>
+          <Hero />
+        </Part>
         {/* React takes over the pre-rendered nav and hero first, as the page loads, then what's below the
             first screen, all in short slices between frames rather than in one long task (main.jsx). Each
             part below is inside a boundary of its own (nothing suspends: they only split the work), so the
@@ -31,32 +44,50 @@ function App() {
             to draw. So nothing up there may do that over and over: what moves by itself writes to the page
             instead (CodeCard.jsx, Hero.jsx's RoleRotator, ScrambleText.jsx), and Hero.test.jsx keeps it so. */}
         <Suspense>
-          <Marquee />
+          <Part>
+            <Marquee />
+          </Part>
         </Suspense>
         <Suspense>
-          <About />
+          <Part at="#about">
+            <About />
+          </Part>
         </Suspense>
         <Suspense>
-          <Work />
+          <Part at="#work">
+            <Work />
+          </Part>
         </Suspense>
         <Suspense>
-          <Journey />
+          <Part at="#journey">
+            <Journey />
+          </Part>
         </Suspense>
         <Suspense>
-          <Stack />
+          <Part at="#stack">
+            <Stack />
+          </Part>
         </Suspense>
         <Suspense>
-          <Certificates />
+          <Part at="#certificates">
+            <Certificates />
+          </Part>
         </Suspense>
         <Suspense>
-          <Ask />
+          <Part at="#ask">
+            <Ask />
+          </Part>
         </Suspense>
         <Suspense>
-          <Contact />
+          <Part at="#contact">
+            <Contact />
+          </Part>
         </Suspense>
       </main>
       <Suspense>
-        <Footer />
+        <Part>
+          <Footer />
+        </Part>
         <PageAwake />
       </Suspense>
       {/* With the hero: its Schedule a call button opens the scheduler through this, from the start */}

@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const { plain } = require("./lib/plainJson");
 const rateLimit = require("./middleware/rateLimit");
 const portfolioRoutes = require("./routes/portfolioRoutes");
 
@@ -67,7 +68,7 @@ const readByRoute = (req) => {
   return READ_BY_ROUTE.includes(path) || READ_BY_ROUTE_UNDER.some((under) => path.startsWith(under));
 };
 const json = (limit) => {
-  const read = express.json({ limit });
+  const read = express.json({ limit, reviver: plain });
   return (req, res, next) => (readByRoute(req) ? next() : read(req, res, next));
 };
 // A resume or a draft from the builder can be longer than a contact message (lib/resumes.js caps each field).

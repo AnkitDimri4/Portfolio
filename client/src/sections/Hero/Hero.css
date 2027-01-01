@@ -438,6 +438,10 @@
 }
 
 @media (max-width: 960px) {
+  /* One column: with large text in the browser's settings, twelve columns' gaps alone are wider than a phone */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero-main,
   .hero-aside {
     grid-column: 1 / -1;

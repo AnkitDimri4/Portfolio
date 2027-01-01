@@ -1,0 +1,187 @@
+/* The home page on paper, or saved as a PDF: all of it, in ink on white, without what only a screen has. Nothing
+   scrolls on paper, so what waits for the scroll, or follows it, is simply there; and nothing can be pressed, so what
+   opens is open. Whatever isn't about printing belongs in the part's own style sheet. */
+@media print {
+  @page {
+    margin: 1.4cm 1.2cm;
+  }
+  :root[data-theme] {
+    font-size: 84%; /* words of 10.7 points, as a page in print has them */
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-2: #ffffff;
+    --bg-3: #f6f5f2;
+    --line: #dddad3;
+    --line-strong: #b9b5ab;
+    --text: #131316;
+    --muted: #45444a;
+    --faint: #6b6970;
+    --faint-ink: #5c5a61;
+    --accent: #c9400f;
+    --accent-ink: #b0370c;
+    --accent-2: #12836f;
+    --accent-2-ink: #0c6555;
+    --glow: transparent;
+    --shadow: none;
+    --gutter: 0px;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal,
+  .rise-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-far] {
+    content-visibility: visible !important;
+  }
+
+  /* What moves, floats over the page, needs a press, or says again what's said above */
+  body::after,
+  .skip-link,
+  .nav,
+  .mobile-menu,
+  .ribbons,
+  .ambient,
+  .neural-field,
+  .hero-blobs,
+  .hero-glow,
+  .hero-aside,
+  .hero-foot,
+  .hero-cta,
+  .rail-foot,
+  .certs-nav,
+  .about-portrait,
+  .media-tabs,
+  .project-screen:empty,
+  .project-screen--graph,
+  .project-screen--activity,
+  .kb-top,
+  .stack-group span,
+  .key svg,
+  .key::after,
+  .jarea > summary svg,
+  .contact-email-actions,
+  .ask,
+  .contact-form,
+  .footer-top,
+  .footer-call,
+  .footer-top-link,
+  .journey-map,
+  .lost,
+  dialog {
+    display: none !important;
+  }
+
+  /* The numbers that count up, and the lines that open: as they end */
+  .countup > [aria-hidden] {
+    display: none;
+  }
+  .countup > .sr-only {
+    position: static;
+    margin: 0;
+    clip: auto;
+  }
+  .jpanel[hidden] {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+  details::details-content {
+    block-size: auto !important;
+    content-visibility: visible !important;
+    transition: none !important; /* the * above doesn't reach it */
+  }
+
+  /* Its space, and where a sheet may end */
+  .hero,
+  .section {
+    min-height: 0;
+    padding-block: 1.2rem;
+  }
+  h2,
+  h3,
+  h4,
+  .sec-head {
+    break-after: avoid;
+  }
+  .sec-head,
+  .stat,
+  .repo,
+  .cert,
+  .letter,
+  .project,
+  .jline,
+  .jpoints li {
+    break-inside: avoid;
+  }
+  .projects {
+    gap: 1.6rem;
+  }
+  .project {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 1.4rem;
+    align-items: start;
+  }
+  .project-media-wrap,
+  .project.is-flipped .project-media-wrap {
+    grid-area: 1 / 1;
+  }
+  .project-info,
+  .project.is-flipped .project-info {
+    grid-area: 1 / 2;
+    gap: 0.6rem;
+  }
+  /* No picture (a video's still loads as its card comes near) or a chart that wants a screen's width: the words take the row */
+  .project:has(.project-screen:is(:empty, .project-screen--graph, .project-screen--activity)) .project-info {
+    grid-column: 1 / -1;
+  }
+  .repo {
+    min-height: 0;
+    padding: 0.9rem 1rem;
+  }
+  /* The keyboard, as the list of tools it is */
+  .kb,
+  .stack-group {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kb-row {
+    break-inside: avoid;
+  }
+  .stack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .stack-items li {
+    flex: none;
+  }
+  .key {
+    min-height: 0;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    background: none;
+    box-shadow: none;
+    color: var(--text) !important;
+  }
+  .certs-rail {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    overflow: visible;
+    padding: 0;
+  }
+  /* The timeline is its bars: drawn, and in colour where the browser saves ink */
+  .jline {
+    print-color-adjust: exact;
+  }
+  .jrow-bar::before {
+    transform: none !important;
+  }
+}

@@ -29,3 +29,13 @@
   border-color: var(--line-strong);
   box-shadow: var(--shadow);
 }
+
+/* In place of a whole section, or of a whole page: in the middle, with room round it */
+.part-failed.is-part,
+.part-failed.is-page {
+  width: min(100% - 2 * var(--gutter), 40rem);
+  margin: 6rem auto;
+}
+.part-failed.is-page {
+  margin-top: 22vh;
+}

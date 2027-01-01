@@ -411,6 +411,21 @@ button {
   padding: 0 1.1rem;
   font-size: 0.9rem;
 }
+/* A folded phone, or a phone with large text set in the browser (em counts it, px doesn't): a long label takes
+   two lines, rather than run past the card it's in */
+@media (max-width: 19em) {
+  .btn {
+    height: auto;
+    min-height: 3.25rem;
+    padding-block: 0.55rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding-block: 0.4rem;
+  }
+}
 
 .icon-btn {
   display: inline-grid;
@@ -635,4 +650,17 @@ button {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* ---------- Windows' high contrast ---------- */
+/* The system picks the colours, and drops every background and shadow: what's picked is outlined in its highlight.
+   It also paints a box behind each line of words, so a title's lines stand clear of each other, or one cuts the next. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"]), input:checked + *):not(:focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: -1px;
+  }
+  :is(h1, h2, h3, h4) {
+    line-height: 1.35 !important;
+  }
 }

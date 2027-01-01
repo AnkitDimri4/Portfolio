@@ -547,7 +547,7 @@
 <body>
   <header>
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AD</span>Ankit Dimri</a>
-    <nav>
+    <nav aria-label="Main">
       <span class="links">
         <a href="/">Portfolio</a>
         <a href="https://github.com/AnkitDimri4">GitHub</a>
@@ -669,7 +669,7 @@
       <ul>
         <li><a href="https://github.com/AnkitDimri4/quickcart-mern">QuickCart</a> · <a href="https://github.com/AnkitDimri4/RN-WALLET">RN-Wallet</a></li>
         <li><a href="https://github.com/AnkitDimri4/ai-first-hcp-interaction-crm">AI-first HCP CRM</a> · <a href="https://github.com/AnkitDimri4/Portfolio">Portfolio</a></li>
-        <li class="live" id="live-stats" hidden></li>
+        <li class="live" hidden></li>
       </ul>
       <button class="more" type="button" aria-controls="focus" aria-label="Open details: Side projects">Open details <span aria-hidden="true">→</span></button>
     </article>
@@ -1359,8 +1359,8 @@
       var gh = res[0], lc = res[1], parts = [];
       if (gh && gh.totalCommits != null) parts.push("<b>" + num(gh.totalCommits) + "</b> public commits");
       if (lc && lc.status === "success" && lc.totalSolved != null) parts.push("<b>" + num(lc.totalSolved) + "</b> LeetCode solved");
-      var li = document.getElementById("live-stats");
-      if (parts.length) { li.innerHTML = parts.join(" · "); li.hidden = false; }
+      // On its card, and on that card's copy when its details are open already
+      if (parts.length) document.querySelectorAll(".card .live").forEach(function (li) { li.innerHTML = parts.join(" · "); li.hidden = false; });
       redraw();
     });
 

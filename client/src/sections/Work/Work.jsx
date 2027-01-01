@@ -172,7 +172,7 @@ const ProjectRow = ({ project, index, repo, flip = index % 2 === 1, shown = true
               <span>
                 <FiStar aria-hidden="true" /> {repo.stars}
               </span>
-              <span>Updated {monthYear(repo.pushedAt)}</span>
+              {repo.pushedAt && <span>Updated {monthYear(repo.pushedAt)}</span>}
             </p>
           )}
           {/* A project with no repository of its own (the English coach): its counts, from git */}
@@ -444,7 +444,7 @@ const RepoCard = ({ repo, i }) => (
           <FiGitCommit aria-hidden="true" /> {repo.commits}
         </span>
       )}
-      <span>{monthYear(repo.pushedAt)}</span>
+      {repo.pushedAt && <span>{monthYear(repo.pushedAt)}</span>}
     </p>
     </a>
   </Reveal>

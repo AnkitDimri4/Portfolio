@@ -422,10 +422,19 @@
 /* A phone: the map under the clocks */
 @media (max-width: 640px) {
   .footer-call {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .footer-map {
     border-left: 0;
     border-top: 1px solid var(--line-strong);
+  }
+}
+/* A folded phone, or a phone with large text (in em, which counts it): the links in one column, the clocks one under the other */
+@media (max-width: 19em) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .call-clocks {
+    grid-template-columns: auto;
   }
 }

@@ -145,6 +145,18 @@
       .code li { gap: 0.8rem; }
       .btn { flex: 1 1 auto; justify-content: center; }
     }
+    /* Windows' high contrast paints a box behind each line of words: a title's lines stand clear of each other */
+    @media (forced-colors: active) { h1, h2, h3 { line-height: 1.35 !important; } }
+    /* On paper, or saved as a PDF: ink on white, whichever theme the screen has, and nothing that's only pressed */
+    @media print {
+      :root, :root[data-theme] {
+        color-scheme: light; --bg: #fff; --bg-2: #fff; --line: #dddad3; --line-strong: #b9b5ab;
+        --text: #141310; --muted: #45444a; --accent: #c9400f; --accent-ink: #b0370c; --faint-ink: #5c5a61; --accent-2: #0c6555; --shadow: none; --btn-glow: none;
+        --syn-key: #7c3aed; --syn-str: #b8400f; --syn-fn: #1d4ed8; --syn-pun: #6b675e;
+      }
+      .theme { display: none; }
+      h2, h3 { break-after: avoid; }
+    }
   </style>
   <script>
     // The same saved theme as the rest of the site
