@@ -183,7 +183,7 @@ export const PROJECTS = [
     github: "https://github.com/AnkitDimri4/TODO-RN",
   },
   {
-    // Its Live button is the address GitHub has for it. The picture is three real views of the shop
+    // The picture is three real views of the shop
     // (assets/img/projects/quickcart.webp): the back office's are of a test shop, its orders made up.
     repo: "quickcart-mern",
     title: "QuickCart",
@@ -194,6 +194,8 @@ export const PROJECTS = [
     tech: ["React", "Redux", "Node.js", "Express", "MongoDB", "Stripe", "Blender", "JWT", "Cloudinary", "Material UI"],
     image: poster("quickcart"),
     imageAlt: "QuickCart in three views: the shop window, with price tags on a suitcase, sunglasses and shoes; headphones to turn round, on a phone; and the back office, with the month's sales on a pin board",
+    // For the Live button, so it's there at once and not only when the API has told GitHub's address
+    site: "https://quickcart-mern.vercel.app/",
     // The back office with made-up orders and people, run in the visitor's own browser. No account.
     links: [{ label: "Back office", href: "https://quickcart-mern.vercel.app/look-around" }],
     github: "https://github.com/AnkitDimri4/quickcart-mern",

@@ -25,10 +25,11 @@ const sameUrl = (a, b) => Boolean(a && b) && a.replace(/\/+$/, "") === b.replace
 // This site's own address, as the resume has it
 const THIS_SITE = CONTACT.links.find((l) => l.icon === "web")?.href;
 
-/** Where a project's Live button leads: its repo's own site on GitHub. None while its demo is down, when a
+/** Where a project's Live button leads: its repo's own site on GitHub, or the address written with the project
+ * (`site`) until GitHub's is here, as the API that brings it may be asleep. None while its demo is down, when a
  * link of its own already goes there, or when it's only this site (RN-Wallet's and Todo's on GitHub). */
 const liveUrl = (project, repo) => {
-  const url = webUrl(repo?.homepage);
+  const url = webUrl(repo?.homepage) || project.site;
   if (!url || project.demoDown || project.links?.some((l) => sameUrl(l.href, url))) return undefined;
   return project.activity || !sameUrl(url, THIS_SITE) ? url : undefined;
 };

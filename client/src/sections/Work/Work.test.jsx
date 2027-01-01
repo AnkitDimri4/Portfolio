@@ -61,6 +61,11 @@ describe("the Work section", () => {
     expect(screen.getByText("7 projects · pick one")).toBeInTheDocument();
   });
 
+  it("has QuickCart's Live button at once, also while the API that knows GitHub's address is asleep", () => {
+    render(<Work />);
+    expect(within(rowOf("QuickCart")).getByRole("link", { name: /Live/ })).toHaveAttribute("href", "https://quickcart-mern.vercel.app/");
+  });
+
   it("shows the AI CRM agent with its diagram (said to be one) and its source", () => {
     render(<Work />);
     const crm = rowOf("AI-first HCP CRM");
