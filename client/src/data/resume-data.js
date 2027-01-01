@@ -10,12 +10,12 @@ export default {
     "links": [
       {
         "icon": "github",
-        "text": "GitHub",
+        "text": "github.com/AnkitDimri4",
         "href": "https://github.com/AnkitDimri4"
       },
       {
         "icon": "linkedin",
-        "text": "LinkedIn",
+        "text": "linkedin.com/in/ankit-dimri-a6ab98263",
         "href": "https://www.linkedin.com/in/ankit-dimri-a6ab98263/"
       },
       {
@@ -27,11 +27,6 @@ export default {
         "icon": "web",
         "text": "portfolio-nine-orcin-33.vercel.app",
         "href": "https://portfolio-nine-orcin-33.vercel.app/"
-      },
-      {
-        "icon": "brain",
-        "text": "Brain map",
-        "href": "https://portfolio-nine-orcin-33.vercel.app/brain-map/"
       }
     ]
   },
@@ -39,7 +34,7 @@ export default {
     "enabled": true,
     "minutes": 30
   },
-  "SUMMARY": "Software Engineer who builds and runs production systems end to end: iOS and Android apps (React Native), responsive web (Next.js, React), APIs (Node.js, MongoDB), LLM apps (LangGraph, Groq, llama.cpp), CI/CD (Jenkins) and cloud (GCP, AWS, Cloudflare). 3+ years across the MERN stack, React Native, Python and ML; mentor to 25,000+ learners.",
+  "SUMMARY": "Software Engineer who builds and runs production systems end to end: iOS and Android apps (React Native), responsive web (Next.js, React), APIs (Node.js, MongoDB), LLM apps (LangGraph, Groq, llama.cpp), CI/CD (Jenkins) and cloud (GCP, AWS, Cloudflare). Mentor to 25,000+ learners for over 3 years.",
   "EXPERIENCE": [
     {
       "org": "ZipNom Technologies Pvt. Ltd.",
@@ -338,23 +333,26 @@ export default {
   ],
   "PROJECTS": [
     {
-      "title": "Developer portfolio",
+      "title": "QuickCart — MERN online shop",
       "links": [
         {
           "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/Portfolio"
+          "href": "https://github.com/AnkitDimri4/quickcart-mern"
         },
         {
           "label": "Live",
-          "href": "https://portfolio-nine-orcin-33.vercel.app/"
+          "href": "https://quickcart-mern.vercel.app/"
+        },
+        {
+          "label": "Admin demo",
+          "href": "https://quickcart-mern.vercel.app/look-around"
         }
       ],
-      "summary": "Responsive, SEO-optimized React site and Node.js API; hosts the AI English coach.",
+      "summary": "Online shop with sign-in, search, cart, orders and test-mode Stripe payments.",
       "points": [
-        "Built a [resume builder](https://portfolio-nine-orcin-33.vercel.app/resume-builder/): 5 templates, ATS check, PDF by email and Google sign-in.",
-        "Built a Google Meet scheduler; Lighthouse 100 on desktop; 1,200+ tests in CI."
+        "Admin side, open without an account: products, stock, orders, reviews and roles."
       ],
-      "tech": "React, Vite, Node.js, Express, PostgreSQL (Neon), Google APIs, Vitest, Puppeteer, GitHub Actions"
+      "tech": "MongoDB, Express, React, Node.js, Redux, Material UI, Stripe, Cloudinary"
     },
     {
       "title": "AI English coach — llama.cpp + Groq",
@@ -390,37 +388,47 @@ export default {
       "tech": "FastAPI, LangGraph, Groq LLM, PostgreSQL, SQLAlchemy, React, Redux Toolkit"
     },
     {
-      "title": "RN-Wallet — ML expense tracker",
+      "title": "crm-agent-env — RL environment and verifier",
       "links": [
         {
           "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/RN-WALLET"
+          "href": "https://github.com/AnkitDimri4/crm-agent-env"
+        },
+        {
+          "label": "Demo",
+          "icon": "video",
+          "href": "https://github.com/AnkitDimri4/crm-agent-env#readme"
         }
       ],
-      "summary": "React Native expense tracker on an Express + PostgreSQL API, with Clerk sign-in.",
+      "summary": "Built from the AI-first HCP CRM; the reward checks the whole database.",
       "points": [
-        "FastAPI + scikit-learn service picks each expense's category from its title.",
-        "Redis caching and rate limiting; charts for monthly trends and category spending."
+        "Verifier in 5 versions; the fifth stops all 12 scripted cheats.",
+        "Reinforcement learning (GRPO) in PyTorch: 34 → 93 of 100 unseen logging tasks."
       ],
-      "tech": "React Native (Expo), Node.js, PostgreSQL (Neon), Redis, Clerk, FastAPI, scikit-learn"
+      "tech": "Python, PyTorch, Gymnasium, SQLite, Docker, GitHub Actions"
     },
     {
-      "title": "QuickCart — MERN e-commerce",
+      "title": "Developer portfolio",
       "links": [
         {
           "label": "GitHub",
-          "href": "https://github.com/AnkitDimri4/quickcart-mern"
+          "href": "https://github.com/AnkitDimri4/Portfolio"
         },
         {
           "label": "Live",
-          "href": "https://quickcart-mern.vercel.app/"
+          "href": "https://portfolio-nine-orcin-33.vercel.app/"
+        },
+        {
+          "label": "Brain map",
+          "href": "https://portfolio-nine-orcin-33.vercel.app/brain-map/"
         }
       ],
-      "summary": "Online shop with a back office for orders, stock, collections and reviews.",
+      "summary": "Responsive, SEO-optimized React site and Node.js API; hosts the AI English coach.",
       "points": [
-        "Stripe checkout, prices set on the server; JWT sign-in, user and admin roles."
+        "Built a [resume builder](https://portfolio-nine-orcin-33.vercel.app/resume-builder/): 5 templates, ATS check, PDF by email and Google sign-in.",
+        "Built a Google Meet scheduler; Lighthouse 100 on desktop; 1,200+ tests in CI."
       ],
-      "tech": "React, Redux, Material UI, Node.js, Express, MongoDB, Stripe, JWT"
+      "tech": "React, Vite, Node.js, Express, PostgreSQL (Neon), Google APIs, Vitest, Puppeteer, GitHub Actions"
     }
   ],
   "GITHUB": {
@@ -438,7 +446,7 @@ export default {
   "SKILLS": [
     [
       "Mobile",
-      "React Native (Expo, EAS), iOS, Android, App Store & Google Play releases, Firebase"
+      "React Native (Expo, EAS), Flutter (Dart), iOS, Android, App Store & Google Play releases, Firebase"
     ],
     [
       "Frontend",
@@ -466,7 +474,7 @@ export default {
     ],
     [
       "Machine Learning",
-      "NumPy, Pandas, scikit-learn, NLP"
+      "PyTorch, NumPy, Pandas, scikit-learn, NLP"
     ],
     [
       "Tools",
@@ -480,7 +488,6 @@ export default {
     "HackerRank: [Python (Basic)](https://www.hackerrank.com/certificates/298d6262809d)"
   ],
   "STYLE": {
-    "icons": "ink",
-    "links": "ink"
+    "icons": "none"
   }
 };
